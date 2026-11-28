@@ -1,16 +1,22 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Rebuild docs/*.html and docs/post/*.html locally from blogBase.json + templates/."""
+"""Rebuild docs/*.html and docs/post/*.html from backup/*.md + blogBase.json + templates/."""
 
 import json
 import os
 import re
+import sys
 from collections import OrderedDict
 from jinja2 import Environment, FileSystemLoader
 
-from sync_tsoding_meta import sync_static, build_blog_meta
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from render_markdown import render_post_markdown
+from sync_blog_meta import build_blog_meta, sync_static
+
+ROOT = os.path.dirname(SCRIPT_DIR)
 
 I18N_CN = {
     "Search": "搜索",
@@ -39,26 +45,47 @@ ICON_BASE = {
     "check": "M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z",
 }
 
-BODY_PATTERNS = [
-    re.compile(
-        r'<div class="markdown-body" id="postBody">(.*?)</div>\s*<div style="font-size:small;margin-top:8px;float:right;">',
-        re.S,
-    ),
-    re.compile(
-        r'<div class="markdown-body" id="postBody">(.*?)</div>\s*<div class="post-after-meta">',
-        re.S,
-    ),
-]
 
+def render_single_issue(post_tpl, blog_base: dict, issue: dict) -> None:
+    md_name = re.sub(r'[<>:/\\|?*\"]|[\0-\31]', "-", issue["postTitle"])
+    md_path = os.path.join(ROOT, "backup", md_name + ".md")
+    with open(md_path, "r", encoding="utf-8") as f:
+        md_text = f.read()
 
-def extract_post_body(html_path: str) -> str:
-    with open(html_path, "r", encoding="utf-8") as f:
-        raw = f.read()
-    for pat in BODY_PATTERNS:
-        m = pat.search(raw)
-        if m:
-            return m.group(1)
-    raise RuntimeError(f"Could not extract #postBody from {html_path}")
+    post_body, _ = render_post_markdown(md_text, issue["postTitle"])
+    html_path = os.path.join(ROOT, issue["htmlDir"])
+    os.makedirs(os.path.dirname(html_path), exist_ok=True)
+
+    post_base = blog_base.copy()
+    post_base["postTitle"] = issue["postTitle"]
+    post_base["postUrl"] = blog_base["homeUrl"] + "/" + issue["postUrl"]
+    post_base["description"] = issue.get("description", "")
+    post_base["ogImage"] = issue.get("ogImage", blog_base.get("ogImage", ""))
+    post_base["postBody"] = post_body
+    post_base["commentNum"] = issue.get("commentNum", 0)
+    post_base["style"] = ""
+    post_base["script"] = (issue.get("script") or "").replace(
+        "<script src='https://blog.meekdai.com/Gmeek/plugins/articletoc.js'></script>",
+        "",
+    )
+    post_base["head"] = issue.get("head", "")
+    post_base["top"] = issue.get("top", 0)
+    post_base["postSourceUrl"] = issue.get("postSourceUrl", "")
+    post_base["repoName"] = "SistineFibel-2006/SistineFibel-2006.github.io"
+
+    if '<pre class="notranslate"' in post_body:
+        keys = ["sun", "moon", "sync", "home", "github", "copy", "check"]
+        post_base["highlight"] = 1
+    else:
+        keys = ["sun", "moon", "sync", "home", "github"]
+        post_base["highlight"] = 0
+
+    post_icon = {k: ICON_BASE.get(k, "") for k in keys}
+    rendered = post_tpl.render(
+        blogBase=post_base, postListJson={}, i18n=I18N_CN, IconList=post_icon
+    )
+    with open(html_path, "w", encoding="utf-8") as f:
+        f.write(rendered)
 
 
 def main() -> None:
@@ -71,11 +98,9 @@ def main() -> None:
     with open(config_path, "r", encoding="utf-8") as f:
         cfg = json.load(f)
 
-    # Sync top-level config overrides into blogBase
     for k, v in cfg.items():
         blog_base[k] = v
 
-    # Strip old external purple articletoc.js from cached per-issue scripts while preserving MathJax
     for pid, issue in blog_base.get("postListJson", {}).items():
         if "script" in issue and issue["script"]:
             issue["script"] = issue["script"].replace(
@@ -86,43 +111,15 @@ def main() -> None:
     with open(blog_base_path, "w", encoding="utf-8") as f:
         json.dump(blog_base, f, ensure_ascii=False)
 
-    # 1. Render all post pages
     post_tpl = env.get_template("post.html")
     post_count = 0
     for pid, issue in blog_base.get("postListJson", {}).items():
-        html_path = os.path.join(ROOT, issue["htmlDir"])
-        post_body = extract_post_body(html_path)
-
-        post_base = blog_base.copy()
-        post_base["postTitle"] = issue["postTitle"]
-        post_base["postUrl"] = blog_base["homeUrl"] + "/" + issue["postUrl"]
-        post_base["description"] = issue.get("description", "")
-        post_base["ogImage"] = issue.get("ogImage", blog_base.get("ogImage", ""))
-        post_base["postBody"] = post_body
-        post_base["commentNum"] = issue.get("commentNum", 0)
-        post_base["style"] = issue.get("style", "")
-        post_base["script"] = issue.get("script", "")
-        post_base["head"] = issue.get("head", "")
-        post_base["top"] = issue.get("top", 0)
-        post_base["postSourceUrl"] = issue.get("postSourceUrl", "")
-        post_base["repoName"] = "SistineFibel-2006/SistineFibel-2006.github.io"
-
-        if '<pre class="notranslate">' in post_body:
-            keys = ["sun", "moon", "sync", "home", "github", "copy", "check"]
-            post_base["highlight"] = 1 if '<div class="highlight' in post_body else 2
-        else:
-            keys = ["sun", "moon", "sync", "home", "github"]
-            post_base["highlight"] = 0
-
-        post_icon = {k: ICON_BASE.get(k, "") for k in keys}
-        rendered = post_tpl.render(
-            blogBase=post_base, postListJson={}, i18n=I18N_CN, IconList=post_icon
-        )
-        with open(html_path, "w", encoding="utf-8") as f:
-            f.write(rendered)
+        render_single_issue(post_tpl, blog_base, issue)
         post_count += 1
 
-    # 2. Render index.html, page2.html, page3.html..., and tag.html
+    for pid, issue in blog_base.get("singeListJson", {}).items():
+        render_single_issue(post_tpl, blog_base, issue)
+
     sorted_posts = dict(
         sorted(
             blog_base["postListJson"].items(),
@@ -217,7 +214,7 @@ def main() -> None:
 
     sync_static()
     build_blog_meta()
-    print(f"Rebuilt {post_count} posts, paginated index pages, tag.html, static/*, and blogMeta.json.")
+    print(f"Rebuilt {post_count} posts from backup/*.md, paginated index pages, tag.html, static/*, and blogMeta.json.")
 
 
 if __name__ == "__main__":

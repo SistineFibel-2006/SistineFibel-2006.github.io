@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cantarell:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../tsoding-emacs.css" />
+  <link rel="stylesheet" href="../gruber-emacs.css" />
   <script>
     (function () {
       var saved = localStorage.getItem("sistine_theme_v2") || "dark";
@@ -108,19 +108,19 @@ https://atcoder.jp/contests/abc369/tasks/abc369_g
 
   <!-- Main Emacs Split Window Frame -->
   <div class="emacs-frame">
-    <!-- Left Window: Tsoding Hero + 3D Formula + Judge Button + Dired Tags -->
+    <!-- Left Window: Profile + 3D Projection + OJ Verdict + Dired Tags -->
     <aside class="emacs-sidebar" aria-label="Sidebar Buffers">
-      <!-- Section 1: Tsoding Hero Identity (*whoami*) -->
-      <section class="sidebar-buffer-section tsoding-hero-box">
+      <!-- Section 1: Author Identity (*whoami.el*) -->
+      <section class="sidebar-buffer-section profile-hero-box">
         <div class="buffer-section-header">
           <span class="buffer-section-title">*whoami.el*</span>
           <span>gruber-darker</span>
         </div>
-        <div class="tsoding-identity-row">
+        <div class="profile-identity-row">
           <a href="../index.html" title="Home">
-            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="tsoding-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%23101010%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffdd33%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
+            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="profile-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%23101010%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffdd33%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
           </a>
-          <div class="tsoding-title-wrap">
+          <div class="profile-title-wrap">
             <a href="../index.html" class="site-title-link">
               <span>SISTINE=Blog</span><span class="emacs-cursor" aria-hidden="true"></span>
             </a>
@@ -133,18 +133,18 @@ https://atcoder.jp/contests/abc369/tasks/abc369_g
           <div>(<span class="el-kw">rc/require-theme</span> '<span class="el-str">gruber-darker</span>)</div>
         </div>
 
-        <nav class="tsoding-links-row" aria-label="External & Quick Links">
-          <a class="tsoding-link" href="https://atcoder.jp/users/SistineFibel" target="_blank" rel="noopener">atcoder</a>
-          <a class="tsoding-link" href="https://github.com/SistineFibel-2006" target="_blank" rel="noopener">github</a>
-          <a class="tsoding-link" href="https://github.com/SistineFibel-2006/CODE" target="_blank" rel="noopener">code</a>
-          <a class="tsoding-link" href="../tag.html">archive</a>
-          <button type="button" class="tsoding-link" onclick="window.sistineRandomPost()">random</button>
+        <nav class="profile-links-row" aria-label="External & Quick Links">
+          <a class="profile-link" href="https://atcoder.jp/users/SistineFibel" target="_blank" rel="noopener">atcoder</a>
+          <a class="profile-link" href="https://github.com/SistineFibel-2006" target="_blank" rel="noopener">github</a>
+          <a class="profile-link" href="https://github.com/SistineFibel-2006/CODE" target="_blank" rel="noopener">code</a>
+          <a class="profile-link" href="../tag.html">archive</a>
+          <button type="button" class="profile-link" onclick="window.sistineRandomPost()">random</button>
           
           
         </nav>
       </section>
 
-      <!-- Section 2: Tsoding formula (x' = x/z) 3D Wireframe Canvas -->
+      <!-- Section 2: 3D Perspective Projection Canvas (x' = x/z) -->
       <section class="sidebar-buffer-section">
         <div class="buffer-section-header">
           <span class="buffer-section-title">*formula.c*</span>
@@ -167,21 +167,21 @@ https://atcoder.jp/contests/abc369/tasks/abc369_g
         </div>
       </section>
 
-      <!-- Section 3: Tsoding /button/ × CP Verdict Easter Egg -->
+      <!-- Section 3: Competitive Programming OJ Verdict Simulator -->
       <section class="sidebar-buffer-section">
         <div class="buffer-section-header">
-          <span class="buffer-section-title">*judge-button*</span>
-          <span>tsoding/button</span>
+          <span class="buffer-section-title">*oj-judge*</span>
+          <span>verdict-sim</span>
         </div>
         <div class="judge-box">
           <div class="judge-top-row">
             <button type="button" class="judge-submit-btn" id="judgeSubmitBtn">
-              <span>&#9654; Submit / Click Me!</span>
+              <span>&#9654; Submit Solution</span>
             </button>
-            <span class="judge-counter-badge" id="judgeCounterBadge" title="Submission clicks">#0</span>
+            <span class="judge-counter-badge" id="judgeCounterBadge" title="Submission count">#0</span>
           </div>
           <div class="judge-verdict-line" id="judgeVerdictLine">
-            ;; Ready: 点击提交代码或触发 Tsoding / 算法竞赛随机吐槽事件
+            ;; Ready: 点击提交代码，抽取 OJ 评测状态与算法竞赛彩蛋
           </div>
         </div>
       </section>
@@ -233,132 +233,131 @@ https://atcoder.jp/contests/abc369/tasks/abc369_g
       </div>
     </header>
 
-    <div class="markdown-body" id="postBody"><h1>20261020</h1>
-<hr>
-<h2>ABC369 <strong>G - As far as possible</strong> 黄</h2>
+    <div class="markdown-body" id="postBody"><h2>ABC369 <strong>G - As far as possible</strong> 黄</h2>
 <p><a href="https://atcoder.jp/contests/abc369/tasks/abc369_g" rel="nofollow">https://atcoder.jp/contests/abc369/tasks/abc369_g</a></p>
 <p>其实等价于选择 i 个点，最大化最短走法路径</p>
 <p>所以我们可以考虑一棵树，显然先选长链总是不亏的，而选完长链后，再选与之前选过的链上的支链，产生的贡献应该是除去原本选过部分的。</p>
 <p>如果这里直接写的话，显然是树链剖分的题，think twice</p>
-<p>于是可以维护每一个点到最远的叶子的最长距离 $f_u$，而搜索 $u$ 子树时候其他的所有新链，可以简单的维护成增量，存储到一个地方，最后别忘了传入 $f_0$。</p>
+<p>于是可以维护每一个点到最远的叶子的最长距离 \(f_u\)，而搜索 \(u\) 子树时候其他的所有新链，可以简单的维护成增量，存储到一个地方，最后别忘了传入 \(f_0\)。</p>
 <p>排序直接贪心的从大到小选即可</p>
-<p>这里要注意，搜完 $u$ 的时候，为什么不传入 $f_u$，因为此时 $f_u$ 是还具有传递性的，因为他的父亲节点还要继续使用其向上传递，此时不能结算，不然会算重贡献。</p>
-<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">namespace</span> <span class="pl-en">XK</span> {
+<p>这里要注意，搜完 \(u\) 的时候，为什么不传入 \(f_u\)，因为此时 \(f_u\) 是还具有传递性的，因为他的父亲节点还要继续使用其向上传递，此时不能结算，不然会算重贡献。</p>
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">namespace</span> <span class="gd-ty">XK</span> {
 
-  <span class="pl-k">void</span> <span class="pl-en">solve</span>() {
-  	ll N; <span class="pl-c1">rd</span>(N);
-  	V&lt;V&lt;pair&lt;<span class="pl-k">int</span>, <span class="pl-k">int</span>&gt;&gt;&gt; <span class="pl-c1">e</span>(N);
-  	<span class="pl-c1">rep</span>(i, N - <span class="pl-c1">1</span>) {
-  		<span class="pl-k">int</span> u, v, w; <span class="pl-c1">rd</span>(u, v, w); -- u, -- v;
-  		e[u].<span class="pl-c1">pb</span>({v, w});
-  		e[v].<span class="pl-c1">pb</span>({u, w});
+  <span class="gd-ty">void</span> <span class="gd-fn">solve</span>() {
+  	<span class="gd-ty">ll</span> N; rd(N);
+  	<span class="gd-ty">V</span>&lt;<span class="gd-ty">V</span>&lt;<span class="gd-ty">pair</span>&lt;<span class="gd-ty">int</span>, <span class="gd-ty">int</span>&gt;&gt;&gt; e(N);
+  	<span class="gd-kw">rep</span>(i, N - 1) {
+  		<span class="gd-ty">int</span> u, v, w; rd(u, v, w); -- u, -- v;
+  		e[u].pb({v, w});
+  		e[v].pb({u, w});
   	}
 
-  	V&lt;<span class="pl-k">int</span>&gt; ord, <span class="pl-c1">fa</span>(N, -<span class="pl-c1">1</span>);
-  	<span class="pl-k">auto</span> dfs = [&amp;](<span class="pl-c1">this</span> <span class="pl-k">auto</span> dfs, <span class="pl-k">int</span> u, <span class="pl-k">int</span> pa) -&gt; <span class="pl-k">void</span> {
+  	<span class="gd-ty">V</span>&lt;<span class="gd-ty">int</span>&gt; ord, fa(N, -1);
+  	<span class="gd-kw">auto</span> dfs = [&amp;](<span class="gd-kw">this</span> <span class="gd-kw">auto</span> dfs, <span class="gd-ty">int</span> u, <span class="gd-ty">int</span> pa) -&gt; <span class="gd-ty">void</span> {
   		fa[u] = pa;
-  		ord.<span class="pl-c1">pb</span>(u);
-  		<span class="pl-k">for</span>(<span class="pl-k">auto</span> [v, w] : e[u]) <span class="pl-k">if</span>(v != pa) {
-  			<span class="pl-c1">dfs</span>(v, u);
+  		ord.pb(u);
+  		<span class="gd-kw">for</span>(<span class="gd-kw">auto</span> [v, w] : e[u]) <span class="gd-kw">if</span>(v != pa) {
+  			dfs(v, u);
   		}
   	};
-  	<span class="pl-c1">dfs</span>(<span class="pl-c1">0</span>, -<span class="pl-c1">1</span>);
+  	dfs(0, -1);
   	
-  	V&lt;<span class="pl-k">int</span>&gt; cst, <span class="pl-c1">f</span>(N);
-  	<span class="pl-c1">rrep</span>(i, <span class="pl-c1">0</span>, N) {
-  		<span class="pl-k">int</span> u = ord[i];
-  		ll now = <span class="pl-c1">0</span>;
-  		<span class="pl-k">for</span>(<span class="pl-k">auto</span> [v, w] : e[u]) <span class="pl-k">if</span>(v != fa[u]) {
-  			ll x = f[v] + w;
-  			<span class="pl-k">if</span>(x &gt; now) <span class="pl-c1">swap</span>(x, now);
-  			<span class="pl-k">if</span>(x &gt; <span class="pl-c1">0</span>) cst.<span class="pl-c1">pb</span>(x);
+  	<span class="gd-ty">V</span>&lt;<span class="gd-ty">int</span>&gt; cst, f(N);
+  	<span class="gd-kw">rrep</span>(i, 0, N) {
+  		<span class="gd-ty">int</span> u = ord[i];
+  		<span class="gd-ty">ll</span> now = 0;
+  		<span class="gd-kw">for</span>(<span class="gd-kw">auto</span> [v, w] : e[u]) <span class="gd-kw">if</span>(v != fa[u]) {
+  			<span class="gd-ty">ll</span> x = f[v] + w;
+  			<span class="gd-kw">if</span>(x &gt; now) swap(x, now);
+  			<span class="gd-kw">if</span>(x &gt; 0) cst.pb(x);
   		}
   		f[u] = now;
   	}
-  	cst.<span class="pl-c1">pb</span>(f[<span class="pl-c1">0</span>]);
+  	cst.pb(f[0]);
 
-  	<span class="pl-c1">sort</span>(<span class="pl-c1">all</span>(cst)); <span class="pl-c1">reverse</span>(<span class="pl-c1">all</span>(cst));
+  	sort(all(cst)); reverse(all(cst));
 
-  	ll ans = <span class="pl-c1">0</span>;
-  	<span class="pl-c1">rep</span>(i, N) {
-  		<span class="pl-k">if</span>(i &lt; <span class="pl-c1">sz</span>(cst)) ans += cst[i];
-  		<span class="pl-c1">wt</span>(ans * <span class="pl-c1">2</span>);
+  	<span class="gd-ty">ll</span> ans = 0;
+  	<span class="gd-kw">rep</span>(i, N) {
+  		<span class="gd-kw">if</span>(i &lt; sz(cst)) ans += cst[i];
+  		wt(ans * 2);
   	}
 
   }
 };</pre></div>
-<hr>
+<hr />
 <h2>AGC058 <strong>B - Adjacent Chmax</strong> 黄</h2>
 <p><a href="https://atcoder.jp/contests/agc058/tasks/agc058_b" rel="nofollow">https://atcoder.jp/contests/agc058/tasks/agc058_b</a></p>
 <p>考虑每个点的管辖范围，也就是笛卡尔树</p>
 <p>但是这题不需要显式表示</p>
-<p>考虑每个点的区间 $[L_i, R_i)$，你可以变或不变，不变就是继承之前的选法，变就是之前的选法在新选法上累加，也就是 $f_{i,j} = \sum_{j\gt k\ge L_i}f_{i-1,k}$</p>
-<p>为什么是累加的呢，因为 当你 枚举 $j$ 的时候，其之前的 满足 $L_i \le k \lt j$ 的位置，都可以作为转移到当前边界的次数，这里不区分边界是因为，无论是左右边界，本质都是边界，不影响后续的点选择，因为点权值满足排列。</p>
-<div class="highlight highlight-source-c++"><pre class="notranslate">  <span class="pl-k">void</span> <span class="pl-en">solve</span>() {
-  	ll N; <span class="pl-c1">rd</span>(N);
-  	V&lt;ll&gt; <span class="pl-c1">A</span>(N); <span class="pl-c1">rd</span>(A); <span class="pl-c1">rep</span>(i, N) -- A[i];
-  	V&lt;ll&gt; <span class="pl-c1">L</span>(N), <span class="pl-c1">R</span>(N);
-  	<span class="pl-c1">rep</span>(i, N) {
-  		L[i] = i, R[i] = i + <span class="pl-c1">1</span>;
+<p>考虑每个点的区间 \([L_i, R_i)\)，你可以变或不变，不变就是继承之前的选法，变就是之前的选法在新选法上累加，也就是 \(f_{i,j} = \sum_{j\gt k\ge L_i}f_{i-1,k}\)</p>
+<p>为什么是累加的呢，因为 当你 枚举 \(j\) 的时候，其之前的 满足 \(L_i \le k \lt j\) 的位置，都可以作为转移到当前边界的次数，这里不区分边界是因为，无论是左右边界，本质都是边界，不影响后续的点选择，因为点权值满足排列。</p>
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1">  <span class="gd-ty">void</span> <span class="gd-fn">solve</span>() {
+  	<span class="gd-ty">ll</span> N; rd(N);
+  	<span class="gd-ty">V</span>&lt;<span class="gd-ty">ll</span>&gt; A(N); rd(A); <span class="gd-kw">rep</span>(i, N) -- A[i];
+  	<span class="gd-ty">V</span>&lt;<span class="gd-ty">ll</span>&gt; L(N), R(N);
+  	<span class="gd-kw">rep</span>(i, N) {
+  		L[i] = i, R[i] = i + 1;
   	}
-  	<span class="pl-c"><span class="pl-c">//</span> cerr &lt;&lt; "?" &lt;&lt; endl;</span>
-  	<span class="pl-c1">rep</span>(i, N) {
-  		<span class="pl-k">int</span> j = i;
-  		<span class="pl-k">while</span>(j &gt; <span class="pl-c1">0</span> &amp;&amp; A[i] &gt; A[j - <span class="pl-c1">1</span>]) L[i] --, j --;
-  		j = i + <span class="pl-c1">1</span>;
-  		<span class="pl-k">while</span>(j &lt; N &amp;&amp; A[i] &gt; A[j]) R[i] ++, j ++;
+  	<span class="gd-cmt">// cerr &lt;&lt; &quot;?&quot; &lt;&lt; endl;</span>
+  	<span class="gd-kw">rep</span>(i, N) {
+  		<span class="gd-ty">int</span> j = i;
+  		<span class="gd-kw">while</span>(j &gt; 0 &amp;&amp; A[i] &gt; A[j - 1]) L[i] --, j --;
+  		j = i + 1;
+  		<span class="gd-kw">while</span>(j &lt; N &amp;&amp; A[i] &gt; A[j]) R[i] ++, j ++;
   	}
 
-#<span class="pl-k">ifdef</span> DEBUG 
-  	<span class="pl-c1">rep</span>(i, N) {
-  		<span class="pl-c1">wt</span>(i,<span class="pl-s"><span class="pl-pds">"</span>:<span class="pl-pds">"</span></span>,<span class="pl-s"><span class="pl-pds">"</span>[<span class="pl-pds">"</span></span>,L[i],<span class="pl-s"><span class="pl-pds">"</span>:<span class="pl-pds">"</span></span>,R[i],<span class="pl-s"><span class="pl-pds">"</span>]<span class="pl-pds">"</span></span>);
+<span class="gd-pp">#ifdef</span> DEBUG 
+  	<span class="gd-kw">rep</span>(i, N) {
+  		wt(i,<span class="gd-str">&quot;:&quot;</span>,<span class="gd-str">&quot;[&quot;</span>,L[i],<span class="gd-str">&quot;:&quot;</span>,R[i],<span class="gd-str">&quot;]&quot;</span>);
   	}	
-#<span class="pl-k">endif</span>
+<span class="gd-pp">#endif</span>
 
-  	V&lt;mm&gt; <span class="pl-c1">f</span>(N + <span class="pl-c1">1</span>, <span class="pl-c1">0</span>);
-  	f[<span class="pl-c1">0</span>] = <span class="pl-c1">1</span>;
-  	<span class="pl-c1">rep</span>(i, N) {
-  		V&lt;mm&gt; nf = f;
-  		mm n = <span class="pl-c1">0</span>;
-  		<span class="pl-c1">Rep</span>(j, L[i], R[i]) {
+  	<span class="gd-ty">V</span>&lt;<span class="gd-ty">mm</span>&gt; f(N + 1, 0);
+  	f[0] = 1;
+  	<span class="gd-kw">rep</span>(i, N) {
+  		<span class="gd-ty">V</span>&lt;<span class="gd-ty">mm</span>&gt; nf = f;
+  		<span class="gd-ty">mm</span> n = 0;
+  		Rep(j, L[i], R[i]) {
   			n += f[j];
-  			nf[j + <span class="pl-c1">1</span>] += n;
+  			nf[j + 1] += n;
   		}
-  		f.<span class="pl-c1">swap</span>(nf);
+  		f.swap(nf);
   	}
-  	<span class="pl-c1">wt</span>(f[N].<span class="pl-smi">x</span>);
+  	wt(f[N].x);
   }</pre></div>
-<hr>
+<hr />
 <h2>EDPC **M - Candies ** （个人预估：青色）</h2>
 <p><a href="https://atcoder.jp/contests/dp/tasks/dp_m" rel="nofollow">https://atcoder.jp/contests/dp/tasks/dp_m</a></p>
-<p>显然设计有 $f_{i,j} :=$ 第 $i$ 个点，一共选了 $j$ 蜡烛的方案数.</p>
-<p>显然是 $f_{i,j} := \sum_{0\le x \le a_i} f_{i-1,j - x}$，对于 $x\in [0, a_i]$，那这里</p>
+<p>显然设计有 \(f_{i,j} :=\) 第 \(i\) 个点，一共选了 \(j\) 蜡烛的方案数.</p>
+<p>显然是 \(f_{i,j} := \sum_{0\le x \le a_i} f_{i-1,j - x}\)，对于 \(x\in [0, a_i]\)，那这里</p>
 <p>其实就是背包转移 套一个 前缀和</p>
-<div class="highlight highlight-source-c++"><pre class="notranslate">  <span class="pl-k">void</span> <span class="pl-en">solve</span>() {
-  	ll N, K; <span class="pl-c1">rd</span>(N, K);
-  	V&lt;mm&gt; <span class="pl-c1">f</span>(K + <span class="pl-c1">1</span>, <span class="pl-c1">0</span>);
-  	f[<span class="pl-c1">0</span>] = <span class="pl-c1">1</span>;
-  	<span class="pl-c1">rep</span>(_, N) {
-  		ll A; <span class="pl-c1">rd</span>(A);
-  		V&lt;mm&gt; <span class="pl-c1">pre</span>(K + <span class="pl-c1">2</span>, <span class="pl-c1">0</span>); <span class="pl-k">pre</span>[<span class="pl-c1">0</span>] = <span class="pl-c1">0</span>;
-  		<span class="pl-c1">rep</span>(i, K + <span class="pl-c1">1</span>) <span class="pl-k">pre</span>[i + <span class="pl-c1">1</span>] = <span class="pl-k">pre</span>[i] + f[i];
-  		V&lt;mm&gt; <span class="pl-c1">nf</span>(K + <span class="pl-c1">1</span>);
-  		<span class="pl-c1">rep</span>(i, K + <span class="pl-c1">1</span>) {
-  			nf[i] = <span class="pl-k">pre</span>[i + <span class="pl-c1">1</span>];
-  			<span class="pl-k">if</span>(i - A &gt;= <span class="pl-c1">0</span>) nf[i] -= <span class="pl-k">pre</span>[i - A]; 
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1">  <span class="gd-ty">void</span> <span class="gd-fn">solve</span>() {
+  	<span class="gd-ty">ll</span> N, K; rd(N, K);
+  	<span class="gd-ty">V</span>&lt;<span class="gd-ty">mm</span>&gt; f(K + 1, 0);
+  	f[0] = 1;
+  	<span class="gd-kw">rep</span>(_, N) {
+  		<span class="gd-ty">ll</span> A; rd(A);
+  		<span class="gd-ty">V</span>&lt;<span class="gd-ty">mm</span>&gt; pre(K + 2, 0); pre[0] = 0;
+  		<span class="gd-kw">rep</span>(i, K + 1) pre[i + 1] = pre[i] + f[i];
+  		<span class="gd-ty">V</span>&lt;<span class="gd-ty">mm</span>&gt; nf(K + 1);
+  		<span class="gd-kw">rep</span>(i, K + 1) {
+  			nf[i] = pre[i + 1];
+  			<span class="gd-kw">if</span>(i - A &gt;= 0) nf[i] -= pre[i - A]; 
   		}
-  		f.<span class="pl-c1">swap</span>(nf);
+  		f.swap(nf);
   	}
-  	<span class="pl-c1">wt</span>(f[K].<span class="pl-smi">x</span>);
+  	wt(f[K].x);
   }</pre></div>
-<hr>
+<hr />
 <h2>ABC253 <strong>G - Swap Many Times</strong> （黄色偏弱，个人预估：蓝色偏弱）</h2>
 <p><a href="https://atcoder.jp/contests/abc253/tasks/abc253_g" rel="nofollow">https://atcoder.jp/contests/abc253/tasks/abc253_g</a></p>
 <p>好纯粹的打表题</p>
 <p>注意到如果一个连续操作</p>
-<p>$(1,2) ... (1, N)$ 的话，实际上等价于变成 $\set{N,1,2,\ldots,N-1}$</p>
-<p>所以只要看两边不完整的操作，中间全部按照这个等价操作简化即可，复杂度是 $O(N)$ 的</p>
-<p>当然这个连续操作你很容易就能通过打表看出来。</p></div>
+<p>\((1,2) ... (1, N)\) 的话，实际上等价于变成 \(\set{N,1,2,\ldots,N-1}\)</p>
+<p>所以只要看两边不完整的操作，中间全部按照这个等价操作简化即可，复杂度是 \(O(N)\) 的</p>
+<p>当然这个连续操作你很容易就能通过打表看出来。</p>
+</div>
 
     <div class="post-after-meta">
       <span></span>
@@ -391,7 +390,7 @@ https://atcoder.jp/contests/abc369/tasks/abc369_g
       <footer class="emacs-buffer-footer" id="footer">
         <div class="footer-left">
   <span>;; Copyright &copy; <span id="copyrightYear"></span> <a href="../index.html">SISTINE=Blog</a></span>
-  <span> • Theme: <a href="https://github.com/rexim/gruber-darker-theme" target="_blank" rel="noopener">gruber-darker</a> &times; <a href="https://tsoding.github.io/" target="_blank" rel="noopener">tsoding</a></span>
+  <span> • Theme: gruber-darker (GNU Emacs)</span>
 </div>
 <div class="footer-right"><span id="runday"></span><span>Powered by <a href="https://github.com/Meekdai/Gmeek" target="_blank" rel="noopener">Gmeek</a></span>
 </div>
@@ -422,7 +421,7 @@ https://atcoder.jp/contests/abc369/tasks/abc369_g
         <span class="ml-pos" id="mlScrollPct">Top</span>
       </div>
       <div class="ml-right">
-        <span class="ml-modes">(Org-Modern SimpC MathJax Imenu)</span>
+        <span class="ml-modes">(Org-Modern ACM-C++ MathJax Imenu)</span>
         <button type="button" class="ml-btn" onclick="window.sistineToggleLinum()" title="Cycle relative / absolute / off line numbers">[linum]</button>
         <button type="button" class="ml-btn" onclick="window.sistineToggleCRT()" title="Toggle retro CRT scanlines">[crt]</button>
         <button type="button" class="ml-btn" onclick="window.sistineOpenModal('helpModal')" title="Keyboard shortcuts">[?]</button>
@@ -453,13 +452,13 @@ https://atcoder.jp/contests/abc369/tasks/abc369_g
     </div>
   </div>
 
-  <!-- Modal 2: Tsoding *formula.c* Interactive 3D Wireframe Playground -->
-  <div class="posframe-backdrop" id="formulaModal" role="dialog" aria-modal="true" aria-label="Tsoding 3D Formula Playground">
+  <!-- Modal 2: *formula.c* Interactive 3D Wireframe Playground -->
+  <div class="posframe-backdrop" id="formulaModal" role="dialog" aria-modal="true" aria-label="3D Perspective Projection Playground">
     <div class="ivy-posframe wide-modal">
       <div class="ivy-header" style="justify-content:space-between;">
         <div>
           <span class="ivy-prompt">*formula.c*</span>
-          <span style="color:var(--gd-quartz);font-size:12px;"> — One Formula That Demystifies 3D Graphics (x' = x/z, y' = y/z)</span>
+          <span style="color:var(--gd-quartz);font-size:12px;"> — 3D Perspective Projection Playground (x' = x/z, y' = y/z)</span>
         </div>
         <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
       </div>
@@ -486,21 +485,21 @@ https://atcoder.jp/contests/abc369/tasks/abc369_g
             </div>
             <div class="code-buffer-frame" style="margin:10px 0 0 0;">
               <div class="code-buffer-bar">
-                <span class="code-mode-label">simpc-mode • formula.c</span>
-                <span>Tsoding Style</span>
+                <span class="code-mode-label">acm-c++-mode • formula.c</span>
+                <span>C99 Projection</span>
               </div>
-              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="pl-c">// No WebGL, no matrices needed:</span>
-Vec2 <span class="pl-en">project</span>(Vec3 p) {
-    <span class="pl-k">return</span> (Vec2){
+              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="gd-cmt">// Pure perspective projection without matrices:</span>
+<span class="gd-ty">Vec2</span> <span class="gd-fn">project</span>(<span class="gd-ty">Vec3</span> p) {
+    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
         .x = p.x / p.z,
         .y = p.y / p.z,
     };
 }
 
-Vec2 <span class="pl-en">screen</span>(Vec2 p, <span class="pl-k">float</span> w, <span class="pl-k">float</span> h) {
-    <span class="pl-k">return</span> (Vec2){
-        .x = (p.x + <span class="pl-c1">1.0f</span>) * <span class="pl-c1">0.5f</span> * w,
-        .y = (<span class="pl-c1">1.0f</span> - (p.y + <span class="pl-c1">1.0f</span>) * <span class="pl-c1">0.5f</span>) * h,
+<span class="gd-ty">Vec2</span> <span class="gd-fn">screen</span>(<span class="gd-ty">Vec2</span> p, <span class="gd-ty">float</span> w, <span class="gd-ty">float</span> h) {
+    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
+        .x = (p.x + 1.0f) * 0.5f * w,
+        .y = (1.0f - (p.y + 1.0f) * 0.5f) * h,
     };
 }</pre>
             </div>
@@ -510,7 +509,7 @@ Vec2 <span class="pl-en">screen</span>(Vec2 p, <span class="pl-k">float</span> w
     </div>
   </div>
 
-  <!-- Modal 3: Sistine's Actual ~/.emacs Configuration Buffer -->
+  <!-- Modal 3: ~/.emacs Configuration Buffer -->
   <div class="posframe-backdrop" id="emacsConfigModal" role="dialog" aria-modal="true" aria-label="Sistine .emacs Configuration">
     <div class="ivy-posframe wide-modal">
       <div class="ivy-header" style="justify-content:space-between;">
@@ -526,29 +525,29 @@ Vec2 <span class="pl-en">screen</span>(Vec2 p, <span class="pl-k">float</span> w
             <span class="code-mode-label">emacs-lisp-mode • ~/.emacs</span>
             <a href="https://github.com/SistineFibel-2006/CODE/blob/main/.emacs" target="_blank" rel="noopener">View on GitHub &rarr;</a>
           </div>
-          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="pl-c">;; Sistine's Emacs Setup (Tsoding rc.el + Gruber Darker + Relative Line Numbers)</span>
-(menu-bar-mode <span class="pl-c1">0</span>)
-(tool-bar-mode <span class="pl-c1">0</span>)
-(scroll-bar-mode <span class="pl-c1">0</span>)
-(column-number-mode <span class="pl-c1">1</span>)
+          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="gd-cmt">;; Sistine's Emacs Setup (Gruber Darker + Relative Line Numbers)</span>
+(menu-bar-mode 0)
+(tool-bar-mode 0)
+(scroll-bar-mode 0)
+(column-number-mode 1)
 (global-display-line-numbers-mode)
-(add-to-list 'default-frame-alist '(font . <span class="pl-s">"Fira Code Retina"</span>))
+(add-to-list 'default-frame-alist '(font . <span class="gd-str">"Fira Code Retina"</span>))
 
-(<span class="pl-k">rc/require-theme</span> 'gruber-darker)
-(<span class="pl-k">with-eval-after-load</span> 'org (global-org-modern-mode))
-(ivy-posframe-mode <span class="pl-c1">1</span>)
+(<span class="gd-kw">rc/require-theme</span> 'gruber-darker)
+(<span class="gd-kw">with-eval-after-load</span> 'org (global-org-modern-mode))
+(ivy-posframe-mode 1)
 
-<span class="pl-c">;; Relative line numbers &amp; languages</span>
+<span class="gd-cmt">;; Relative line numbers &amp; major modes</span>
 '(display-line-numbers-type 'relative)
-(<span class="pl-k">require</span> 'simpc-mode)
-(add-to-list 'auto-mode-alist '(<span class="pl-s">"\\.[hc]\\(pp\\)?\\'"</span> . simpc-mode))
-(<span class="pl-k">rc/require</span> 'smex)
-(global-set-key (kbd <span class="pl-s">"M-x"</span>) 'smex)
-(<span class="pl-k">rc/require</span> 'typst-ts-mode)
+(<span class="gd-kw">require</span> 'simpc-mode)
+(add-to-list 'auto-mode-alist '(<span class="gd-str">"\\.[hc]\\(pp\\)?\\'"</span> . simpc-mode))
+(<span class="gd-kw">rc/require</span> 'smex)
+(global-set-key (kbd <span class="gd-str">"M-x"</span>) 'smex)
+(<span class="gd-kw">rc/require</span> 'typst-ts-mode)
 
-<span class="pl-c">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
-(define-key evil-normal-state-map (kbd <span class="pl-s">"&lt;escape&gt;"</span>)
-  (<span class="pl-k">lambda</span> () (<span class="pl-k">interactive</span>) (save-some-buffers t)))</pre>
+<span class="gd-cmt">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
+(define-key evil-normal-state-map (kbd <span class="gd-str">"&lt;escape&gt;"</span>)
+  (<span class="gd-kw">lambda</span> () (<span class="gd-kw">interactive</span>) (save-some-buffers t)))</pre>
         </div>
       </div>
     </div>
@@ -582,7 +581,7 @@ Vec2 <span class="pl-en">screen</span>(Vec2 p, <span class="pl-k">float</span> w
     var IconList = {'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z', 'copy': 'M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z', 'check': 'M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'};
     var utterancesLoad = 0;
   </script>
-  <script src="../tsoding-emacs.js"></script>
+  <script src="../gruber-emacs.js"></script>
   
 <script>
 
@@ -612,8 +611,20 @@ function openComments() {
   }, 250);
 }
 
+window.MathJax = {
+  tex: {
+    inlineMath: [["$", "$"], ["\\(", "\\)"]],
+    displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+    processEscapes: true,
+    tags: "ams"
+  },
+  options: {
+    skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  }
+};
 </script>
-<script>MathJax = {tex: {inlineMath: [["$", "$"]]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
 
 </body>
 </html>

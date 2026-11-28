@@ -50,6 +50,7 @@ jobs:
         run: |
           pip install --upgrade pip
           pip install -r /opt/Gmeek/requirements.txt
+          pip install markdown-it-py mdit-py-plugins linkify-it-py
 
       - name: Generate new html
         if: ${{ github.event_name != 'push' }}
@@ -60,10 +61,13 @@ jobs:
           cp -a /opt/Gmeek/docs ${{ github.workspace }} 
           cp -a /opt/Gmeek/backup ${{ github.workspace }} 
           cp /opt/Gmeek/blogBase.json ${{ github.workspace }} 
+          cd ${{ github.workspace }}
+          python scripts/rebuild_local_docs.py
 
-      - name: Sync Tsoding Emacs static assets & metadata
+      - name: Sync Emacs static assets & metadata
+        if: ${{ github.event_name == 'push' }}
         run: |
-          python scripts/sync_tsoding_meta.py
+          python scripts/sync_blog_meta.py
           
       - name: update html
         if: ${{ github.event_name != 'push' }}

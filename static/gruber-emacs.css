@@ -1,7 +1,6 @@
 /* ==========================================================================
-   SISTINE=Blog — Tsoding × Gruber Darker × Sistine's .emacs Theme
-   Palette: rexim/gruber-darker-theme + tsoding.github.io
-   Fonts: Cantarell (Tsoding) + Fira Code (Sistine .emacs) + Noto Sans SC
+   SISTINE=Blog — Gruber Darker × Sistine's .emacs Theme
+   Fonts: Cantarell + Fira Code + Noto Sans SC
    ========================================================================== */
 
 :root,
@@ -92,7 +91,6 @@
   color-scheme: light;
 }
 
-/* Reset & Base */
 *,
 *::before,
 *::after {
@@ -116,7 +114,7 @@ body {
   line-height: 1.65;
   display: flex;
   flex-direction: column;
-  padding-bottom: 50px; /* space for fixed Emacs mode-line + minibuffer */
+  padding-bottom: 50px;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -126,7 +124,7 @@ body {
   color: var(--gd-fg-bright);
 }
 
-/* Optional Retro Tsoding Stream CRT Mode (M-x toggle-crt-scanlines) */
+/* Optional Retro CRT Scanline Filter */
 body.crt-mode::after {
   content: "";
   position: fixed;
@@ -159,7 +157,6 @@ select {
   color: inherit;
 }
 
-/* Hide legacy Gmeek purple floating TOC button if old issue scripts inject it */
 .toc-icon,
 .markdown-body > .toc {
   display: none !important;
@@ -295,7 +292,6 @@ select {
   font-size: 10.5px;
 }
 
-/* Reading Progress Bar (Post pages) */
 .reading-progress-track {
   position: sticky;
   top: 36px;
@@ -335,7 +331,7 @@ body.sidebar-collapsed .emacs-sidebar {
 }
 
 /* ==========================================================================
-   Left Window: Tsoding Hero + 3D Formula + Judge Button + Dired Tags
+   Left Window: Profile + 3D Projection + Judge Button + Dired Tags
    ========================================================================== */
 .emacs-sidebar {
   border-right: 1px solid var(--gd-border-strong);
@@ -365,19 +361,18 @@ body.sidebar-collapsed .emacs-sidebar {
   font-weight: 600;
 }
 
-/* Tsoding Hero Box inside Sidebar */
-.tsoding-hero-box {
+.profile-hero-box {
   text-align: left;
 }
 
-.tsoding-identity-row {
+.profile-identity-row {
   display: flex;
   align-items: center;
   gap: 12px;
   margin-bottom: 12px;
 }
 
-.tsoding-avatar {
+.profile-avatar {
   width: 54px;
   height: 54px;
   object-fit: cover;
@@ -387,13 +382,13 @@ body.sidebar-collapsed .emacs-sidebar {
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.tsoding-avatar:hover {
+.profile-avatar:hover {
   border-color: var(--gd-green);
   transform: translateY(-1px);
 }
 
-.tsoding-title-wrap h1,
-.tsoding-title-wrap .site-title-link {
+.profile-title-wrap h1,
+.profile-title-wrap .site-title-link {
   font-family: 'Cantarell', 'Fira Code', sans-serif;
   font-size: 26px;
   font-weight: 700;
@@ -407,7 +402,7 @@ body.sidebar-collapsed .emacs-sidebar {
   gap: 4px;
 }
 
-.tsoding-title-wrap .site-title-link:hover {
+.profile-title-wrap .site-title-link:hover {
   color: var(--gd-yellow);
 }
 
@@ -448,7 +443,7 @@ body.sidebar-collapsed .emacs-sidebar {
   color: var(--gd-niagara);
 }
 
-.tsoding-links-row {
+.profile-links-row {
   display: flex;
   flex-wrap: wrap;
   gap: 8px 14px;
@@ -456,7 +451,7 @@ body.sidebar-collapsed .emacs-sidebar {
   font-size: 15px;
 }
 
-.tsoding-link {
+.profile-link {
   color: var(--gd-green);
   border-bottom: 1px solid currentColor;
   padding-bottom: 1px;
@@ -470,11 +465,11 @@ body.sidebar-collapsed .emacs-sidebar {
   padding-right: 0;
 }
 
-.tsoding-link:hover {
+.profile-link:hover {
   color: var(--gd-yellow);
 }
 
-/* Feature #1: Tsoding formula (x' = x/z) 3D Canvas Widget */
+/* 3D Perspective Projection Canvas Widget (x' = x/z) */
 .formula-canvas-wrap {
   position: relative;
   background: var(--gd-bg-deep);
@@ -537,7 +532,7 @@ body.sidebar-collapsed .emacs-sidebar {
   background: var(--gd-yellow-dim);
 }
 
-/* Feature #3: Tsoding /button/ × Competitive Programming Judge Button */
+/* Competitive Programming OJ Verdict Button */
 .judge-box {
   background: var(--gd-bg-deep);
   border: 1px solid var(--gd-border-strong);
@@ -617,8 +612,7 @@ body.sidebar-collapsed .emacs-sidebar {
   background: var(--gd-red-dim);
 }
 
-.verdict-tle,
-.verdict-nob {
+.verdict-tle {
   color: var(--gd-yellow);
   background: var(--gd-yellow-dim);
 }
@@ -698,7 +692,6 @@ body.sidebar-collapsed .emacs-sidebar {
   flex-direction: column;
 }
 
-/* Org-Modern Buffer Preamble & Dashboard */
 .org-preamble {
   padding: 20px 28px 16px;
   border-bottom: 1px solid var(--gd-border);
@@ -760,7 +753,7 @@ body.sidebar-collapsed .emacs-sidebar {
   margin-left: 4px;
 }
 
-/* Contribution / Blog Activity Heatmap */
+/* 52-Week Activity Heatmap */
 .heatmap-panel {
   background: var(--gd-bg-deep);
   border: 1px solid var(--gd-border);
@@ -827,7 +820,7 @@ body.sidebar-collapsed .emacs-sidebar {
   transform: scale(1.18);
 }
 
-/* Isearch / Buffer Controls Toolbar */
+/* Isearch Toolbar */
 .buffer-toolbar {
   display: flex;
   align-items: center;
@@ -1058,7 +1051,6 @@ body.linum-off .post-buffer-row {
   font-size: 14px;
 }
 
-/* Pagination Bar */
 .emacs-pagination {
   display: flex;
   align-items: center;
@@ -1227,7 +1219,7 @@ body.linum-off .post-buffer-row {
 .imenu-depth-4 { padding-left: 26px; font-size: 11px; }
 
 /* ==========================================================================
-   Markdown Body Typography (Gruber Darker + Org-Modern)
+   Markdown Body Typography & Alerts (Gruber Darker + Org-Modern)
    ========================================================================== */
 .markdown-body {
   font-family: 'Noto Sans SC', 'Cantarell', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -1324,6 +1316,64 @@ body.linum-off .post-buffer-row {
   margin-bottom: 0;
 }
 
+/* GitHub-flavored Markdown Alerts (> [!note], > [!tip], > [!important], > [!warning], > [!caution]) */
+.markdown-alert {
+  margin: 1.25em 0;
+  padding: 12px 16px;
+  border: 1px solid var(--gd-border-strong);
+  border-left-width: 3px;
+  background: var(--gd-bg-panel);
+  color: var(--gd-fg);
+}
+
+.markdown-alert > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown-alert .markdown-alert-title {
+  font-family: 'Fira Code', monospace;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0 0 6px 0;
+}
+
+.markdown-alert-note {
+  border-left-color: var(--gd-niagara);
+}
+.markdown-alert-note .markdown-alert-title {
+  color: var(--gd-niagara);
+}
+
+.markdown-alert-tip {
+  border-left-color: var(--gd-green);
+}
+.markdown-alert-tip .markdown-alert-title {
+  color: var(--gd-green);
+}
+
+.markdown-alert-important {
+  border-left-color: var(--gd-yellow);
+}
+.markdown-alert-important .markdown-alert-title {
+  color: var(--gd-yellow);
+}
+
+.markdown-alert-warning {
+  border-left-color: var(--gd-brown);
+}
+.markdown-alert-warning .markdown-alert-title {
+  color: var(--gd-brown);
+}
+
+.markdown-alert-caution {
+  border-left-color: var(--gd-red);
+}
+.markdown-alert-caution .markdown-alert-title {
+  color: var(--gd-red-bright);
+}
+
 .markdown-body hr {
   border: none;
   border-top: 1px dashed var(--gd-border-strong);
@@ -1362,7 +1412,6 @@ body.linum-off .post-buffer-row {
   background: var(--gd-bg-soft);
 }
 
-/* Inline code */
 .markdown-body :not(pre) > code {
   font-family: 'Fira Code', monospace;
   font-size: 0.88em;
@@ -1372,18 +1421,40 @@ body.linum-off .post-buffer-row {
   padding: 0.12em 0.4em;
 }
 
-/* MathJax Overflow Protection */
-.markdown-body mjx-container[display="true"] {
+/* Display Math Container */
+.math-display-block {
+  margin: 1.15em 0;
+  padding: 10px 14px;
+  background: var(--gd-bg-soft);
+  border: 1px solid var(--gd-border);
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 10px 12px;
-  margin: 1em 0 !important;
+}
+
+.math-display-block mjx-container[display="true"] {
+  margin: 0.2em 0 !important;
+}
+
+.markdown-body > mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 10px 14px;
+  margin: 1.15em 0 !important;
   background: var(--gd-bg-soft);
   border: 1px solid var(--gd-border);
 }
 
 /* ==========================================================================
-   Gruber Darker Code Blocks (simpc-mode / tuareg-mode + Relative Line Nums)
+   Emacs Gruber Darker Syntax Highlighting (ACM C++ / simpc-mode / tuareg)
+   Exact faces from gruber-darker-theme.el:
+   - font-lock-keyword-face      : #ffdd33 bold (.gd-kw)
+   - font-lock-type-face         : #95a99f      (.gd-ty)
+   - font-lock-function-name-face: #96a6c8      (.gd-fn)
+   - font-lock-string-face       : #73c936      (.gd-str)
+   - font-lock-comment-face      : #cc8c3c      (.gd-cmt)
+   - font-lock-preprocessor-face : #95a99f      (.gd-pp)
+   - font-lock-constant-face     : #95a99f      (.gd-cst)
+   - font-lock-warning-face      : #f43841      (.gd-warn)
    ========================================================================== */
 .code-buffer-frame,
 .markdown-body .highlight,
@@ -1477,52 +1548,32 @@ body.linum-off .post-buffer-row {
   background: transparent;
 }
 
-/* Official Gruber Darker Syntax Faces (.pl-* from GitHub Markdown / Starry Night) */
-.pl-k,
-.pl-s .pl-s1,
-.pl-st {
-  color: var(--gd-yellow) !important;
-  font-weight: 600;
+.gd-kw {
+  color: var(--gd-yellow);
+  font-weight: 700;
 }
 
-.pl-c,
-.pl-c span {
-  color: var(--gd-brown) !important;
-  font-style: italic;
+.gd-ty,
+.gd-pp,
+.gd-cst {
+  color: var(--gd-quartz);
 }
 
-.pl-s,
-.pl-pds,
-.pl-sr,
-.pl-cce {
-  color: var(--gd-green) !important;
+.gd-fn {
+  color: var(--gd-niagara);
 }
 
-.pl-en,
-.pl-entity {
-  color: var(--gd-niagara) !important;
+.gd-str {
+  color: var(--gd-green);
 }
 
-.pl-c1,
-.pl-v,
-.pl-smi,
-.pl-smw {
-  color: var(--gd-fg) !important;
+.gd-cmt {
+  color: var(--gd-brown);
 }
 
-.pl-bu,
-.pl-ent,
-.pl-e {
-  color: var(--gd-quartz) !important;
-}
-
-.pl-ii,
-.pl-md {
-  color: var(--gd-red-bright) !important;
-}
-
-.pl-mi1 {
-  color: var(--gd-green) !important;
+.gd-warn {
+  color: var(--gd-red-bright);
+  font-weight: 700;
 }
 
 /* Post Footer Navigation & Comments */
@@ -1599,7 +1650,6 @@ body.linum-off .post-buffer-row {
   color: var(--gd-yellow);
 }
 
-/* Footer inside main buffer */
 .emacs-buffer-footer {
   margin-top: auto;
   padding: 16px 28px;
@@ -1719,7 +1769,7 @@ body.linum-off .post-buffer-row {
 }
 
 /* ==========================================================================
-   Feature #2: ivy-posframe / smex M-x Command Palette & Modals
+   ivy-posframe / smex M-x Command Palette & Modals
    ========================================================================== */
 .posframe-backdrop {
   position: fixed;
@@ -1857,7 +1907,6 @@ body.linum-off .post-buffer-row {
   color: var(--gd-quartz);
 }
 
-/* Modal Body for *formula.c*, *init.el*, and Keybindings Help */
 .modal-buffer-body {
   padding: 16px 18px;
   max-height: 76vh;
@@ -1912,7 +1961,6 @@ body.linum-off .post-buffer-row {
   font-weight: 600;
 }
 
-/* Tag.html dedicated view tweaks */
 .tag-cloud-wrap {
   display: flex;
   flex-wrap: wrap;
@@ -1937,7 +1985,6 @@ body.linum-off .post-buffer-row {
   background: var(--gd-yellow-dim);
 }
 
-/* Mobile Floating TOC Trigger */
 .mobile-imenu-btn {
   display: none;
   position: fixed;
@@ -1953,9 +2000,6 @@ body.linum-off .post-buffer-row {
   cursor: pointer;
 }
 
-/* ==========================================================================
-   Responsive Breakpoints
-   ========================================================================== */
 @media (max-width: 1120px) {
   .article-workspace {
     grid-template-columns: minmax(0, 1fr);

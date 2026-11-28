@@ -1,6 +1,6 @@
 /* ==========================================================================
-   SISTINE=Blog — Tsoding × Gruber Darker × Sistine's .emacs Runtime
-   Zero dependencies • Vanilla JS • Emacs Evil + Smex + Tsoding 3D Formula
+   SISTINE=Blog — Gruber Darker × Sistine's .emacs Runtime
+   Zero dependencies • Vanilla JS • Emacs Evil + Smex + 3D Projection + ACM C++
    ========================================================================== */
 (function () {
   'use strict';
@@ -17,7 +17,7 @@
     searchQuery: '',
     sortBy: 'newest',
     showAllOnHome: false,
-    linumMode: localStorage.getItem('sistine_linum_mode') || 'relative', // 'relative' | 'absolute' | 'off'
+    linumMode: localStorage.getItem('sistine_linum_mode') || 'relative',
     crtMode: localStorage.getItem('sistine_crt_mode') === '1',
     sidebarCollapsed: localStorage.getItem('sistine_sidebar_collapsed') === '1',
     ivyOpen: false,
@@ -40,9 +40,6 @@
     }
   };
 
-  /* ------------------------------------------------------------------------
-     Utility Helpers
-     ------------------------------------------------------------------------ */
   function escapeHtml(str) {
     return String(str || '')
       .replace(/&/g, '&amp;')
@@ -51,7 +48,6 @@
       .replace(/"/g, '&quot;');
   }
 
-  // Convert literal markdown **bold** inside issue titles into clean HTML
   function formatInlineTitle(rawTitle) {
     const safe = escapeHtml(rawTitle || '');
     return safe.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
@@ -97,6 +93,93 @@
     const w = Number(words) || 0;
     if (!w) return '';
     return w >= 1000 ? (w / 1000).toFixed(1) + 'k' : String(w);
+  }
+
+  /* ------------------------------------------------------------------------
+     Client-Side ACM C++ / OCaml Fallback Highlighter (matches render_markdown.py)
+     ------------------------------------------------------------------------ */
+  const CPP_KW = new Set([
+    'auto','break','case','const','continue','default','do','else','enum','extern',
+    'for','goto','if','register','return','sizeof','static','struct','switch','typedef',
+    'union','volatile','while','alignas','alignof','and','asm','catch','class','concept',
+    'const_cast','consteval','constexpr','constinit','decltype','delete','dynamic_cast',
+    'explicit','false','friend','inline','mutable','namespace','new','noexcept','not',
+    'nullptr','operator','or','private','protected','public','reinterpret_cast','requires',
+    'static_assert','static_cast','template','this','thread_local','throw','true','try',
+    'typeid','typename','using','virtual','wchar_t','xor','rep','rrep','each','elif'
+  ]);
+
+  const CPP_TY = new Set([
+    'char','int','long','short','void','bool','float','double','signed','unsigned',
+    'int8_t','uint8_t','int16_t','uint16_t','int32_t','uint32_t','int64_t','uint64_t',
+    '__int128','size_t','ptrdiff_t','ll','ull','ld','i32','i64','u32','u64','i128','u128',
+    'Int','uint','pii','pll','pdd','tuplis','vi','vl','vvi','vvl','V','vv','vvv','vc','vvc',
+    'mint','mm','modint','modint998244353','modint1000000007','string','vector','pair',
+    'tuple','array','set','multiset','map','multimap','unordered_set','unordered_map',
+    'queue','priority_queue','pq','deque','stack','bitset','span','function','optional'
+  ]);
+
+  const CPP_CST = new Set([
+    'INF','LINF','MINF','DINF','MOD','MODD','PI','NULL','EOF','INT_MAX','INT_MIN','LLONG_MAX','LLONG_MIN'
+  ]);
+
+  function highlightCppClient(rawCode) {
+    const re = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(^[ \t]*#[ \t]*include[ \t]*(?:<[^>\n]+>|"[^"\n]+"))|(^[ \t]*#[ \t]*[a-zA-Z_]\w*)|("(?:\\.|[^"\\\n])*")|(\b(?:0[xXbB][0-9a-fA-F']+|(?:\d[\d']*(?:\.[\d']+)?|\.\d[\d']*)(?:[eEpP][+-]?\d[\d']*)?)[uUlLfF]*\b)|('(?:\\.|[^'\\\n]){1,4}')|(\b[a-zA-Z_]\w*(?=::))|(\b[a-zA-Z_]\w*\b)/gm;
+    let out = '';
+    let last = 0;
+    let prevWord = '';
+    let m;
+    while ((m = re.exec(rawCode)) !== null) {
+      if (m.index > last) {
+        const gap = rawCode.slice(last, m.index);
+        out += escapeHtml(gap);
+        if (gap.trim()) prevWord = '';
+      }
+      const tok = m[0];
+      if (m[1]) {
+        out += '<span class="gd-cmt">' + escapeHtml(tok) + '</span>';
+        prevWord = '';
+      } else if (m[2]) {
+        const im = tok.match(/^([ \t]*#[ \t]*include[ \t]*)(.*)$/);
+        out += im
+          ? '<span class="gd-pp">' + escapeHtml(im[1]) + '</span><span class="gd-str">' + escapeHtml(im[2]) + '</span>'
+          : '<span class="gd-pp">' + escapeHtml(tok) + '</span>';
+        prevWord = '';
+      } else if (m[3]) {
+        out += '<span class="gd-pp">' + escapeHtml(tok) + '</span>';
+        prevWord = tok.trim();
+      } else if (m[4] || m[6]) {
+        out += '<span class="gd-str">' + escapeHtml(tok) + '</span>';
+        prevWord = '';
+      } else if (m[5]) {
+        out += escapeHtml(tok);
+        prevWord = '';
+      } else if (m[7]) {
+        out += '<span class="gd-ty">' + escapeHtml(tok) + '</span>';
+        prevWord = '';
+      } else if (m[8]) {
+        const after = rawCode.slice(re.lastIndex);
+        if (['struct', 'class', 'enum', 'namespace', 'typename'].includes(prevWord)) {
+          out += '<span class="gd-ty">' + escapeHtml(tok) + '</span>';
+        } else if (prevWord === '#define') {
+          out += '<span class="gd-fn">' + escapeHtml(tok) + '</span>';
+        } else if (CPP_KW.has(tok)) {
+          out += '<span class="gd-kw">' + escapeHtml(tok) + '</span>';
+        } else if (CPP_TY.has(tok)) {
+          out += '<span class="gd-ty">' + escapeHtml(tok) + '</span>';
+        } else if (CPP_CST.has(tok)) {
+          out += '<span class="gd-cst">' + escapeHtml(tok) + '</span>';
+        } else if ((CPP_TY.has(prevWord) || ['auto', 'inline', 'constexpr', 'static'].includes(prevWord)) && /^[ \t]*\(/.test(after)) {
+          out += '<span class="gd-fn">' + escapeHtml(tok) + '</span>';
+        } else {
+          out += escapeHtml(tok);
+        }
+        prevWord = tok;
+      }
+      last = re.lastIndex;
+    }
+    if (last < rawCode.length) out += escapeHtml(rawCode.slice(last));
+    return out;
   }
 
   /* ------------------------------------------------------------------------
@@ -151,7 +234,7 @@
     localStorage.setItem('sistine_crt_mode', STATE.crtMode ? '1' : '0');
     applyFrameModes();
     echoMessage(
-      'Tsoding CRT scanline filter ' +
+      'CRT scanline filter ' +
         (STATE.crtMode ? '<span class="echo-ok">enabled</span>' : 'disabled')
     );
   };
@@ -164,7 +247,7 @@
   };
 
   /* ------------------------------------------------------------------------
-     Emacs Relative Line Numbers Engine (display-line-numbers-type 'relative')
+     Emacs Relative Line Numbers Engine
      ------------------------------------------------------------------------ */
   function updatePostRelativeLinums() {
     const rows = Array.from(document.querySelectorAll('.post-buffer-row')).filter(
@@ -344,7 +427,6 @@
         escapeHtml(topTagEntry[0]) + '<span class="stat-unit">×' + topTagEntry[1] + '</span>';
     }
 
-    // Build 52-week Heatmap anchored on latest post date or current date
     const grid = document.getElementById('heatmapGrid');
     if (!grid) return;
 
@@ -360,9 +442,10 @@
     });
 
     const endDate = new Date(maxTime);
-    // Align end to Saturday of that week so 52*7 columns form neat Sun..Sat rows
     const endDay = endDate.getUTCDay();
-    const alignedEnd = new Date(Date.UTC(endDate.getUTCFullYear(), endDate.getUTCMonth(), endDate.getUTCDate() + (6 - endDay)));
+    const alignedEnd = new Date(
+      Date.UTC(endDate.getUTCFullYear(), endDate.getUTCMonth(), endDate.getUTCDate() + (6 - endDay))
+    );
     const totalDays = 52 * 7;
     const cells = [];
 
@@ -470,7 +553,6 @@
   function enhanceExistingPostRows() {
     const container = document.getElementById('postBufferList');
     if (!container) return;
-    // Format **bold** in SSR titles & add word counts from blogMeta
     const byUrl = {};
     STATE.posts.forEach((p) => {
       byUrl[p.postUrl] = p;
@@ -665,10 +747,9 @@
   }
 
   /* ------------------------------------------------------------------------
-     Feature #1: Tsoding "formula" 3D Wireframe Engine (x' = x/z, y' = y/z)
+     3D Perspective Projection Wireframe Engine (x' = x/z, y' = y/z)
      ------------------------------------------------------------------------ */
   function build3DMeshes() {
-    // 1. Projected 4D Tesseract / Dual Cube (Tsoding classic)
     const tVerts = [];
     const tEdges = [];
     for (let i = 0; i < 8; i++) {
@@ -677,7 +758,7 @@
       const sz = i & 4 ? 1 : -1;
       tVerts.push({ x: sx * 0.72, y: sy * 0.72, z: sz * 0.72 });
       tVerts.push({ x: sx * 0.34, y: sy * 0.34, z: sz * 0.34 });
-      tEdges.push([i * 2, i * 2 + 1, 1]); // inner-outer strut
+      tEdges.push([i * 2, i * 2 + 1, 1]);
     }
     for (let i = 0; i < 8; i++) {
       for (let b = 0; b < 3; b++) {
@@ -689,7 +770,6 @@
       }
     }
 
-    // 2. 3D Segment Tree Pyramid (Tribute to Sistine's SegTree & Monoids post)
     const sVerts = [];
     const sEdges = [];
     const levels = [
@@ -733,7 +813,6 @@
       sEdges.push([offsets[3] + k, offsets[3] + k + 1, 0]);
     }
 
-    // 3. 3D DP State Lattice (Tribute to Nachia DP series)
     const dVerts = [];
     const dEdges = [];
     const N = 3;
@@ -770,7 +849,6 @@
       }
     }
 
-    // 4. Parametric Torus
     const rVerts = [];
     const rEdges = [];
     const U = 14;
@@ -879,14 +957,11 @@
       const scale = 1.32;
 
       const projected = mesh.verts.map((v) => {
-        // rotate_xz (yaw)
         const x1 = v.x * cy - v.z * sy;
         const z1 = v.x * sy + v.z * cy;
-        // rotate_yz (pitch)
         const y2 = v.y * cp - z1 * sp;
         const z2 = v.y * sp + z1 * cp + STATE.formula.dz;
         const invZ = 1 / Math.max(0.25, z2);
-        // Tsoding's One Formula: p' = p / z
         const px = x1 * invZ * scale * aspect;
         const py = y2 * invZ * scale;
         return {
@@ -940,7 +1015,6 @@
     }
     requestAnimationFrame(tick);
 
-    // Wire up model/toggle buttons
     document.querySelectorAll('[data-formula-model]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const m = btn.getAttribute('data-formula-model');
@@ -984,23 +1058,21 @@
   }
 
   /* ------------------------------------------------------------------------
-     Feature #3: Tsoding /button/ × Competitive Programming Judge Easter Egg
+     Competitive Programming OJ Verdict Button
      ------------------------------------------------------------------------ */
   const JUDGE_EVENTS = [
     { pill: 'AC', cls: 'verdict-ac', msg: 'Accepted (4ms, 3.2MB) — 样例全过直接一发入魂！' },
     { pill: 'AC', cls: 'verdict-ac', msg: 'Accepted (18ms) — 换根 DP 状态转移零瑕疵！' },
     { pill: 'WA', cls: 'verdict-wa', msg: 'Wrong Answer on test 2 — 十年 OI 一场空，不开 long long 见祖宗。' },
     { pill: 'WA', cls: 'verdict-wa', msg: 'Wrong Answer on test 59 — 模数 998244353 写成了 1000000007！' },
-    { pill: 'TLE', cls: 'verdict-tle', msg: 'Time Limit Exceeded — 凸数列没用 min-plus 卷积，O(N²) 当场去世。' },
-    { pill: 'NOB.H', cls: 'verdict-nob', msg: 'cc -o nob nob.c && ./nob — 0 npm packages, 0 bloat, pure C!' },
-    { pill: 'EMACS', cls: 'verdict-emacs', msg: 'M-x simpc-mode: g++ -O2 -std=c++20 -Wall sol.cpp — Compilation finished.' },
+    { pill: 'TLE', cls: 'verdict-tle', msg: 'Time Limit Exceeded — 凸数列没用 min-plus 卷积，O(N²) 超时。' },
+    { pill: 'EMACS', cls: 'verdict-emacs', msg: 'M-x compile: g++ -O2 -std=c++20 -Wall sol.cpp — Compilation finished.' },
     { pill: 'OCAML', cls: 'verdict-emacs', msg: 'utop # let solve = List.fold_left monoid_op e xs — val solve : int = 42' },
-    { pill: 'AC', cls: 'verdict-ac', msg: 'Accepted (1ms) — 幺半群满足结合律，懒标记下传稳如老狗！' },
+    { pill: 'AC', cls: 'verdict-ac', msg: 'Accepted (1ms) — 幺半群满足结合律，懒标记下传稳稳通过！' },
     { pill: 'RE', cls: 'verdict-re', msg: 'Runtime Error (SIGSEGV) — 线段树数组只开了 2*N 没开 4*N！' },
-    { pill: 'NOB.H', cls: 'verdict-nob', msg: 'Tsoding: "Have you tried projecting p\' = p / z without a game engine?"' },
     { pill: 'TLE', cls: 'verdict-tle', msg: 'TLE on pretest 12 — std::endl 忘改成 "\\n"，喜提罚时 +20。' },
     { pill: 'EMACS', cls: 'verdict-emacs', msg: 'gruber-darker-theme loaded • Fira Code Retina • relative line numbers ON.' },
-    { pill: 'AC', cls: 'verdict-ac', msg: 'AtCoder Rating +48 — 水色 / 青色冲刺中！' }
+    { pill: 'AC', cls: 'verdict-ac', msg: 'AtCoder Rating +48 — 状态火热，继续上分！' }
   ];
 
   function initJudgeButton() {
@@ -1019,9 +1091,9 @@
 
       let ev;
       if (clicks === 1) {
-        ev = { pill: 'HELLO', cls: 'verdict-ac', msg: 'First submission! (致敬 tsoding.github.io/button/)' };
+        ev = { pill: 'AC', cls: 'verdict-ac', msg: 'First submission Accepted (0ms)!' };
       } else if (clicks === 42) {
-        ev = { pill: '42', cls: 'verdict-nob', msg: 'Milestone #42 — 宇宙、生命与动态规划的终极答案！' };
+        ev = { pill: '42', cls: 'verdict-tle', msg: 'Milestone #42 — 宇宙、生命与动态规划的终极答案！' };
       } else if (clicks % 25 === 0) {
         ev = { pill: 'AK!', cls: 'verdict-ac', msg: 'Milestone #' + clicks + ' — 全场穿题 AK！Rating 暴涨！' };
       } else {
@@ -1044,24 +1116,25 @@
   }
 
   /* ------------------------------------------------------------------------
-     Article Reading Enhancements (post.html): Imenu TOC, Code Headers, Prev/Next
+     Article Reading Enhancements (post.html): Imenu TOC, ACM C++ Code Buffers
      ------------------------------------------------------------------------ */
-  function detectCodeMode(classStr) {
-    const s = (classStr || '').toLowerCase();
-    if (s.includes('c++') || s.includes('cpp') || s.includes('-c')) return 'simpc-mode • C/C++';
+  function detectCodeMode(node, pre) {
+    const attrMode = node.getAttribute && node.getAttribute('data-emacs-mode');
+    if (attrMode) return attrMode;
+    const s = ((node.className || '') + ' ' + (pre.className || '')).toLowerCase();
+    if (s.includes('c++') || s.includes('cpp') || s.includes('-c')) return 'acm-c++-mode • C++';
     if (s.includes('ocaml') || s.includes('ml')) return 'tuareg-mode • OCaml';
-    if (s.includes('python') || s.includes('py')) return 'python-ts-mode • Python';
+    if (s.includes('python') || s.includes('py')) return 'python-mode • Python';
     if (s.includes('haskell')) return 'haskell-mode • Haskell';
     if (s.includes('typst')) return 'typst-ts-mode • Typst';
     if (s.includes('rust')) return 'rust-mode • Rust';
     if (s.includes('sh') || s.includes('bash')) return 'sh-mode • Shell';
-    return 'prog-mode • Code';
+    return 'fundamental-mode • Text';
   }
 
   function initPostArticleFeatures() {
     if (PAGE_KIND !== 'post') return;
 
-    // Clean **bold** in article <h1> and tab
     const titleEl = document.getElementById('articleMainTitle');
     if (titleEl) {
       const raw = titleEl.getAttribute('data-raw-title') || titleEl.textContent;
@@ -1071,7 +1144,6 @@
     const body = document.getElementById('postBody');
     if (!body) return;
 
-    // 1. Enhance code blocks into Gruber Darker simpc-mode / tuareg-mode buffers with relative line numbers
     const rawPreBlocks = Array.from(body.querySelectorAll('div.highlight, pre.notranslate'));
     const handledPres = new Set();
 
@@ -1081,9 +1153,15 @@
       handledPres.add(pre);
 
       const wrapperTarget = node.classList.contains('highlight') ? node : pre;
-      const modeName = detectCodeMode(node.className + ' ' + pre.className);
+      const modeName = detectCodeMode(wrapperTarget, pre);
       const rawText = pre.innerText.replace(/\n$/, '');
       const lineCount = Math.max(1, rawText.split('\n').length);
+
+      // If a code block came from legacy un-tokenized HTML (e.g. .pl-* spans), re-highlight cleanly with ACM C++ lexer
+      if (pre.getAttribute('data-pre-highlighted') !== '1' && modeName.includes('C++')) {
+        pre.innerHTML = highlightCppClient(rawText);
+        pre.setAttribute('data-pre-highlighted', '1');
+      }
 
       const frame = document.createElement('div');
       frame.className = 'code-buffer-frame';
@@ -1120,7 +1198,6 @@
         wrapperTarget.parentNode.removeChild(wrapperTarget);
       }
 
-      // Hover code block to compute Emacs relative line numbers inside code!
       pre.addEventListener('mousemove', (e) => {
         if (STATE.linumMode !== 'relative') return;
         const rect = pre.getBoundingClientRect();
@@ -1157,7 +1234,6 @@
       });
     });
 
-    // 2. Build *imenu* Outline Sidebar + Scroll Spy + Reading Progress
     const headings = Array.from(body.querySelectorAll('h1, h2, h3, h4'));
     const imenuList = document.getElementById('imenuList');
     const imenuSidebar = document.getElementById('imenuSidebar');
@@ -1250,21 +1326,21 @@
       wordsEl.textContent = cur.wordCount + ' 字 (~' + estimateReadMin(cur.wordCount) + ' min)';
     }
     if (tagsEl && (cur.labels || []).length) {
-      tagsEl.innerHTML = cur.labels
-        .map(
-          (lb) =>
-            '<a class="org-tag" href="' +
-            SITE_ROOT +
-            '/tag.html#' +
-            encodeURIComponent(lb) +
-            '">:' +
-            escapeHtml(lb) +
-            '</a>'
-        )
-        .join('') + ':';
+      tagsEl.innerHTML =
+        cur.labels
+          .map(
+            (lb) =>
+              '<a class="org-tag" href="' +
+              SITE_ROOT +
+              '/tag.html#' +
+              encodeURIComponent(lb) +
+              '">:' +
+              escapeHtml(lb) +
+              '</a>'
+          )
+          .join('') + ':';
     }
 
-    // Prev / Next post cards (STATE.posts is newest-first)
     const navWrap = document.getElementById('postPrevNextNav');
     if (!navWrap) return;
     const newer = idx > 0 ? STATE.posts[idx - 1] : null;
@@ -1290,7 +1366,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Feature #2: ivy-posframe / smex M-x Command Palette & Modals
+     ivy-posframe / smex M-x Command Palette & Modals
      ------------------------------------------------------------------------ */
   function getCommandCatalog() {
     const cmds = [
@@ -1304,22 +1380,22 @@
       {
         kind: 'M-x',
         kindCls: 'kind-cmd',
-        title: 'formula-playground — 打开 Tsoding 3D (x\'=x/z) 交互渲染器',
+        title: 'formula-playground — 打开 3D 透视投影 (x\'=x/z) 交互渲染器',
         anno: '*formula.c*',
         run: () => window.sistineOpenModal('formulaModal')
       },
       {
         kind: 'M-x',
         kindCls: 'kind-cmd',
-        title: 'view-dotfiles-emacs — 查看 Sistine 的 .emacs 配置缓冲区',
+        title: 'view-dotfiles-emacs — 查看 .emacs 配置缓冲区',
         anno: '~/.emacs',
         run: () => window.sistineOpenModal('emacsConfigModal')
       },
       {
         kind: 'M-x',
         kindCls: 'kind-cmd',
-        title: 'judge-submit — 触发评测机彩蛋按钮 (AC / WA / TLE / nob.h)',
-        anno: 'button',
+        title: 'judge-submit — 触发 OJ 评测机彩蛋按钮 (AC / WA / TLE)',
+        anno: 'verdict',
         run: () => {
           if (window.sistineJudgeClick) window.sistineJudgeClick();
         }
@@ -1548,9 +1624,7 @@
       });
     });
 
-    // Global Emacs + Evil Normal State Keybindings
     window.addEventListener('keydown', (e) => {
-      // Ctrl+K or Alt+X opens smex / ivy-posframe anywhere
       if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (e.altKey && e.key.toLowerCase() === 'x')) {
         e.preventDefault();
         if (STATE.ivyOpen) window.sistineCloseModals();
@@ -1569,7 +1643,6 @@
         if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
           document.activeElement.blur();
         }
-        // Tribute to Sistine's .emacs: (define-key evil-normal-state-map (kbd "<escape>") (lambda () (interactive) (save-some-buffers t)))
         echoMessage('(No changes need to be saved) — <span class="echo-ok">evil-normal-state</span>', '<escape>');
         return;
       }
@@ -1662,9 +1735,6 @@
     setInterval(update, 15000);
   }
 
-  /* ------------------------------------------------------------------------
-     Boot
-     ------------------------------------------------------------------------ */
   document.addEventListener('DOMContentLoaded', () => {
     const curTheme = document.documentElement.getAttribute('data-color-mode') || 'dark';
     const themeLbl = document.getElementById('themeLabelSpan');

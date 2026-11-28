@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cantarell:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../tsoding-emacs.css" />
+  <link rel="stylesheet" href="../gruber-emacs.css" />
   <script>
     (function () {
       var saved = localStorage.getItem("sistine_theme_v2") || "dark";
@@ -36,7 +36,7 @@
 
 
   
-<style>.markdown-alert{padding:0.5rem 1rem;margin-bottom:1rem;border-left:.25em solid var(--borderColor-default,var(--color-border-default));}.markdown-alert .markdown-alert-title {display:flex;font-weight:var(--base-text-weight-medium,500);align-items:center;line-height:1;}.markdown-alert>:first-child {margin-top:0;}.markdown-alert>:last-child {margin-bottom:0;}</style><style>.markdown-alert.markdown-alert-note {border-left-color:var(--borderColor-accent-emphasis, var(--color-accent-emphasis));background-color:var(--color-accent-subtle);}.markdown-alert.markdown-alert-note .markdown-alert-title {color: var(--fgColor-accent,var(--color-accent-fg));}</style><style>.markdown-alert.markdown-alert-tip {border-left-color:var(--borderColor-success-emphasis, var(--color-success-emphasis));background-color:var(--color-success-subtle);}.markdown-alert.markdown-alert-tip .markdown-alert-title {color: var(--fgColor-success,var(--color-success-fg));}</style>
+
 
 </head>
 <body>
@@ -96,19 +96,19 @@
 
   <!-- Main Emacs Split Window Frame -->
   <div class="emacs-frame">
-    <!-- Left Window: Tsoding Hero + 3D Formula + Judge Button + Dired Tags -->
+    <!-- Left Window: Profile + 3D Projection + OJ Verdict + Dired Tags -->
     <aside class="emacs-sidebar" aria-label="Sidebar Buffers">
-      <!-- Section 1: Tsoding Hero Identity (*whoami*) -->
-      <section class="sidebar-buffer-section tsoding-hero-box">
+      <!-- Section 1: Author Identity (*whoami.el*) -->
+      <section class="sidebar-buffer-section profile-hero-box">
         <div class="buffer-section-header">
           <span class="buffer-section-title">*whoami.el*</span>
           <span>gruber-darker</span>
         </div>
-        <div class="tsoding-identity-row">
+        <div class="profile-identity-row">
           <a href="../index.html" title="Home">
-            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="tsoding-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%23101010%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffdd33%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
+            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="profile-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%23101010%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffdd33%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
           </a>
-          <div class="tsoding-title-wrap">
+          <div class="profile-title-wrap">
             <a href="../index.html" class="site-title-link">
               <span>SISTINE=Blog</span><span class="emacs-cursor" aria-hidden="true"></span>
             </a>
@@ -121,18 +121,18 @@
           <div>(<span class="el-kw">rc/require-theme</span> '<span class="el-str">gruber-darker</span>)</div>
         </div>
 
-        <nav class="tsoding-links-row" aria-label="External & Quick Links">
-          <a class="tsoding-link" href="https://atcoder.jp/users/SistineFibel" target="_blank" rel="noopener">atcoder</a>
-          <a class="tsoding-link" href="https://github.com/SistineFibel-2006" target="_blank" rel="noopener">github</a>
-          <a class="tsoding-link" href="https://github.com/SistineFibel-2006/CODE" target="_blank" rel="noopener">code</a>
-          <a class="tsoding-link" href="../tag.html">archive</a>
-          <button type="button" class="tsoding-link" onclick="window.sistineRandomPost()">random</button>
+        <nav class="profile-links-row" aria-label="External & Quick Links">
+          <a class="profile-link" href="https://atcoder.jp/users/SistineFibel" target="_blank" rel="noopener">atcoder</a>
+          <a class="profile-link" href="https://github.com/SistineFibel-2006" target="_blank" rel="noopener">github</a>
+          <a class="profile-link" href="https://github.com/SistineFibel-2006/CODE" target="_blank" rel="noopener">code</a>
+          <a class="profile-link" href="../tag.html">archive</a>
+          <button type="button" class="profile-link" onclick="window.sistineRandomPost()">random</button>
           
           
         </nav>
       </section>
 
-      <!-- Section 2: Tsoding formula (x' = x/z) 3D Wireframe Canvas -->
+      <!-- Section 2: 3D Perspective Projection Canvas (x' = x/z) -->
       <section class="sidebar-buffer-section">
         <div class="buffer-section-header">
           <span class="buffer-section-title">*formula.c*</span>
@@ -155,21 +155,21 @@
         </div>
       </section>
 
-      <!-- Section 3: Tsoding /button/ × CP Verdict Easter Egg -->
+      <!-- Section 3: Competitive Programming OJ Verdict Simulator -->
       <section class="sidebar-buffer-section">
         <div class="buffer-section-header">
-          <span class="buffer-section-title">*judge-button*</span>
-          <span>tsoding/button</span>
+          <span class="buffer-section-title">*oj-judge*</span>
+          <span>verdict-sim</span>
         </div>
         <div class="judge-box">
           <div class="judge-top-row">
             <button type="button" class="judge-submit-btn" id="judgeSubmitBtn">
-              <span>&#9654; Submit / Click Me!</span>
+              <span>&#9654; Submit Solution</span>
             </button>
-            <span class="judge-counter-badge" id="judgeCounterBadge" title="Submission clicks">#0</span>
+            <span class="judge-counter-badge" id="judgeCounterBadge" title="Submission count">#0</span>
           </div>
           <div class="judge-verdict-line" id="judgeVerdictLine">
-            ;; Ready: 点击提交代码或触发 Tsoding / 算法竞赛随机吐槽事件
+            ;; Ready: 点击提交代码，抽取 OJ 评测状态与算法竞赛彩蛋
           </div>
         </div>
       </section>
@@ -223,170 +223,171 @@
 
     <div class="markdown-body" id="postBody"><h3>跟 Nachia DP 博客学DP-11 ：换根 DP</h3>
 <p>将自底向上的树形 DP 的结果对任意根节点一次性计算的 DP 法，叫做<strong>全方位树形 DP（换根 DP）</strong></p>
-<p>从叶子向根计算树 DP 后，对于每个顶点 $v$，将 $v$ 的子节点排成一列并双向计算累积值，这样按照从根到叶子的顺序，就能以每个顶点常数次合并的方式实现与树 DP 相同的聚合。</p>
+<p>从叶子向根计算树 DP 后，对于每个顶点 \(v\)，将 \(v\) 的子节点排成一列并双向计算累积值，这样按照从根到叶子的顺序，就能以每个顶点常数次合并的方式实现与树 DP 相同的聚合。</p>
 <h4>什么是全方位树形 DP？</h4>
-<div class="markdown-alert markdown-alert-tip"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-light-bulb mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p>
+<div class="markdown-alert markdown-alert-tip"><p class="markdown-alert-title">Tip</p>
 <p><strong>[定义1]</strong></p>
 <p>对于某些可s以通过从每个点进行搜索来解决的问题，如果满足特定条件，则可以通过该算法以相同的计算量求出所有顶点的答案.</p>
 </div>
 <p>首先让我们来看个例题</p>
-<div class="markdown-alert markdown-alert-note"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-info mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
-<p>给定一个包含 $N$ 个顶点的树，对于每个顶点，求出从该顶点到最远顶点的距离（经过的边数）</p>
-<p><strong>[约束]</strong>：要求复杂度小于 $O(N^2)$</p>
+<div class="markdown-alert markdown-alert-note"><p class="markdown-alert-title">Note</p>
+<p>给定一个包含 \(N\) 个顶点的树，对于每个顶点，求出从该顶点到最远顶点的距离（经过的边数）</p>
+<p><strong>[约束]</strong>：要求复杂度小于 \(O(N^2)\)</p>
 </div>
-<p>朴素的 $O(N^2)$ 的解法很好思考，$O(N)$ 遍历所有顶点，每个顶点 $O(N)$ 搜索整棵树即可</p>
+<p>朴素的 \(O(N^2)\) 的解法很好思考，\(O(N)\) 遍历所有顶点，每个顶点 \(O(N)\) 搜索整棵树即可</p>
 <p>考虑优化的过程其实与这个朴素的解法有紧密的联系：如果将搜索理解是**「求解树结构的值」<strong>，那么我们可以进一步将其理解为</strong>「计算以自身子节点为根的子树的值，并合并这些结果」**.</p>
 <p>下图用方框表示子树，可以看出，每个子树都是由「以自身为子节点为根的子树」与「根」合并而成的.</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/ba42b521c0800316d3e81f5ad2bd4c60e1dd1f57ef396becce17291d575b4f07/68747470733a2f2f71696974612d757365722d636f6e74656e74732e696d6769782e6e65742f687474707325334125324625324671696974612d696d6167652d73746f72652e73332e61702d6e6f727468656173742d312e616d617a6f6e6177732e636f6d2532463025324631353831333425324636363061343037652d323463372d643764622d363433342d3036306662363034376632332e706e673f69786c69623d72622d342e302e30266175746f3d666f726d6174266769662d713d363026713d373526733d6431663230353636373331396264616532643431366665383830373833643435"><img src="https://camo.githubusercontent.com/ba42b521c0800316d3e81f5ad2bd4c60e1dd1f57ef396becce17291d575b4f07/68747470733a2f2f71696974612d757365722d636f6e74656e74732e696d6769782e6e65742f687474707325334125324625324671696974612d696d6167652d73746f72652e73332e61702d6e6f727468656173742d312e616d617a6f6e6177732e636f6d2532463025324631353831333425324636363061343037652d323463372d643764622d363433342d3036306662363034376632332e706e673f69786c69623d72622d342e302e30266175746f3d666f726d6174266769662d713d363026713d373526733d6431663230353636373331396264616532643431366665383830373833643435" alt="img" data-canonical-src="https://qiita-user-contents.imgix.net/https%3A%2F%2Fqiita-image-store.s3.ap-northeast-1.amazonaws.com%2F0%2F158134%2F660a407e-24c7-d7db-6434-060fb6047f23.png?ixlib=rb-4.0.0&amp;auto=format&amp;gif-q=60&amp;q=75&amp;s=d1f205667319bdae2d416fe880783d45" style="max-width: 100%;"></a></p>
+<p><img src="https://qiita-user-contents.imgix.net/https%3A%2F%2Fqiita-image-store.s3.ap-northeast-1.amazonaws.com%2F0%2F158134%2F660a407e-24c7-d7db-6434-060fb6047f23.png?ixlib=rb-4.0.0&auto=format&gif-q=60&q=75&s=d1f205667319bdae2d416fe880783d45" alt="img" /></p>
 <p>在此问题中，我们考虑对每个子树求解「从子树根节点到最远顶点的距离」这一问题。这与整体问题相同。在合并子树时，可以通过「将子树的解的最大值加上根节点的深度」这一操作来求解。实现该功能的代码如下所示。</p>
-<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">int</span> <span class="pl-en">dfs</span>(<span class="pl-k">int</span> u, <span class="pl-k">int</span> fa = -<span class="pl-c1">1</span>) {
-    <span class="pl-k">int</span> ans = <span class="pl-c1">0</span>;
-    <span class="pl-c1">each</span>(v, e[u]) <span class="pl-k">if</span>(v != fa) {
-        <span class="pl-c1">chmax</span>(ans, <span class="pl-c1">dfs</span>(v, u) + <span class="pl-c1">1</span>);
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-ty">int</span> <span class="gd-fn">dfs</span>(<span class="gd-ty">int</span> u, <span class="gd-ty">int</span> fa = -1) {
+    <span class="gd-ty">int</span> ans = 0;
+    <span class="gd-kw">each</span>(v, e[u]) <span class="gd-kw">if</span>(v != fa) {
+        chmax(ans, dfs(v, u) + 1);
     }
-    <span class="pl-k">return</span> ans;
+    <span class="gd-kw">return</span> ans;
 }</pre></div>
-<p>但是这个显然不是 $O(N)$ 的对吧，加上记忆化才是完整的</p>
-<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">void</span> <span class="pl-en">dfs</span>(<span class="pl-k">int</span> u, <span class="pl-k">int</span> fa = -<span class="pl-c1">1</span>) {
-    <span class="pl-k">if</span>(dp[u][fa] != -<span class="pl-c1">1</span>) <span class="pl-k">return</span> dp[u][fa];
-    <span class="pl-k">int</span> ans = <span class="pl-c1">0</span>;
-    <span class="pl-c1">each</span>(v, e[u]) <span class="pl-k">if</span>(v != fa) {
-        ans = <span class="pl-c1">max</span>(ans, <span class="pl-c1">dfs</span>(v, u) + <span class="pl-c1">1</span>);
+<p>但是这个显然不是 \(O(N)\) 的对吧，加上记忆化才是完整的</p>
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-ty">void</span> <span class="gd-fn">dfs</span>(<span class="gd-ty">int</span> u, <span class="gd-ty">int</span> fa = -1) {
+    <span class="gd-kw">if</span>(dp[u][fa] != -1) <span class="gd-kw">return</span> dp[u][fa];
+    <span class="gd-ty">int</span> ans = 0;
+    <span class="gd-kw">each</span>(v, e[u]) <span class="gd-kw">if</span>(v != fa) {
+        ans = max(ans, dfs(v, u) + 1);
     }
-    <span class="pl-k">return</span> dp[u][fa] = ans;
+    <span class="gd-kw">return</span> dp[u][fa] = ans;
 }</pre></div>
 <p>看上去很优美，对吧</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/8db32483c56eae78bc726f7ac4392de76105f3bae22820bd730f2e5d9adc72d0/68747470733a2f2f71696974612d757365722d636f6e74656e74732e696d6769782e6e65742f687474707325334125324625324671696974612d696d6167652d73746f72652e73332e61702d6e6f727468656173742d312e616d617a6f6e6177732e636f6d2532463025324631353831333425324666663832393734392d366533352d656363612d366431652d3131313963343962343133352e706e673f69786c69623d72622d342e302e30266175746f3d666f726d6174266769662d713d363026713d373526733d3733353832643137373537666431303137363361616265313731323365336566"><img src="https://camo.githubusercontent.com/8db32483c56eae78bc726f7ac4392de76105f3bae22820bd730f2e5d9adc72d0/68747470733a2f2f71696974612d757365722d636f6e74656e74732e696d6769782e6e65742f687474707325334125324625324671696974612d696d6167652d73746f72652e73332e61702d6e6f727468656173742d312e616d617a6f6e6177732e636f6d2532463025324631353831333425324666663832393734392d366533352d656363612d366431652d3131313963343962343133352e706e673f69786c69623d72622d342e302e30266175746f3d666f726d6174266769662d713d363026713d373526733d3733353832643137373537666431303137363361616265313731323365336566" alt="img" data-canonical-src="https://qiita-user-contents.imgix.net/https%3A%2F%2Fqiita-image-store.s3.ap-northeast-1.amazonaws.com%2F0%2F158134%2Fff829749-6e35-ecca-6d1e-1119c49b4135.png?ixlib=rb-4.0.0&amp;auto=format&amp;gif-q=60&amp;q=75&amp;s=73582d17757fd101763aabe17123e3ef" style="max-width: 100%;"></a></p>
+<p><img src="https://qiita-user-contents.imgix.net/https%3A%2F%2Fqiita-image-store.s3.ap-northeast-1.amazonaws.com%2F0%2F158134%2Fff829749-6e35-ecca-6d1e-1119c49b4135.png?ixlib=rb-4.0.0&auto=format&gif-q=60&q=75&s=73582d17757fd101763aabe17123e3ef" alt="img" /></p>
 <p>如果对于这样一个菊花图来说，你会发现，如果我们只提取对<code class="notranslate">ans</code>有影响的部分，就是：</p>
-<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">int</span> ans = <span class="pl-c1">0</span>;
-<span class="pl-en">chmax</span>(ans, dp[root][<span class="pl-c1">0</span>]);
-<span class="pl-en">chmax</span>(ans, dp[root][<span class="pl-c1">1</span>]);
-<span class="pl-en">chmax</span>(ans, dp[root][<span class="pl-c1">2</span>]);
-<span class="pl-en">chmax</span>(ans, dp[root][<span class="pl-c1">3</span>]);
-<span class="pl-en">chmax</span>(ans, dp[root][<span class="pl-c1">4</span>]);
-<span class="pl-en">chmax</span>(ans, dp[root][<span class="pl-c1">5</span>]);
-<span class="pl-en">chmax</span>(ans, dp[root][<span class="pl-c1">6</span>]);</pre></div>
-<p>实际上就是在求： $\max_{v \in e[u]} dp[u][v]$</p>
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-ty">int</span> ans = 0;
+chmax(ans, dp[root][0]);
+chmax(ans, dp[root][1]);
+chmax(ans, dp[root][2]);
+chmax(ans, dp[root][3]);
+chmax(ans, dp[root][4]);
+chmax(ans, dp[root][5]);
+chmax(ans, dp[root][6]);</pre></div>
+<p>实际上就是在求： \(\max_{v \in e[u]} dp[u][v]\)</p>
 <p>而其余的也可以如下图所示：</p>
-<p><a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/bede827f04ec4bffe06c1d0f4951f62b7856c1c117924e4274973b64c3af293e/68747470733a2f2f71696974612d757365722d636f6e74656e74732e696d6769782e6e65742f687474707325334125324625324671696974612d696d6167652d73746f72652e73332e61702d6e6f727468656173742d312e616d617a6f6e6177732e636f6d2532463025324631353831333425324637393131343562362d343466362d313630392d326563342d6331323965353431623939642e706e673f69786c69623d72622d342e302e30266175746f3d666f726d6174266769662d713d363026713d373526733d6631653737653836383530626635373132666233316539303534616261373436"><img src="https://camo.githubusercontent.com/bede827f04ec4bffe06c1d0f4951f62b7856c1c117924e4274973b64c3af293e/68747470733a2f2f71696974612d757365722d636f6e74656e74732e696d6769782e6e65742f687474707325334125324625324671696974612d696d6167652d73746f72652e73332e61702d6e6f727468656173742d312e616d617a6f6e6177732e636f6d2532463025324631353831333425324637393131343562362d343466362d313630392d326563342d6331323965353431623939642e706e673f69786c69623d72622d342e302e30266175746f3d666f726d6174266769662d713d363026713d373526733d6631653737653836383530626635373132666233316539303534616261373436" alt="img" data-canonical-src="https://qiita-user-contents.imgix.net/https%3A%2F%2Fqiita-image-store.s3.ap-northeast-1.amazonaws.com%2F0%2F158134%2F791145b6-44f6-1609-2ec4-c129e541b99d.png?ixlib=rb-4.0.0&amp;auto=format&amp;gif-q=60&amp;q=75&amp;s=f1e77e86850bf5712fb31e9054aba746" style="max-width: 100%;"></a></p>
+<p><img src="https://qiita-user-contents.imgix.net/https%3A%2F%2Fqiita-image-store.s3.ap-northeast-1.amazonaws.com%2F0%2F158134%2F791145b6-44f6-1609-2ec4-c129e541b99d.png?ixlib=rb-4.0.0&auto=format&gif-q=60&q=75&s=f1e77e86850bf5712fb31e9054aba746" alt="img" /></p>
 <p>形式化的讲：「先计算其子子树从左往右/从右往左的累计<code class="notranslate">MAX</code>」，然后对于所有父方向，合并对应的值即可</p>
-<p>边总数是 $N - 1$ 条，每个边两段顶点各被计算一次，所有邻接顶点数的和就是 $2(N - 1) \in O(N)$ 个</p>
+<p>边总数是 \(N - 1\) 条，每个边两段顶点各被计算一次，所有邻接顶点数的和就是 \(2(N - 1) \in O(N)\) 个</p>
 <p><strong>实际上不难发现的是，当操作是一个幺半群的时候，就可以使用 换根 DP</strong></p>
 <p>幺半群：有单位元，每个元素有逆元且可逆，满足交换律</p>
 <p>你可以理解为，正常的 树形 DP 是 「按照顶点」对应子树，因为本身 DP 时包含方向这个信息；而 换根 DP 需要「按有向边」的角度来思考</p>
 <h4>模板</h4>
 <p>用上面取 <code class="notranslate">MAX</code> 的例子来举例模板代码吧：</p>
-<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">template </span>&lt;<span class="pl-k">class</span> <span class="pl-en">E</span>, <span class="pl-k">class</span> <span class="pl-en">V</span>, E (*merge)(E, E), E (*e)(), E (*add_edge)(V, <span class="pl-k">int</span>), V (*add_root)(E, <span class="pl-k">int</span>)&gt;
-<span class="pl-k">struct</span> <span class="pl-en">RerootingDP</span> {
-    <span class="pl-k">struct</span> <span class="pl-en">Edge</span> { <span class="pl-k">int</span> to, idx, rev; };
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">template</span> &lt;<span class="gd-kw">class</span> <span class="gd-ty">E</span>, <span class="gd-kw">class</span> <span class="gd-ty">V</span>, E (*merge)(E, E), E (*e)(), E (*add_edge)(<span class="gd-ty">V</span>, <span class="gd-ty">int</span>), <span class="gd-ty">V</span> (*add_root)(E, <span class="gd-ty">int</span>)&gt;
+<span class="gd-kw">struct</span> <span class="gd-ty">RerootingDP</span> {
+    <span class="gd-kw">struct</span> <span class="gd-ty">Edge</span> { <span class="gd-ty">int</span> to, idx, rev; };
     
-    <span class="pl-k">int</span> n;
-    vector&lt;vector&lt;Edge&gt;&gt; g;
-    vector&lt;vector&lt;E&gt;&gt; dp;
-    vector&lt;V&gt; ans;
+    <span class="gd-ty">int</span> n;
+    <span class="gd-ty">vector</span>&lt;<span class="gd-ty">vector</span>&lt;Edge&gt;&gt; g;
+    <span class="gd-ty">vector</span>&lt;<span class="gd-ty">vector</span>&lt;E&gt;&gt; dp;
+    <span class="gd-ty">vector</span>&lt;<span class="gd-ty">V</span>&gt; ans;
     
-    <span class="pl-en">RerootingDP</span>(<span class="pl-k">int</span> n) : n(n) {
-        g.<span class="pl-c1">resize</span>(n);
-        dp.<span class="pl-c1">resize</span>(n);
-        ans.<span class="pl-c1">resize</span>(n);
+    RerootingDP(<span class="gd-ty">int</span> n) : n(n) {
+        g.resize(n);
+        dp.resize(n);
+        ans.resize(n);
     }
     
-    <span class="pl-k">void</span> <span class="pl-en">add_edge</span>(<span class="pl-k">int</span> u, <span class="pl-k">int</span> v) {
-        g[u].<span class="pl-c1">push_back</span>({v, <span class="pl-c1">0</span>, (<span class="pl-k">int</span>)g[v].<span class="pl-c1">size</span>()});
-        g[v].<span class="pl-c1">push_back</span>({u, <span class="pl-c1">0</span>, (<span class="pl-k">int</span>)g[u].<span class="pl-c1">size</span>() - <span class="pl-c1">1</span>});
+    <span class="gd-ty">void</span> <span class="gd-fn">add_edge</span>(<span class="gd-ty">int</span> u, <span class="gd-ty">int</span> v) {
+        g[u].push_back({v, 0, (<span class="gd-ty">int</span>)g[v].size()});
+        g[v].push_back({u, 0, (<span class="gd-ty">int</span>)g[u].size() - 1});
     }
     
-    vector&lt;V&gt; <span class="pl-en">build</span>(<span class="pl-k">int</span> root = <span class="pl-c1">0</span>) {
-        vector&lt;<span class="pl-k">int</span>&gt; <span class="pl-c1">parent</span>(n, -<span class="pl-c1">1</span>), order;
-        order.<span class="pl-c1">reserve</span>(n);
+    <span class="gd-ty">vector</span>&lt;<span class="gd-ty">V</span>&gt; build(<span class="gd-ty">int</span> root = 0) {
+        <span class="gd-ty">vector</span>&lt;<span class="gd-ty">int</span>&gt; parent(n, -1), order;
+        order.reserve(n);
         
-        stack&lt;<span class="pl-k">int</span>&gt; st;
-        st.<span class="pl-c1">push</span>(root);
-        parent[root] = -<span class="pl-c1">2</span>;
-        <span class="pl-k">while</span> (!st.<span class="pl-c1">empty</span>()) {
-            <span class="pl-k">int</span> u = st.<span class="pl-c1">top</span>(); st.<span class="pl-c1">pop</span>();
-            order.<span class="pl-c1">push_back</span>(u);
-            <span class="pl-k">for</span> (<span class="pl-k">auto</span>&amp; e : g[u]) {
-                <span class="pl-k">if</span> (e.<span class="pl-smi">to</span> == parent[u]) <span class="pl-k">continue</span>;
-                parent[e.<span class="pl-smi">to</span>] = u;
-                st.<span class="pl-c1">push</span>(e.<span class="pl-smi">to</span>);
+        <span class="gd-ty">stack</span>&lt;<span class="gd-ty">int</span>&gt; st;
+        st.push(root);
+        parent[root] = -2;
+        <span class="gd-kw">while</span> (!st.empty()) {
+            <span class="gd-ty">int</span> u = st.top(); st.pop();
+            order.push_back(u);
+            <span class="gd-kw">for</span> (<span class="gd-kw">auto</span>&amp; e : g[u]) {
+                <span class="gd-kw">if</span> (e.to == parent[u]) <span class="gd-kw">continue</span>;
+                parent[e.to] = u;
+                st.push(e.to);
             }
         }
         
-        <span class="pl-k">for</span> (<span class="pl-k">int</span> i = n - <span class="pl-c1">1</span>; i &gt;= <span class="pl-c1">1</span>; i--) {
-            <span class="pl-k">int</span> u = order[i];
-            <span class="pl-k">int</span> p = parent[u];
-            E acc = <span class="pl-c1">e</span>();
-            <span class="pl-k">for</span> (<span class="pl-k">auto</span>&amp; e : g[u]) {
-                <span class="pl-k">if</span> (e.<span class="pl-smi">to</span> == p) <span class="pl-k">continue</span>;
-                acc = <span class="pl-c1">merge</span>(acc, dp[u][e.<span class="pl-smi">rev</span>]);
+        <span class="gd-kw">for</span> (<span class="gd-ty">int</span> i = n - 1; i &gt;= 1; i--) {
+            <span class="gd-ty">int</span> u = order[i];
+            <span class="gd-ty">int</span> p = parent[u];
+            E acc = e();
+            <span class="gd-kw">for</span> (<span class="gd-kw">auto</span>&amp; e : g[u]) {
+                <span class="gd-kw">if</span> (e.to == p) <span class="gd-kw">continue</span>;
+                acc = merge(acc, dp[u][e.rev]);
             }
-            V val = <span class="pl-c1">add_root</span>(acc, u);
-            <span class="pl-k">for</span> (<span class="pl-k">auto</span>&amp; e : g[p]) {
-                <span class="pl-k">if</span> (e.<span class="pl-smi">to</span> == u) {
-                    dp[p][e.<span class="pl-smi">rev</span>] = <span class="pl-c1">add_edge</span>(val, e.<span class="pl-smi">idx</span>);
-                    <span class="pl-k">break</span>;
+            <span class="gd-ty">V</span> val = add_root(acc, u);
+            <span class="gd-kw">for</span> (<span class="gd-kw">auto</span>&amp; e : g[p]) {
+                <span class="gd-kw">if</span> (e.to == u) {
+                    dp[p][e.rev] = add_edge(val, e.idx);
+                    <span class="gd-kw">break</span>;
                 }
             }
         }
         
-        ans[root] = <span class="pl-c1">add_root</span>(<span class="pl-c1">e</span>(), root);
-        <span class="pl-k">return</span> ans;
+        ans[root] = add_root(e(), root);
+        <span class="gd-kw">return</span> ans;
     }
     
-    vector&lt;V&gt; <span class="pl-en">reroot</span>(<span class="pl-k">int</span> root = <span class="pl-c1">0</span>) {
-        <span class="pl-c1">build</span>(root);
+    <span class="gd-ty">vector</span>&lt;<span class="gd-ty">V</span>&gt; reroot(<span class="gd-ty">int</span> root = 0) {
+        build(root);
         
-        <span class="pl-k">for</span> (<span class="pl-k">int</span> u = <span class="pl-c1">0</span>; u &lt; n; u++) {
-            <span class="pl-k">int</span> m = g[u].<span class="pl-c1">size</span>();
-            vector&lt;E&gt; <span class="pl-c1">suffix</span>(m + <span class="pl-c1">1</span>, <span class="pl-c1">e</span>());
-            <span class="pl-k">for</span> (<span class="pl-k">int</span> i = m - <span class="pl-c1">1</span>; i &gt;= <span class="pl-c1">0</span>; i--) {
-                suffix[i] = <span class="pl-c1">merge</span>(dp[u][i], suffix[i + <span class="pl-c1">1</span>]);
+        <span class="gd-kw">for</span> (<span class="gd-ty">int</span> u = 0; u &lt; n; u++) {
+            <span class="gd-ty">int</span> m = g[u].size();
+            <span class="gd-ty">vector</span>&lt;E&gt; suffix(m + 1, e());
+            <span class="gd-kw">for</span> (<span class="gd-ty">int</span> i = m - 1; i &gt;= 0; i--) {
+                suffix[i] = merge(dp[u][i], suffix[i + 1]);
             }
             
-            E prefix = <span class="pl-c1">e</span>();
-            <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; m; i++) {
-                <span class="pl-k">int</span> v = g[u][i].<span class="pl-smi">to</span>;
-                E other = <span class="pl-c1">merge</span>(prefix, suffix[i + <span class="pl-c1">1</span>]);
-                V val = <span class="pl-c1">add_root</span>(other, u);
-                dp[v][g[u][i].<span class="pl-smi">rev</span>] = <span class="pl-c1">add_edge</span>(val, g[u][i].<span class="pl-smi">rev</span>);
-                prefix = <span class="pl-c1">merge</span>(prefix, dp[u][i]);
+            E prefix = e();
+            <span class="gd-kw">for</span> (<span class="gd-ty">int</span> i = 0; i &lt; m; i++) {
+                <span class="gd-ty">int</span> v = g[u][i].to;
+                E other = merge(prefix, suffix[i + 1]);
+                <span class="gd-ty">V</span> val = add_root(other, u);
+                dp[v][g[u][i].rev] = add_edge(val, g[u][i].rev);
+                prefix = merge(prefix, dp[u][i]);
             }
             
-            ans[u] = <span class="pl-c1">add_root</span>(prefix, u);
+            ans[u] = add_root(prefix, u);
         }
         
-        <span class="pl-k">return</span> ans;
+        <span class="gd-kw">return</span> ans;
     }
 };</pre></div>
 <p>求每个顶点到最远点的距离：</p>
-<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">int</span> <span class="pl-en">merge</span>(<span class="pl-k">int</span> a, <span class="pl-k">int</span> b) { <span class="pl-k">return</span> <span class="pl-c1">max</span>(a, b); }  <span class="pl-c"><span class="pl-c">//</span> 二元运算 (E \cdot E)</span>
-<span class="pl-k">int</span> <span class="pl-en">e</span>() { <span class="pl-k">return</span> <span class="pl-c1">0</span>; } <span class="pl-c"><span class="pl-c">//</span> 单位元 (E id)</span>
-<span class="pl-k">int</span> <span class="pl-en">add_edge</span>(<span class="pl-k">int</span> v, <span class="pl-k">int</span> idx) { <span class="pl-k">return</span> v + <span class="pl-c1">1</span>; } <span class="pl-c"><span class="pl-c">//</span> 与新边聚合 (V, int) V: Dp数组的数值类型</span>
-<span class="pl-k">int</span> <span class="pl-en">add_root</span>(<span class="pl-k">int</span> e, <span class="pl-k">int</span> u) { <span class="pl-k">return</span> e; } <span class="pl-c"><span class="pl-c">//</span>与当前节点聚合  (E, int)</span>
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-ty">int</span> <span class="gd-fn">merge</span>(<span class="gd-ty">int</span> a, <span class="gd-ty">int</span> b) { <span class="gd-kw">return</span> max(a, b); }  <span class="gd-cmt">// 二元运算 (E \cdot E)</span>
+<span class="gd-ty">int</span> <span class="gd-fn">e</span>() { <span class="gd-kw">return</span> 0; } <span class="gd-cmt">// 单位元 (E id)</span>
+<span class="gd-ty">int</span> <span class="gd-fn">add_edge</span>(<span class="gd-ty">int</span> v, <span class="gd-ty">int</span> idx) { <span class="gd-kw">return</span> v + 1; } <span class="gd-cmt">// 与新边聚合 (V, int) V: Dp数组的数值类型</span>
+<span class="gd-ty">int</span> <span class="gd-fn">add_root</span>(<span class="gd-ty">int</span> e, <span class="gd-ty">int</span> u) { <span class="gd-kw">return</span> e; } <span class="gd-cmt">//与当前节点聚合  (E, int)</span>
 
-<span class="pl-k">int</span> <span class="pl-en">main</span>() {
-    <span class="pl-k">int</span> n;
+<span class="gd-ty">int</span> <span class="gd-fn">main</span>() {
+    <span class="gd-ty">int</span> n;
     cin &gt;&gt; n;
-    RerootingDP&lt;<span class="pl-k">int</span>, <span class="pl-k">int</span>, merge, e, add_edge, add_root&gt; <span class="pl-c1">reroot</span>(n);
-    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n - <span class="pl-c1">1</span>; i++) {
-        <span class="pl-k">int</span> u, v;
+    RerootingDP&lt;<span class="gd-ty">int</span>, <span class="gd-ty">int</span>, merge, e, add_edge, add_root&gt; reroot(n);
+    <span class="gd-kw">for</span> (<span class="gd-ty">int</span> i = 0; i &lt; n - 1; i++) {
+        <span class="gd-ty">int</span> u, v;
         cin &gt;&gt; u &gt;&gt; v;
-        reroot.<span class="pl-c1">add_edge</span>(u - <span class="pl-c1">1</span>, v - <span class="pl-c1">1</span>, i, i);
+        reroot.add_edge(u - 1, v - 1, i, i);
     }
-    <span class="pl-k">auto</span> ans = reroot.<span class="pl-c1">reroot</span>();
-    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++) {
+    <span class="gd-kw">auto</span> ans = reroot.reroot();
+    <span class="gd-kw">for</span> (<span class="gd-ty">int</span> i = 0; i &lt; n; i++) {
         cout &lt;&lt; ans[i] &lt;&lt; endl;
     }
-    <span class="pl-k">return</span> <span class="pl-c1">0</span>;
+    <span class="gd-kw">return</span> 0;
 }</pre></div>
 <h4>例题与其他阅读</h4>
 <h5>例题</h5>
-<p><a href="https://atcoder.jp/contests/dp/tasks/dp_v" rel="nofollow">AtCoder EDPC-V</a></p>
-<p><a href="https://atcoder.jp/contests/tdpc/tasks/tdpc_tree" rel="nofollow">AtCoder TDPC-N</a></p>
+<p><a href="https://atcoder.jp/contests/dp/tasks/dp_v">AtCoder EDPC-V</a></p>
+<p><a href="https://atcoder.jp/contests/tdpc/tasks/tdpc_tree">AtCoder TDPC-N</a></p>
 <h5>其他阅读</h5>
-<p><a href="https://algo-logic.info/tree-dp/" rel="nofollow">木DPと全方位木DPを基礎から抽象化まで解説【競技プログラミング】 | アルゴリズムロジック</a></p>
-<p><a href="https://qiita.com/keymoon/items/2a52f1b0fb7ef67fb89e" rel="nofollow">【全方位树 DP】明天就能用的便利树结构算法 #竞技编程 - Qiita --- 【全方位木DP】明日使える便利な木構造のアルゴリズム #競技プログラミング - Qiita</a></p></div>
+<p><a href="https://algo-logic.info/tree-dp/">木DPと全方位木DPを基礎から抽象化まで解説【競技プログラミング】 | アルゴリズムロジック</a></p>
+<p><a href="https://qiita.com/keymoon/items/2a52f1b0fb7ef67fb89e">【全方位树 DP】明天就能用的便利树结构算法 #竞技编程 - Qiita --- 【全方位木DP】明日使える便利な木構造のアルゴリズム #競技プログラミング - Qiita</a></p>
+</div>
 
     <div class="post-after-meta">
       <span></span>
@@ -419,7 +420,7 @@
       <footer class="emacs-buffer-footer" id="footer">
         <div class="footer-left">
   <span>;; Copyright &copy; <span id="copyrightYear"></span> <a href="../index.html">SISTINE=Blog</a></span>
-  <span> • Theme: <a href="https://github.com/rexim/gruber-darker-theme" target="_blank" rel="noopener">gruber-darker</a> &times; <a href="https://tsoding.github.io/" target="_blank" rel="noopener">tsoding</a></span>
+  <span> • Theme: gruber-darker (GNU Emacs)</span>
 </div>
 <div class="footer-right"><span id="runday"></span><span>Powered by <a href="https://github.com/Meekdai/Gmeek" target="_blank" rel="noopener">Gmeek</a></span>
 </div>
@@ -450,7 +451,7 @@
         <span class="ml-pos" id="mlScrollPct">Top</span>
       </div>
       <div class="ml-right">
-        <span class="ml-modes">(Org-Modern SimpC MathJax Imenu)</span>
+        <span class="ml-modes">(Org-Modern ACM-C++ MathJax Imenu)</span>
         <button type="button" class="ml-btn" onclick="window.sistineToggleLinum()" title="Cycle relative / absolute / off line numbers">[linum]</button>
         <button type="button" class="ml-btn" onclick="window.sistineToggleCRT()" title="Toggle retro CRT scanlines">[crt]</button>
         <button type="button" class="ml-btn" onclick="window.sistineOpenModal('helpModal')" title="Keyboard shortcuts">[?]</button>
@@ -481,13 +482,13 @@
     </div>
   </div>
 
-  <!-- Modal 2: Tsoding *formula.c* Interactive 3D Wireframe Playground -->
-  <div class="posframe-backdrop" id="formulaModal" role="dialog" aria-modal="true" aria-label="Tsoding 3D Formula Playground">
+  <!-- Modal 2: *formula.c* Interactive 3D Wireframe Playground -->
+  <div class="posframe-backdrop" id="formulaModal" role="dialog" aria-modal="true" aria-label="3D Perspective Projection Playground">
     <div class="ivy-posframe wide-modal">
       <div class="ivy-header" style="justify-content:space-between;">
         <div>
           <span class="ivy-prompt">*formula.c*</span>
-          <span style="color:var(--gd-quartz);font-size:12px;"> — One Formula That Demystifies 3D Graphics (x' = x/z, y' = y/z)</span>
+          <span style="color:var(--gd-quartz);font-size:12px;"> — 3D Perspective Projection Playground (x' = x/z, y' = y/z)</span>
         </div>
         <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
       </div>
@@ -514,21 +515,21 @@
             </div>
             <div class="code-buffer-frame" style="margin:10px 0 0 0;">
               <div class="code-buffer-bar">
-                <span class="code-mode-label">simpc-mode • formula.c</span>
-                <span>Tsoding Style</span>
+                <span class="code-mode-label">acm-c++-mode • formula.c</span>
+                <span>C99 Projection</span>
               </div>
-              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="pl-c">// No WebGL, no matrices needed:</span>
-Vec2 <span class="pl-en">project</span>(Vec3 p) {
-    <span class="pl-k">return</span> (Vec2){
+              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="gd-cmt">// Pure perspective projection without matrices:</span>
+<span class="gd-ty">Vec2</span> <span class="gd-fn">project</span>(<span class="gd-ty">Vec3</span> p) {
+    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
         .x = p.x / p.z,
         .y = p.y / p.z,
     };
 }
 
-Vec2 <span class="pl-en">screen</span>(Vec2 p, <span class="pl-k">float</span> w, <span class="pl-k">float</span> h) {
-    <span class="pl-k">return</span> (Vec2){
-        .x = (p.x + <span class="pl-c1">1.0f</span>) * <span class="pl-c1">0.5f</span> * w,
-        .y = (<span class="pl-c1">1.0f</span> - (p.y + <span class="pl-c1">1.0f</span>) * <span class="pl-c1">0.5f</span>) * h,
+<span class="gd-ty">Vec2</span> <span class="gd-fn">screen</span>(<span class="gd-ty">Vec2</span> p, <span class="gd-ty">float</span> w, <span class="gd-ty">float</span> h) {
+    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
+        .x = (p.x + 1.0f) * 0.5f * w,
+        .y = (1.0f - (p.y + 1.0f) * 0.5f) * h,
     };
 }</pre>
             </div>
@@ -538,7 +539,7 @@ Vec2 <span class="pl-en">screen</span>(Vec2 p, <span class="pl-k">float</span> w
     </div>
   </div>
 
-  <!-- Modal 3: Sistine's Actual ~/.emacs Configuration Buffer -->
+  <!-- Modal 3: ~/.emacs Configuration Buffer -->
   <div class="posframe-backdrop" id="emacsConfigModal" role="dialog" aria-modal="true" aria-label="Sistine .emacs Configuration">
     <div class="ivy-posframe wide-modal">
       <div class="ivy-header" style="justify-content:space-between;">
@@ -554,29 +555,29 @@ Vec2 <span class="pl-en">screen</span>(Vec2 p, <span class="pl-k">float</span> w
             <span class="code-mode-label">emacs-lisp-mode • ~/.emacs</span>
             <a href="https://github.com/SistineFibel-2006/CODE/blob/main/.emacs" target="_blank" rel="noopener">View on GitHub &rarr;</a>
           </div>
-          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="pl-c">;; Sistine's Emacs Setup (Tsoding rc.el + Gruber Darker + Relative Line Numbers)</span>
-(menu-bar-mode <span class="pl-c1">0</span>)
-(tool-bar-mode <span class="pl-c1">0</span>)
-(scroll-bar-mode <span class="pl-c1">0</span>)
-(column-number-mode <span class="pl-c1">1</span>)
+          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="gd-cmt">;; Sistine's Emacs Setup (Gruber Darker + Relative Line Numbers)</span>
+(menu-bar-mode 0)
+(tool-bar-mode 0)
+(scroll-bar-mode 0)
+(column-number-mode 1)
 (global-display-line-numbers-mode)
-(add-to-list 'default-frame-alist '(font . <span class="pl-s">"Fira Code Retina"</span>))
+(add-to-list 'default-frame-alist '(font . <span class="gd-str">"Fira Code Retina"</span>))
 
-(<span class="pl-k">rc/require-theme</span> 'gruber-darker)
-(<span class="pl-k">with-eval-after-load</span> 'org (global-org-modern-mode))
-(ivy-posframe-mode <span class="pl-c1">1</span>)
+(<span class="gd-kw">rc/require-theme</span> 'gruber-darker)
+(<span class="gd-kw">with-eval-after-load</span> 'org (global-org-modern-mode))
+(ivy-posframe-mode 1)
 
-<span class="pl-c">;; Relative line numbers &amp; languages</span>
+<span class="gd-cmt">;; Relative line numbers &amp; major modes</span>
 '(display-line-numbers-type 'relative)
-(<span class="pl-k">require</span> 'simpc-mode)
-(add-to-list 'auto-mode-alist '(<span class="pl-s">"\\.[hc]\\(pp\\)?\\'"</span> . simpc-mode))
-(<span class="pl-k">rc/require</span> 'smex)
-(global-set-key (kbd <span class="pl-s">"M-x"</span>) 'smex)
-(<span class="pl-k">rc/require</span> 'typst-ts-mode)
+(<span class="gd-kw">require</span> 'simpc-mode)
+(add-to-list 'auto-mode-alist '(<span class="gd-str">"\\.[hc]\\(pp\\)?\\'"</span> . simpc-mode))
+(<span class="gd-kw">rc/require</span> 'smex)
+(global-set-key (kbd <span class="gd-str">"M-x"</span>) 'smex)
+(<span class="gd-kw">rc/require</span> 'typst-ts-mode)
 
-<span class="pl-c">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
-(define-key evil-normal-state-map (kbd <span class="pl-s">"&lt;escape&gt;"</span>)
-  (<span class="pl-k">lambda</span> () (<span class="pl-k">interactive</span>) (save-some-buffers t)))</pre>
+<span class="gd-cmt">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
+(define-key evil-normal-state-map (kbd <span class="gd-str">"&lt;escape&gt;"</span>)
+  (<span class="gd-kw">lambda</span> () (<span class="gd-kw">interactive</span>) (save-some-buffers t)))</pre>
         </div>
       </div>
     </div>
@@ -610,7 +611,7 @@ Vec2 <span class="pl-en">screen</span>(Vec2 p, <span class="pl-k">float</span> w
     var IconList = {'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z', 'copy': 'M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z', 'check': 'M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'};
     var utterancesLoad = 0;
   </script>
-  <script src="../tsoding-emacs.js"></script>
+  <script src="../gruber-emacs.js"></script>
   
 <script>
 
@@ -640,8 +641,20 @@ function openComments() {
   }, 250);
 }
 
+window.MathJax = {
+  tex: {
+    inlineMath: [["$", "$"], ["\\(", "\\)"]],
+    displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+    processEscapes: true,
+    tags: "ams"
+  },
+  options: {
+    skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  }
+};
 </script>
-<script>MathJax = {tex: {inlineMath: [["$", "$"]]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
 
 </body>
 </html>
