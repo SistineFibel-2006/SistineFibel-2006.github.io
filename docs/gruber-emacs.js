@@ -221,6 +221,17 @@
     );
   };
 
+  window.sistineCloseMobileSidebar = function () {
+    document.body.classList.remove('mobile-sidebar-open');
+  };
+
+  window.sistineToggleMobileSidebar = function () {
+    const isOpen = document.body.classList.toggle('mobile-sidebar-open');
+    if (isOpen && STATE.formula && typeof STATE.formula.resize === 'function') {
+      setTimeout(() => STATE.formula.resize(), 40);
+    }
+  };
+
   window.sistineToggleLinum = function () {
     const order = ['relative', 'absolute', 'off'];
     STATE.linumMode = order[(order.indexOf(STATE.linumMode) + 1) % order.length];
@@ -395,6 +406,11 @@
         STATE.showAllOnHome = true;
         renderSidebarDiredTags();
         renderFilteredPostBuffer();
+        window.sistineCloseMobileSidebar();
+        if (window.innerWidth <= 900) {
+          const tb = document.querySelector('.buffer-toolbar');
+          if (tb) tb.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
         echoMessage('dired filter -> <span class="echo-hi">' + escapeHtml(chosen) + '</span>');
       });
     });
@@ -1496,9 +1512,9 @@
     render(-1);
     canvas._redrawCurve = () => render(-1);
 
-    canvas.onmousemove = (e) => {
+    function inspectAtClientX(clientX) {
       const rect = canvas.getBoundingClientRect();
-      const relX = Math.max(0, Math.min(1, (e.clientX - rect.left - 36) / Math.max(1, rect.width - 48)));
+      const relX = Math.max(0, Math.min(1, (clientX - rect.left - 36) / Math.max(1, rect.width - 48)));
       const idx = Math.min(history.length - 1, Math.max(0, Math.round(relX * (history.length - 1))));
       render(idx);
       const item = history[idx];
@@ -1518,8 +1534,16 @@
           (item.perf ? ' • Perf ' + item.perf : '') +
           (item.place ? ' • #' + item.place : '');
       }
-    };
+    }
+
+    canvas.onmousemove = (e) => inspectAtClientX(e.clientX);
     canvas.onmouseleave = () => render(-1);
+    canvas.ontouchstart = (e) => {
+      if (e.touches && e.touches[0]) inspectAtClientX(e.touches[0].clientX);
+    };
+    canvas.ontouchmove = (e) => {
+      if (e.touches && e.touches[0]) inspectAtClientX(e.touches[0].clientX);
+    };
   }
 
   function buildSegmentedBarHTML(buckets, palette) {
@@ -2229,6 +2253,7 @@
   window.sistineCloseModals = function () {
     STATE.ivyOpen = false;
     STATE.formula.modalOpen = false;
+    window.sistineCloseMobileSidebar();
     document.querySelectorAll('.posframe-backdrop.open').forEach((el) => {
       el.classList.remove('open');
     });

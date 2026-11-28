@@ -19,6 +19,28 @@
 {% block content %}
 <!-- Org-Modern Buffer Preamble + Competitive Programming & Blog Stats -->
 <section class="org-preamble">
+  <!-- Mobile-only compact author identity + quick sidebar drawer trigger -->
+  <div class="mobile-hero-strip">
+    <div class="mobile-hero-top">
+      <div class="mobile-hero-id">
+        <img src="{{ blogBase['avatarUrl'] }}" alt="Sistine Avatar" class="mobile-hero-avatar" />
+        <div>
+          <div class="mobile-hero-title">{{ blogBase['displayTitle'] }}<span class="emacs-cursor" aria-hidden="true"></span></div>
+          <div class="mobile-hero-sub">{{ blogBase['subTitle'] }}</div>
+        </div>
+      </div>
+      <button type="button" class="mini-btn" onclick="window.sistineToggleMobileSidebar()">&#9776; Widgets</button>
+    </div>
+    <div class="mobile-hero-links">
+      <a class="profile-link" href="https://atcoder.jp/users/SistineFibel" target="_blank" rel="noopener">atcoder</a>
+      <a class="profile-link" href="https://codeforces.com/profile/Sistine_Fibel" target="_blank" rel="noopener">codeforces</a>
+      <a class="profile-link" href="https://yukicoder.me/users/23690" target="_blank" rel="noopener">yukicoder</a>
+      <a class="profile-link" href="https://github.com/SistineFibel-2006" target="_blank" rel="noopener">github</a>
+      <a class="profile-link" href="./tag.html">archive</a>
+      <button type="button" class="profile-link" onclick="window.sistineRandomPost()">random</button>
+    </div>
+  </div>
+
   <div class="org-meta-lines">
     <div><span class="org-kw">#+TITLE:</span> <span class="org-val-hi">{{ blogBase['title'] }}</span> <span style="color:var(--gd-dim);">— Recreational &amp; Competitive Programming Notes</span></div>
     <div><span class="org-kw">#+SUBTITLE:</span> <span class="org-val">{{ blogBase['subTitle'] }}</span></div>

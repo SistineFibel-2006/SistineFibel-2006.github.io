@@ -59,7 +59,10 @@ https://yukicoder.me/problems/no/1780
   <!-- Top Emacs tab-bar-mode -->
   <header class="emacs-tab-bar" role="navigation" aria-label="Emacs Buffer Tabs">
     <div class="tab-bar-left">
-      <span class="emacs-brand-pill" title="GNU Emacs • gruber-darker • Fira Code Retina">
+      <button type="button" class="mobile-drawer-btn" onclick="window.sistineToggleMobileSidebar()" id="btnMobileDrawer" aria-label="Toggle Sidebar Buffers" title="Sidebar Widgets &amp; Tags">
+        <span>&#9776;</span>
+      </button>
+      <span class="emacs-brand-pill" title="GNU Emacs • Monokai • Fira Code Retina">
         <span class="emacs-brand-dot"></span>
         <span>emacs@sistine</span>
       </span>
@@ -94,7 +97,7 @@ https://yukicoder.me/problems/no/1780
 
     <div class="tab-bar-right">
       <button type="button" class="tab-action-btn" onclick="window.sistineOpenIvy('')" id="btnTopMx" title="Run M-x smex command palette (Ctrl+K or /)">
-        <kbd>M-x</kbd><span>smex</span>
+        <kbd>M-x</kbd><span class="hide-xs">smex</span>
       </button>
       <button type="button" class="tab-action-btn hide-mobile" onclick="window.sistineToggleSidebar()" id="btnTopZen" title="Toggle sidebar window (C-x 1 / z)">
         <span>C-x 1</span>
@@ -116,13 +119,15 @@ https://yukicoder.me/problems/no/1780
 
   <!-- Main Emacs Split Window Frame -->
   <div class="emacs-frame">
+    <div class="mobile-sidebar-backdrop" id="mobileSidebarBackdrop" onclick="window.sistineCloseMobileSidebar()"></div>
     <!-- Left Window: Profile + 3D Projection + OJ Verdict + Dired Tags -->
     <aside class="emacs-sidebar" aria-label="Sidebar Buffers">
       <!-- Section 1: Author Identity (*whoami.el*) -->
       <section class="sidebar-buffer-section profile-hero-box">
         <div class="buffer-section-header">
           <span class="buffer-section-title">*whoami.el*</span>
-          <span>monokai</span>
+          <span class="hide-mobile-drawer-close">monokai</span>
+          <button type="button" class="mini-btn show-mobile-drawer-close" onclick="window.sistineCloseMobileSidebar()">&times; Close</button>
         </div>
         <div class="profile-identity-row">
           <a href="../index.html" title="Home">
@@ -523,13 +528,13 @@ https://yukicoder.me/problems/no/1780
   <!-- Modal 5: *oj-trace* Full Multi-OJ & GitHub Tracing Dashboard -->
   <div class="posframe-backdrop" id="ojTraceModal" role="dialog" aria-modal="true" aria-label="OJ & GitHub Live Tracing">
     <div class="ivy-posframe xl-modal">
-      <div class="ivy-header" style="justify-content:space-between;">
-        <div>
+      <div class="ivy-header oj-modal-header">
+        <div class="oj-modal-title-wrap">
           <span class="ivy-prompt">*oj-trace.el*</span>
-          <span style="color:var(--gd-quartz);font-size:12px;" id="ojModalSummaryText"> — AtCoder • Codeforces • Yukicoder • GitHub</span>
+          <span class="oj-modal-summary-sub" id="ojModalSummaryText"> — AtCoder • Codeforces • Yukicoder • GitHub</span>
         </div>
-        <div style="display:flex;gap:6px;">
-          <button type="button" class="mini-btn" onclick="window.sistineRefreshOJLive && window.sistineRefreshOJLive()">&#8635; Live Sync</button>
+        <div class="oj-modal-header-btns">
+          <button type="button" class="mini-btn" onclick="window.sistineRefreshOJLive && window.sistineRefreshOJLive()">&#8635; Sync</button>
           <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
         </div>
       </div>
@@ -537,15 +542,15 @@ https://yukicoder.me/problems/no/1780
         <div class="oj-modal-charts">
           <div class="oj-chart-box">
             <div class="oj-chart-head">
-              <span style="color:#4299ff;font-weight:700;">AtCoder Rating Curve (SistineFibel)</span>
-              <span id="ojAtChartHover">hover curve for contest details</span>
+              <span style="color:#4299ff;font-weight:700;">AtCoder Rating (SistineFibel)</span>
+              <span id="ojAtChartHover">hover / touch curve</span>
             </div>
             <canvas class="oj-modal-canvas" id="ojModalAtCanvas" width="440" height="150"></canvas>
           </div>
           <div class="oj-chart-box">
             <div class="oj-chart-head">
-              <span style="color:#66d9ef;font-weight:700;">Codeforces Rating Curve (Sistine_Fibel)</span>
-              <span id="ojCfChartHover">hover curve for contest details</span>
+              <span style="color:#66d9ef;font-weight:700;">Codeforces Rating (Sistine_Fibel)</span>
+              <span id="ojCfChartHover">hover / touch curve</span>
             </div>
             <canvas class="oj-modal-canvas" id="ojModalCfCanvas" width="440" height="150"></canvas>
           </div>
