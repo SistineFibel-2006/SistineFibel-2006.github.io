@@ -87,8 +87,8 @@
       <button type="button" class="tab-action-btn hide-mobile" onclick="window.sistineToggleSidebar()" id="btnTopZen" title="Toggle sidebar window (C-x 1 / z)">
         <span>C-x 1</span>
       </button>
-      <button type="button" class="tab-action-btn" onclick="(function(){var c=document.documentElement.getAttribute('data-color-mode')==='dark'?'light':'dark';localStorage.setItem('sistine_theme_v2',c);window.sistineToggleTheme();})()" id="btnTopTheme" title="Switch Gruber Darker / Gruber Paper">
-        <span id="themeLabelSpan">Darker</span>
+      <button type="button" class="tab-action-btn" onclick="(function(){var c=document.documentElement.getAttribute('data-color-mode')==='dark'?'light':'dark';localStorage.setItem('sistine_theme_v2',c);window.sistineToggleTheme();})()" id="btnTopTheme" title="Switch Monokai / Paper">
+        <span id="themeLabelSpan">Monokai</span>
       </button>
       <a href="../rss.xml" target="_blank" rel="noopener" class="tab-action-btn hide-mobile" id="buttonRSS" title="RSS Feed">
         <span>RSS</span>
@@ -110,11 +110,11 @@
       <section class="sidebar-buffer-section profile-hero-box">
         <div class="buffer-section-header">
           <span class="buffer-section-title">*whoami.el*</span>
-          <span>gruber-darker</span>
+          <span>monokai</span>
         </div>
         <div class="profile-identity-row">
           <a href="../index.html" title="Home">
-            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="profile-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%23101010%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffdd33%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
+            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="profile-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%231e1f1c%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23e6db74%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
           </a>
           <div class="profile-title-wrap">
             <a href="../index.html" class="site-title-link">
@@ -126,7 +126,7 @@
         <div class="elisp-bio">
           <div>;; QQ3034019410——Atcoder:SistineFibel</div>
           <div>(<span class="el-kw">setq</span> major-interests '(<span class="el-sym">ICPC</span> <span class="el-sym">DP</span> <span class="el-sym">C++20</span> <span class="el-sym">OCaml</span>))</div>
-          <div>(<span class="el-kw">rc/require-theme</span> '<span class="el-str">gruber-darker</span>)</div>
+          <div>(<span class="el-kw">load-theme</span> '<span class="el-str">monokai</span> <span class="mk-bool">t</span>)</div>
         </div>
 
         <nav class="profile-links-row" aria-label="External & Quick Links">
@@ -257,26 +257,26 @@ A_{H,1}A_{H,2}...A_{H,W}</pre></div>
 <h3>题解</h3>
 <p>比较显然的一个想法是搜索，每一次搜下一个点的时候，计算当前宝石数量，所以你搜索过程中要传递两个权值：当前坐标、当前宝石数量。</p>
 <p>直接写就可以：</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">const</span> <span class="gd-ty">int</span> dx[] = {0, 1};
-<span class="gd-kw">const</span> <span class="gd-ty">int</span> dy[] = {1, 0};
-<span class="gd-ty">int</span> H, W; 
-<span class="gd-ty">char</span> A[12][12]{};
-<span class="gd-ty">ll</span> ans = 0;
-<span class="gd-ty">void</span> <span class="gd-fn">dfs</span>(<span class="gd-ty">int</span> x, <span class="gd-ty">int</span> y, <span class="gd-ty">int</span> val) {
-	<span class="gd-kw">if</span>(A[x][y] == <span class="gd-str">&#x27;o&#x27;</span>) val += 1;
-	<span class="gd-kw">else</span> <span class="gd-kw">if</span>(A[x][y] == <span class="gd-str">&#x27;x&#x27;</span>) val -= 1;
-	<span class="gd-kw">if</span>(x == H - 1 &amp;&amp; y == W - 1 &amp;&amp; val &gt;= 0) ans += 1, <span class="gd-kw">return</span>;
-	<span class="gd-kw">if</span>(val &gt;= 0) {
-		<span class="gd-kw">rep</span>(i, 2) {
-			<span class="gd-ty">int</span> nx = x + dx[i], ny = y + dy[i];
-			<span class="gd-kw">if</span>(nx &gt;= 0 &amp;&amp; nx &lt; H &amp;&amp; ny &gt;= 0 &amp;&amp; ny &lt; W &amp;&amp; A[nx][ny] != <span class="gd-str">&#x27;#&#x27;</span>) dfs(nx, ny, val);
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-kw">const</span> <span class="mk-ty">int</span> dx[] = {<span class="mk-num">0</span>, <span class="mk-num">1</span>};
+<span class="mk-kw">const</span> <span class="mk-ty">int</span> dy[] = {<span class="mk-num">1</span>, <span class="mk-num">0</span>};
+<span class="mk-ty">int</span> H, W; 
+<span class="mk-ty">char</span> A[<span class="mk-num">12</span>][<span class="mk-num">12</span>]{};
+<span class="mk-ty">ll</span> ans = <span class="mk-num">0</span>;
+<span class="mk-ty">void</span> <span class="mk-fn">dfs</span>(<span class="mk-ty">int</span> x, <span class="mk-ty">int</span> y, <span class="mk-ty">int</span> val) {
+	<span class="mk-kw">if</span>(A[x][y] == <span class="mk-str">&#x27;o&#x27;</span>) val += <span class="mk-num">1</span>;
+	<span class="mk-kw">else</span> <span class="mk-kw">if</span>(A[x][y] == <span class="mk-str">&#x27;x&#x27;</span>) val -= <span class="mk-num">1</span>;
+	<span class="mk-kw">if</span>(x == H - <span class="mk-num">1</span> &amp;&amp; y == W - <span class="mk-num">1</span> &amp;&amp; val &gt;= <span class="mk-num">0</span>) ans += <span class="mk-num">1</span>, <span class="mk-kw">return</span>;
+	<span class="mk-kw">if</span>(val &gt;= <span class="mk-num">0</span>) {
+		<span class="mk-kw">rep</span>(i, <span class="mk-num">2</span>) {
+			<span class="mk-ty">int</span> nx = x + dx[i], ny = y + dy[i];
+			<span class="mk-kw">if</span>(nx &gt;= <span class="mk-num">0</span> &amp;&amp; nx &lt; H &amp;&amp; ny &gt;= <span class="mk-num">0</span> &amp;&amp; ny &lt; W &amp;&amp; A[nx][ny] != <span class="mk-str">&#x27;#&#x27;</span>) dfs(nx, ny, val);
 		}
 	}
 }
 {
-	rd(H, W, A(H)(W));
-	dfs(0, 0, 0);
-	wt(ans);
+	<span class="mk-pp">rd</span>(H, W, A(H)(W));
+	dfs(<span class="mk-num">0</span>, <span class="mk-num">0</span>, <span class="mk-num">0</span>);
+	<span class="mk-pp">wt</span>(ans);
 }</pre></div>
 <p>当然也有一些很厉害的写法，可以用 分层图 DP，来写：</p>
 <div class="math-display-block">\[
@@ -284,30 +284,30 @@ dp[i][j][val] = 到达(i,j)点且宝石数刚好是val个的路径数
 \]</div>
 <p>那么答案就是 \(\sum_{val\ge 0} dp[H-1][W-1]\)，初始值就是 \(dp[0][0][1] = 1\)</p>
 <p>当然还要考虑一下 <code class="notranslate">val</code> 层要开多大，不难发现，最多采集 20 个宝石，于是 <code class="notranslate">val</code> 是 20最大</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">const</span> <span class="gd-ty">int</span> dx[] = {0, 1};
-<span class="gd-kw">const</span> <span class="gd-ty">int</span> dy[] = {1, 0};
-<span class="gd-ty">ll</span> f[11][11][21]{0};
-<span class="gd-ty">char</span> A[11][11]{};
-<span class="gd-ty">int</span> @H,@W;
-rd(A(H)(W));
-f[0][0][1] = 1;
-<span class="gd-kw">rep</span>(i, H) <span class="gd-kw">rep</span>(j, W) {
-	<span class="gd-kw">if</span>(A[i][j] == <span class="gd-str">&#x27;#&#x27;</span>) <span class="gd-kw">continue</span>;
-	<span class="gd-kw">rep</span>(val, 21) {
-		<span class="gd-kw">if</span>(f[i][j][val] == 0) <span class="gd-kw">continue</span>;
-		<span class="gd-kw">rep</span>(k, 2) {
-			<span class="gd-ty">int</span> nx = i + dx[k], ny = j + dy[k];
-			<span class="gd-kw">if</span>(nx &gt;= 0 &amp;&amp; nx &lt; H &amp;&amp; ny &gt;= 0 &amp;&amp; ny &lt; W &amp;&amp; A[nx][ny] != <span class="gd-str">&#x27;#&#x27;</span>) {
-				<span class="gd-ty">int</span> nval = val + (A[nx][ny] == <span class="gd-str">&#x27;o&#x27;</span> ? 1 : -1);
-				<span class="gd-kw">if</span>(nval &lt; 0) <span class="gd-kw">continue</span>;
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-kw">const</span> <span class="mk-ty">int</span> dx[] = {<span class="mk-num">0</span>, <span class="mk-num">1</span>};
+<span class="mk-kw">const</span> <span class="mk-ty">int</span> dy[] = {<span class="mk-num">1</span>, <span class="mk-num">0</span>};
+<span class="mk-ty">ll</span> f[<span class="mk-num">11</span>][<span class="mk-num">11</span>][<span class="mk-num">21</span>]{<span class="mk-num">0</span>};
+<span class="mk-ty">char</span> A[<span class="mk-num">11</span>][<span class="mk-num">11</span>]{};
+<span class="mk-ty">int</span> @H,@W;
+<span class="mk-pp">rd</span>(A(H)(W));
+f[<span class="mk-num">0</span>][<span class="mk-num">0</span>][<span class="mk-num">1</span>] = <span class="mk-num">1</span>;
+<span class="mk-kw">rep</span>(i, H) <span class="mk-kw">rep</span>(j, W) {
+	<span class="mk-kw">if</span>(A[i][j] == <span class="mk-str">&#x27;#&#x27;</span>) <span class="mk-kw">continue</span>;
+	<span class="mk-kw">rep</span>(val, <span class="mk-num">21</span>) {
+		<span class="mk-kw">if</span>(f[i][j][val] == <span class="mk-num">0</span>) <span class="mk-kw">continue</span>;
+		<span class="mk-kw">rep</span>(k, <span class="mk-num">2</span>) {
+			<span class="mk-ty">int</span> nx = i + dx[k], ny = j + dy[k];
+			<span class="mk-kw">if</span>(nx &gt;= <span class="mk-num">0</span> &amp;&amp; nx &lt; H &amp;&amp; ny &gt;= <span class="mk-num">0</span> &amp;&amp; ny &lt; W &amp;&amp; A[nx][ny] != <span class="mk-str">&#x27;#&#x27;</span>) {
+				<span class="mk-ty">int</span> nval = val + (A[nx][ny] == <span class="mk-str">&#x27;o&#x27;</span> ? <span class="mk-num">1</span> : -<span class="mk-num">1</span>);
+				<span class="mk-kw">if</span>(nval &lt; <span class="mk-num">0</span>) <span class="mk-kw">continue</span>;
 				f[nx][ny][nval] += f[i][j][val];
 			}
 		}
 	}
 }
-<span class="gd-ty">ll</span> ans = 0;
-<span class="gd-kw">rep</span>(val, 21) ans += f[H - 1][W - 1][val];
-wt(ans);</pre></div>
+<span class="mk-ty">ll</span> ans = <span class="mk-num">0</span>;
+<span class="mk-kw">rep</span>(val, <span class="mk-num">21</span>) ans += f[H - <span class="mk-num">1</span>][W - <span class="mk-num">1</span>][val];
+<span class="mk-pp">wt</span>(ans);</pre></div>
 <hr />
 <hr />
 <h2>2 - No.132 点到平面距离  3.0$</h2>
@@ -342,19 +342,19 @@ X_N Y_N Z_N</pre></div>
 \]</div>
 <p>这时候刚好有 \((a,b,c)\) 是这个平面的法向量，这是<em>叉乘</em>的定义</p>
 <p>于是可以写出代码</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-ty">int</span> n;
-<span class="gd-ty">double</span> x[310], y[310], z[310];
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-ty">int</span> n;
+<span class="mk-ty">double</span> x[<span class="mk-num">310</span>], y[<span class="mk-num">310</span>], z[<span class="mk-num">310</span>];
 {
-	rd(n);
-	rd((x, y, z)(n + 1));
-	<span class="gd-ty">double</span> s;
-	<span class="gd-kw">rep</span>(i, 1, n + 1) <span class="gd-kw">rep</span>(j, i + 1, n + 1) <span class="gd-kw">rep</span>(k, j + 1, n + 1) {
-		<span class="gd-ty">double</span> p=(y[j]-y[i])*(z[k]-z[i])-(z[j]-z[i])*(y[k]-y[i]);
-		<span class="gd-ty">double</span> q=(z[j]-z[i])*(x[k]-x[i])-(x[j]-x[i])*(z[k]-z[i]);
-		<span class="gd-ty">double</span> r=(x[j]-x[i])*(y[k]-y[i])-(y[j]-y[i])*(x[k]-x[i]);
-		s+=fabs(p*(x[0]-x[i])+q*(y[0]-y[i])+r*(z[0]-z[i]))/sqrt(p*p+q*q+r*r);
+	<span class="mk-pp">rd</span>(n);
+	<span class="mk-pp">rd</span>((x, y, z)(n + <span class="mk-num">1</span>));
+	<span class="mk-ty">double</span> s;
+	<span class="mk-kw">rep</span>(i, <span class="mk-num">1</span>, n + <span class="mk-num">1</span>) <span class="mk-kw">rep</span>(j, i + <span class="mk-num">1</span>, n + <span class="mk-num">1</span>) <span class="mk-kw">rep</span>(k, j + <span class="mk-num">1</span>, n + <span class="mk-num">1</span>) {
+		<span class="mk-ty">double</span> p=(y[j]-y[i])*(z[k]-z[i])-(z[j]-z[i])*(y[k]-y[i]);
+		<span class="mk-ty">double</span> q=(z[j]-z[i])*(x[k]-x[i])-(x[j]-x[i])*(z[k]-z[i]);
+		<span class="mk-ty">double</span> r=(x[j]-x[i])*(y[k]-y[i])-(y[j]-y[i])*(x[k]-x[i]);
+		s+=fabs(p*(x[<span class="mk-num">0</span>]-x[i])+q*(y[<span class="mk-num">0</span>]-y[i])+r*(z[<span class="mk-num">0</span>]-z[i]))/<span class="mk-fn">sqrt</span>(p*p+q*q+r*r);
 	}
-	wt(s);
+	<span class="mk-pp">wt</span>(s);
 }</pre></div>
 <hr />
 <hr />
@@ -467,65 +467,65 @@ Ans = C^2 + \sum_{d=1}^N \sum_{e=1}^N \mu(d)\mu(e) \Delta(d,e) = C^2 + \sum_{d=1
 <p><strong>快速枚举所有满足 \(lcm(d,e) \le N\) 的 \((d,e)\)</strong></p>
 <p>因为 \(\mu(d)\mu(e) \neq 0\)，所以对于 \(lcm(d,e)\) 的每个质因子只有三种可能 ：只给 \(d\)，只给 \(e\)，同时给 \(d, e\)</p>
 <p>复杂度就是 \(O(3^{\omega(L)})\) 的。</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-pp">#define</span> <span class="gd-fn">MD</span> 998244353
-<span class="gd-kw">using</span> <span class="gd-ty">mm</span> = Mint;
-<span class="gd-kw">const</span> <span class="gd-ty">int</span> MAXN = 2d5 + 5;
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-pp">#define</span> <span class="mk-fn">MD</span> <span class="mk-num">998244353</span>
+<span class="mk-kw">using</span> <span class="mk-ty">mm</span> = <span class="mk-ty">Mint</span>;
+<span class="mk-kw">const</span> <span class="mk-ty">int</span> MAXN = 2d5 + <span class="mk-num">5</span>;
 
-<span class="gd-ty">int</span> mu[MAXN], lp[MAXN], p[MAXN], pc;
-<span class="gd-ty">mm</span> pw2[MAXN * 2], pw3[MAXN];
+<span class="mk-ty">int</span> mu[MAXN], lp[MAXN], p[MAXN], pc;
+<span class="mk-ty">mm</span> pw2[MAXN * <span class="mk-num">2</span>], pw3[MAXN];
 
 {
-	<span class="gd-ty">int</span> @N;
+	<span class="mk-ty">int</span> @N;
 
-	mu[1] = 1;
-	<span class="gd-kw">rep</span>(i, 2, N + 1) {
-		<span class="gd-kw">if</span>(!lp[i]) lp[i] = i, p[pc ++] = i, mu[i] = -1;
-		<span class="gd-kw">rep</span>(j, pc) {
-			<span class="gd-ty">int</span> q = p[j];
-			<span class="gd-kw">if</span>(i * q &gt; N) <span class="gd-kw">break</span>;
+	mu[<span class="mk-num">1</span>] = <span class="mk-num">1</span>;
+	<span class="mk-kw">rep</span>(i, <span class="mk-num">2</span>, N + <span class="mk-num">1</span>) {
+		<span class="mk-kw">if</span>(!lp[i]) lp[i] = i, p[pc ++] = i, mu[i] = -<span class="mk-num">1</span>;
+		<span class="mk-kw">rep</span>(j, pc) {
+			<span class="mk-ty">int</span> q = p[j];
+			<span class="mk-kw">if</span>(i * q &gt; N) <span class="mk-kw">break</span>;
 			lp[i * q] = q;
-			<span class="gd-kw">if</span>(i % q == 0) {mu[i * q] = 0; <span class="gd-kw">break</span>;}
+			<span class="mk-kw">if</span>(i % q == <span class="mk-num">0</span>) {mu[i * q] = <span class="mk-num">0</span>; <span class="mk-kw">break</span>;}
 			mu[i * q] = -mu[i];
 		}
 	}
 
-	pw2[0] = 1;
-	<span class="gd-kw">rep</span>(i, 1, 2 * N + 1) pw2[i] = pw2[i - 1] * 2;
-	pw3[0] = 1;
-	<span class="gd-kw">rep</span>(i, 1, N + 1) pw3[i] = pw3[i - 1] * 3;
+	pw2[<span class="mk-num">0</span>] = <span class="mk-num">1</span>;
+	<span class="mk-kw">rep</span>(i, <span class="mk-num">1</span>, <span class="mk-num">2</span> * N + <span class="mk-num">1</span>) pw2[i] = pw2[i - <span class="mk-num">1</span>] * <span class="mk-num">2</span>;
+	pw3[<span class="mk-num">0</span>] = <span class="mk-num">1</span>;
+	<span class="mk-kw">rep</span>(i, <span class="mk-num">1</span>, N + <span class="mk-num">1</span>) pw3[i] = pw3[i - <span class="mk-num">1</span>] * <span class="mk-num">3</span>;
 
-	<span class="gd-ty">mm</span> C = 0;
-	<span class="gd-kw">rep</span>(d, 1 , N + 1) C += mu[d] * (pw2[N / d] - 1);
-	<span class="gd-ty">mm</span> ans = C * C;
+	<span class="mk-ty">mm</span> C = <span class="mk-num">0</span>;
+	<span class="mk-kw">rep</span>(d, <span class="mk-num">1</span> , N + <span class="mk-num">1</span>) C += mu[d] * (pw2[N / d] - <span class="mk-num">1</span>);
+	<span class="mk-ty">mm</span> ans = C * C;
 
-	<span class="gd-kw">rep</span>(L, 1, N + 1) {
-		<span class="gd-kw">if</span>(mu[L] == 0) <span class="gd-kw">continue</span>;
+	<span class="mk-kw">rep</span>(L, <span class="mk-num">1</span>, N + <span class="mk-num">1</span>) {
+		<span class="mk-kw">if</span>(mu[L] == <span class="mk-num">0</span>) <span class="mk-kw">continue</span>;
 
-		<span class="gd-ty">int</span> fac[10], k = 0, x = L;
-		<span class="gd-kw">while</span>(x &gt; 1) fac[k ++] = lp[x], x /= lp[x];
+		<span class="mk-ty">int</span> fac[<span class="mk-num">10</span>], k = <span class="mk-num">0</span>, x = L;
+		<span class="mk-kw">while</span>(x &gt; <span class="mk-num">1</span>) fac[k ++] = lp[x], x /= lp[x];
 
-		<span class="gd-ty">int</span> limit = 1; <span class="gd-kw">rep</span>(i, k) limit *= 3;
+		<span class="mk-ty">int</span> limit = <span class="mk-num">1</span>; <span class="mk-kw">rep</span>(i, k) limit *= <span class="mk-num">3</span>;
 
-		<span class="gd-ty">int</span> z = N / L;
+		<span class="mk-ty">int</span> z = N / L;
 
-		<span class="gd-kw">rep</span>(bit, limit) { <span class="gd-cmt">// 三进制枚举</span>
-			<span class="gd-ty">int</span> d = 1, e = 1, t = bit;
+		<span class="mk-kw">rep</span>(bit, limit) { <span class="mk-cmt">// 三进制枚举</span>
+			<span class="mk-ty">int</span> d = <span class="mk-num">1</span>, e = <span class="mk-num">1</span>, t = bit;
 
-			<span class="gd-kw">rep</span>(i, k) {
-				<span class="gd-ty">int</span> s = t % 3; t /= 3;
-				<span class="gd-kw">if</span>(s == 0) d *= fac[i];
-				<span class="gd-kw">else</span> <span class="gd-kw">if</span>(s == 1) e *= fac[i];
-				<span class="gd-kw">else</span> d *= fac[i], e *= fac[i];
+			<span class="mk-kw">rep</span>(i, k) {
+				<span class="mk-ty">int</span> s = t % <span class="mk-num">3</span>; t /= <span class="mk-num">3</span>;
+				<span class="mk-kw">if</span>(s == <span class="mk-num">0</span>) d *= fac[i];
+				<span class="mk-kw">else</span> <span class="mk-kw">if</span>(s == <span class="mk-num">1</span>) e *= fac[i];
+				<span class="mk-kw">else</span> d *= fac[i], e *= fac[i];
 			}
 
-			<span class="gd-ty">int</span> a = N / d, b = N / e;
+			<span class="mk-ty">int</span> a = N / d, b = N / e;
 
-			<span class="gd-ty">mm</span> delta = pw2[a + b - 2 * z] * pw3[z] - pw2[a + b];
+			<span class="mk-ty">mm</span> delta = pw2[a + b - <span class="mk-num">2</span> * z] * pw3[z] - pw2[a + b];
 			ans += mu[d] * mu[e] * delta;
 		}
 
 	}
-	wt(ans);
+	<span class="mk-pp">wt</span>(ans);
 }</pre></div>
 </div>
 
@@ -560,7 +560,7 @@ Ans = C^2 + \sum_{d=1}^N \sum_{e=1}^N \mu(d)\mu(e) \Delta(d,e) = C^2 + \sum_{d=1
       <footer class="emacs-buffer-footer" id="footer">
         <div class="footer-left">
   <span>;; Copyright &copy; <span id="copyrightYear"></span> <a href="../index.html">SISTINE=Blog</a></span>
-  <span> • Theme: gruber-darker (GNU Emacs)</span>
+  <span> • Theme: monokai (GNU Emacs)</span>
 </div>
 <div class="footer-right"><span id="runday"></span><span>Powered by <a href="https://github.com/Meekdai/Gmeek" target="_blank" rel="noopener">Gmeek</a></span>
 </div>
@@ -658,18 +658,18 @@ Ans = C^2 + \sum_{d=1}^N \sum_{e=1}^N \mu(d)\mu(e) \Delta(d,e) = C^2 + \sum_{d=1
                 <span class="code-mode-label">acm-c++-mode • formula.c</span>
                 <span>C99 Projection</span>
               </div>
-              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="gd-cmt">// Pure perspective projection without matrices:</span>
-<span class="gd-ty">Vec2</span> <span class="gd-fn">project</span>(<span class="gd-ty">Vec3</span> p) {
-    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
+              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="mk-cmt">// Pure perspective projection without matrices:</span>
+<span class="mk-ty">Vec2</span> <span class="mk-fn">project</span>(<span class="mk-ty">Vec3</span> p) {
+    <span class="mk-kw">return</span> (<span class="mk-ty">Vec2</span>){
         .x = p.x / p.z,
         .y = p.y / p.z,
     };
 }
 
-<span class="gd-ty">Vec2</span> <span class="gd-fn">screen</span>(<span class="gd-ty">Vec2</span> p, <span class="gd-ty">float</span> w, <span class="gd-ty">float</span> h) {
-    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
-        .x = (p.x + 1.0f) * 0.5f * w,
-        .y = (1.0f - (p.y + 1.0f) * 0.5f) * h,
+<span class="mk-ty">Vec2</span> <span class="mk-fn">screen</span>(<span class="mk-ty">Vec2</span> p, <span class="mk-ty">float</span> w, <span class="mk-ty">float</span> h) {
+    <span class="mk-kw">return</span> (<span class="mk-ty">Vec2</span>){
+        .x = (p.x + <span class="mk-num">1.0f</span>) * <span class="mk-num">0.5f</span> * w,
+        .y = (<span class="mk-num">1.0f</span> - (p.y + <span class="mk-num">1.0f</span>) * <span class="mk-num">0.5f</span>) * h,
     };
 }</pre>
             </div>
@@ -684,40 +684,39 @@ Ans = C^2 + \sum_{d=1}^N \sum_{e=1}^N \mu(d)\mu(e) \Delta(d,e) = C^2 + \sum_{d=1
     <div class="ivy-posframe wide-modal">
       <div class="ivy-header" style="justify-content:space-between;">
         <div>
-          <span class="ivy-prompt">*~/.emacs*</span>
-          <span style="color:var(--gd-quartz);font-size:12px;"> — SistineFibel-2006/CODE/.emacs (emacs-lisp-mode)</span>
+          <span class="ivy-prompt">*~/.emacs.d*</span>
+          <span style="color:var(--gd-quartz);font-size:12px;"> — Sistine's Emacs Configuration (emacs-lisp-mode)</span>
         </div>
         <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
       </div>
       <div class="modal-buffer-body">
         <div class="code-buffer-frame" style="margin:0;">
           <div class="code-buffer-bar">
-            <span class="code-mode-label">emacs-lisp-mode • ~/.emacs</span>
+            <span class="code-mode-label">emacs-lisp-mode • ~/.emacs.d/init.el</span>
             <a href="https://github.com/SistineFibel-2006/CODE/blob/main/.emacs" target="_blank" rel="noopener">View on GitHub &rarr;</a>
           </div>
-          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="gd-cmt">;; Sistine's Emacs Setup (Gruber Darker + Relative Line Numbers)</span>
-(menu-bar-mode 0)
-(tool-bar-mode 0)
-(scroll-bar-mode 0)
-(column-number-mode 1)
+          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="mk-cmt">;; Sistine's Emacs Setup (Monokai + Relative Line Numbers + ACM C++)</span>
+(menu-bar-mode <span class="mk-num">0</span>)
+(tool-bar-mode <span class="mk-num">0</span>)
+(scroll-bar-mode <span class="mk-num">0</span>)
+(column-number-mode <span class="mk-num">1</span>)
 (global-display-line-numbers-mode)
-(add-to-list 'default-frame-alist '(font . <span class="gd-str">"Fira Code Retina"</span>))
+(add-to-list 'default-frame-alist '(font . <span class="mk-str">"Fira Code Retina"</span>))
 
-(<span class="gd-kw">rc/require-theme</span> 'gruber-darker)
-(<span class="gd-kw">with-eval-after-load</span> 'org (global-org-modern-mode))
-(ivy-posframe-mode 1)
+(<span class="mk-kw">load-theme</span> 'monokai <span class="mk-bool">t</span>)
+(<span class="mk-kw">with-eval-after-load</span> 'org (global-org-modern-mode))
+(ivy-posframe-mode <span class="mk-num">1</span>)
 
-<span class="gd-cmt">;; Relative line numbers &amp; major modes</span>
+<span class="mk-cmt">;; Relative line numbers &amp; major modes</span>
 '(display-line-numbers-type 'relative)
-(<span class="gd-kw">require</span> 'simpc-mode)
-(add-to-list 'auto-mode-alist '(<span class="gd-str">"\\.[hc]\\(pp\\)?\\'"</span> . simpc-mode))
-(<span class="gd-kw">rc/require</span> 'smex)
-(global-set-key (kbd <span class="gd-str">"M-x"</span>) 'smex)
-(<span class="gd-kw">rc/require</span> 'typst-ts-mode)
+(<span class="mk-kw">require</span> 'c++-ts-mode)
+(<span class="mk-kw">rc/require</span> 'smex)
+(global-set-key (kbd <span class="mk-str">"M-x"</span>) 'smex)
+(<span class="mk-kw">rc/require</span> 'typst-ts-mode)
 
-<span class="gd-cmt">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
-(define-key evil-normal-state-map (kbd <span class="gd-str">"&lt;escape&gt;"</span>)
-  (<span class="gd-kw">lambda</span> () (<span class="gd-kw">interactive</span>) (save-some-buffers t)))</pre>
+<span class="mk-cmt">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
+(define-key evil-normal-state-map (kbd <span class="mk-str">"&lt;escape&gt;"</span>)
+  (<span class="mk-kw">lambda</span> () (<span class="mk-kw">interactive</span>) (save-some-buffers <span class="mk-bool">t</span>)))</pre>
         </div>
       </div>
     </div>

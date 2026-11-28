@@ -87,8 +87,8 @@ https://atcoder.jp/contests/game-24/tasks/game_g
       <button type="button" class="tab-action-btn hide-mobile" onclick="window.sistineToggleSidebar()" id="btnTopZen" title="Toggle sidebar window (C-x 1 / z)">
         <span>C-x 1</span>
       </button>
-      <button type="button" class="tab-action-btn" onclick="(function(){var c=document.documentElement.getAttribute('data-color-mode')==='dark'?'light':'dark';localStorage.setItem('sistine_theme_v2',c);window.sistineToggleTheme();})()" id="btnTopTheme" title="Switch Gruber Darker / Gruber Paper">
-        <span id="themeLabelSpan">Darker</span>
+      <button type="button" class="tab-action-btn" onclick="(function(){var c=document.documentElement.getAttribute('data-color-mode')==='dark'?'light':'dark';localStorage.setItem('sistine_theme_v2',c);window.sistineToggleTheme();})()" id="btnTopTheme" title="Switch Monokai / Paper">
+        <span id="themeLabelSpan">Monokai</span>
       </button>
       <a href="../rss.xml" target="_blank" rel="noopener" class="tab-action-btn hide-mobile" id="buttonRSS" title="RSS Feed">
         <span>RSS</span>
@@ -110,11 +110,11 @@ https://atcoder.jp/contests/game-24/tasks/game_g
       <section class="sidebar-buffer-section profile-hero-box">
         <div class="buffer-section-header">
           <span class="buffer-section-title">*whoami.el*</span>
-          <span>gruber-darker</span>
+          <span>monokai</span>
         </div>
         <div class="profile-identity-row">
           <a href="../index.html" title="Home">
-            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="profile-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%23101010%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffdd33%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
+            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="profile-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%231e1f1c%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23e6db74%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
           </a>
           <div class="profile-title-wrap">
             <a href="../index.html" class="site-title-link">
@@ -126,7 +126,7 @@ https://atcoder.jp/contests/game-24/tasks/game_g
         <div class="elisp-bio">
           <div>;; QQ3034019410——Atcoder:SistineFibel</div>
           <div>(<span class="el-kw">setq</span> major-interests '(<span class="el-sym">ICPC</span> <span class="el-sym">DP</span> <span class="el-sym">C++20</span> <span class="el-sym">OCaml</span>))</div>
-          <div>(<span class="el-kw">rc/require-theme</span> '<span class="el-str">gruber-darker</span>)</div>
+          <div>(<span class="el-kw">load-theme</span> '<span class="el-str">monokai</span> <span class="mk-bool">t</span>)</div>
         </div>
 
         <nav class="profile-links-row" aria-label="External & Quick Links">
@@ -235,17 +235,17 @@ https://atcoder.jp/contests/game-24/tasks/game_g
 <p>所以如果考虑一堆石子，我们能知道石子数量 S 所对应的 必胜必败态 。</p>
 <p>那么我们只需要考虑需要操作的次数最小的那堆石子 的 必胜必败态即可</p>
 <p>操作次数就是 \(\lfloor \frac{A}{B + 1}\rfloor\) ，先手必胜也就是有余数，所以我们只需要看 操作次数最小的 石子有没有余数即可。</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">namespace</span> <span class="gd-ty">XK</span> {
-  <span class="gd-ty">void</span> <span class="gd-fn">solve</span>() {
-  	<span class="gd-ty">ll</span> N; rd(N);
-  	<span class="gd-ty">ll</span> minx = <span class="gd-cst">LINF</span>, ans = <span class="gd-cst">LINF</span>;
-  	<span class="gd-kw">rep</span>(i, N) {
-  		<span class="gd-ty">ll</span> a, b; rd(a, b);
-  		<span class="gd-kw">if</span>(chmin(minx, a / (b + 1))) 
-  			ans = <span class="gd-cst">LINF</span>;
-  		<span class="gd-kw">if</span>(a / (b + 1) == minx) chmin(ans, a % (b + 1));
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-kw">namespace</span> <span class="mk-ns">XK</span> {
+  <span class="mk-ty">void</span> <span class="mk-fn">solve</span>() {
+  	<span class="mk-ty">ll</span> N; <span class="mk-pp">rd</span>(N);
+  	<span class="mk-ty">ll</span> minx = <span class="mk-num">LINF</span>, ans = <span class="mk-num">LINF</span>;
+  	<span class="mk-kw">rep</span>(i, N) {
+  		<span class="mk-ty">ll</span> a, b; <span class="mk-pp">rd</span>(a, b);
+  		<span class="mk-kw">if</span>(<span class="mk-fn">chmin</span>(minx, a / (b + <span class="mk-num">1</span>))) 
+  			ans = <span class="mk-num">LINF</span>;
+  		<span class="mk-kw">if</span>(a / (b + <span class="mk-num">1</span>) == minx) <span class="mk-fn">chmin</span>(ans, a % (b + <span class="mk-num">1</span>));
   	}
-  	wt(ans ? <span class="gd-str">&quot;Alice&quot;</span> : <span class="gd-str">&quot;Bob&quot;</span>);
+  	<span class="mk-pp">wt</span>(ans ? <span class="mk-str">&quot;Alice&quot;</span> : <span class="mk-str">&quot;Bob&quot;</span>);
   }
 };</pre></div>
 <h2>H-字典序游戏</h2>
@@ -254,57 +254,57 @@ https://atcoder.jp/contests/game-24/tasks/game_g
 <p>比较简单的方法是 直接比这个二元组，你当然也可以 定义 key = rk[u] * 26 + (c - 'a')</p>
 <p>因为 c 是小写字母，这样可以直接比较 key 的大小</p>
 <p>使用一个 dp 数组记录每一条路的选法， 最后回溯即可</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">namespace</span> <span class="gd-ty">XK</span> {
-  <span class="gd-ty">void</span> <span class="gd-fn">solve</span>() {
-  	<span class="gd-ty">ll</span> N, M, K; rd(N, M, K);
-  	<span class="gd-ty">V</span>&lt;<span class="gd-ty">V</span>&lt;<span class="gd-ty">int</span>&gt;&gt; e(N);
-  	<span class="gd-ty">V</span>&lt;<span class="gd-ty">pair</span>&lt;<span class="gd-ty">int</span>, <span class="gd-ty">char</span>&gt;&gt; ed(M);
-  	<span class="gd-kw">rep</span>(i, M) {
-  		<span class="gd-ty">int</span> u, v; <span class="gd-ty">char</span> c; rd(u, v, c); -- u, -- v;
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-kw">namespace</span> <span class="mk-ns">XK</span> {
+  <span class="mk-ty">void</span> <span class="mk-fn">solve</span>() {
+  	<span class="mk-ty">ll</span> N, M, K; <span class="mk-pp">rd</span>(N, M, K);
+  	<span class="mk-ty">V</span>&lt;<span class="mk-ty">V</span>&lt;<span class="mk-ty">int</span>&gt;&gt; e(N);
+  	<span class="mk-ty">V</span>&lt;<span class="mk-ty">pair</span>&lt;<span class="mk-ty">int</span>, <span class="mk-ty">char</span>&gt;&gt; ed(M);
+  	<span class="mk-kw">rep</span>(i, M) {
+  		<span class="mk-ty">int</span> u, <span class="mk-ty">v</span>; <span class="mk-ty">char</span> c; <span class="mk-pp">rd</span>(u, <span class="mk-ty">v</span>, c); -- u, -- <span class="mk-ty">v</span>;
   		e[u].push_back(i);
-  		ed[i] = {v, c};
+  		ed[i] = {<span class="mk-ty">v</span>, c};
   	}
 
-  	<span class="gd-ty">V</span>&lt;<span class="gd-ty">V</span>&lt;<span class="gd-ty">int</span>&gt;&gt; f(2 * K + 1, <span class="gd-ty">V</span>&lt;<span class="gd-ty">int</span>&gt;(N)); <span class="gd-cmt">// hui su</span>
-  	<span class="gd-ty">V</span>&lt;<span class="gd-ty">int</span>&gt; rk(N), nrk(N), ord(N);
-  	iota(all(ord), 0ll);
-  	<span class="gd-ty">V</span>&lt;<span class="gd-ty">pair</span>&lt;<span class="gd-ty">int</span>, <span class="gd-ty">char</span>&gt;&gt; now(N);
+  	<span class="mk-ty">V</span>&lt;<span class="mk-ty">V</span>&lt;<span class="mk-ty">int</span>&gt;&gt; f(<span class="mk-num">2</span> * K + <span class="mk-num">1</span>, <span class="mk-ty">V</span>&lt;<span class="mk-ty">int</span>&gt;(N)); <span class="mk-cmt">// hui su</span>
+  	<span class="mk-ty">V</span>&lt;<span class="mk-ty">int</span>&gt; rk(N), nrk(N), ord(N);
+  	<span class="mk-fn">iota</span>(<span class="mk-pp">all</span>(ord), <span class="mk-num">0ll</span>);
+  	<span class="mk-ty">V</span>&lt;<span class="mk-ty">pair</span>&lt;<span class="mk-ty">int</span>, <span class="mk-ty">char</span>&gt;&gt; now(N);
 
-  	Rep(t, 1, 2 * K + 1) {
-  		<span class="gd-ty">bool</span> alice = !(t &amp; 1);
-  		<span class="gd-kw">rep</span>(u, N) {
-  			<span class="gd-ty">int</span> id = e[u][0];
+  	<span class="mk-ty">Rep</span>(t, <span class="mk-num">1</span>, <span class="mk-num">2</span> * K + <span class="mk-num">1</span>) {
+  		<span class="mk-ty">bool</span> alice = !(t &amp; <span class="mk-num">1</span>);
+  		<span class="mk-kw">rep</span>(u, N) {
+  			<span class="mk-ty">int</span> id = e[u][<span class="mk-num">0</span>];
   			now[u] = {rk[ed[id].fst], ed[id].snd};
   			f[t][u] = id;
-  			<span class="gd-kw">for</span>(<span class="gd-kw">auto</span> eid : e[u]) {
-  				<span class="gd-kw">auto</span> [v, c] = ed[eid];
-  				<span class="gd-ty">pair</span>&lt;<span class="gd-ty">int</span>, <span class="gd-ty">char</span>&gt; can = {rk[v], c};
-  				<span class="gd-kw">if</span>((alice &amp;&amp; can &lt; now[u]) || (!alice &amp;&amp; can &gt; now[u])) {
+  			<span class="mk-kw">for</span>(<span class="mk-kw">auto</span> eid : e[u]) {
+  				<span class="mk-kw">auto</span> [<span class="mk-ty">v</span>, c] = ed[eid];
+  				<span class="mk-ty">pair</span>&lt;<span class="mk-ty">int</span>, <span class="mk-ty">char</span>&gt; can = {rk[<span class="mk-ty">v</span>], c};
+  				<span class="mk-kw">if</span>((alice &amp;&amp; can &lt; now[u]) || (!alice &amp;&amp; can &gt; now[u])) {
   					now[u] = can;
   					f[t][u] = eid;
   				}
   			}
   		}
 
-  		sort(all(ord), [now](<span class="gd-ty">int</span> u, <span class="gd-ty">int</span> v){
-  			<span class="gd-kw">return</span> now[u] &lt; now[v];
+  		<span class="mk-fn">sort</span>(<span class="mk-pp">all</span>(ord), [now](<span class="mk-ty">int</span> u, <span class="mk-ty">int</span> <span class="mk-ty">v</span>){
+  			<span class="mk-kw">return</span> now[u] &lt; now[<span class="mk-ty">v</span>];
   		});
 
-  		nrk[ord[0]] = 0;
-  		Rep(i, 1, N) {
-  			<span class="gd-ty">int</span> u = ord[i - 1], v = ord[i];
-  			nrk[v] = nrk[u] + (now[u] != now[v]);
+  		nrk[ord[<span class="mk-num">0</span>]] = <span class="mk-num">0</span>;
+  		<span class="mk-ty">Rep</span>(i, <span class="mk-num">1</span>, N) {
+  			<span class="mk-ty">int</span> u = ord[i - <span class="mk-num">1</span>], <span class="mk-ty">v</span> = ord[i];
+  			nrk[<span class="mk-ty">v</span>] = nrk[u] + (now[u] != now[<span class="mk-ty">v</span>]);
   		}
-  		rk.swap(nrk);
+  		rk.<span class="mk-fn">swap</span>(nrk);
   	}
 
-  	<span class="gd-ty">string</span> <span class="gd-fn">ans</span>(2 * K, <span class="gd-str">&#x27; &#x27;</span>);
-  	<span class="gd-ty">int</span> u = 0;
-  	<span class="gd-kw">rrep</span>(i, 1, 2 * K + 1) {
-  		ans[i - 1] = ed[f[i][u]].snd;
+  	<span class="mk-ty">string</span> ans(<span class="mk-num">2</span> * K, <span class="mk-str">&#x27; &#x27;</span>);
+  	<span class="mk-ty">int</span> u = <span class="mk-num">0</span>;
+  	<span class="mk-kw">rrep</span>(i, <span class="mk-num">1</span>, <span class="mk-num">2</span> * K + <span class="mk-num">1</span>) {
+  		ans[i - <span class="mk-num">1</span>] = ed[f[i][u]].snd;
   		u = ed[f[i][u]].fst;
   	}
-  	wt(ans);
+  	<span class="mk-pp">wt</span>(ans);
   }
 };</pre></div>
 <h2>I-项链 2</h2>
@@ -313,14 +313,14 @@ https://atcoder.jp/contests/game-24/tasks/game_g
 <p>于是如果令 A,B,C 分别是 1,2,3 的话，任何一种组合操作都不会改变 序列本身的 异或和。</p>
 <p>但是最终这个异或和如果是 0 的话，说明操作一定是 变成一个偶数长的 序列，反之则是 奇数长。</p>
 <p>而只需要比较一开始和结尾的长度差就能判断操作数的奇偶，以此来判断谁能赢即可。</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">namespace</span> <span class="gd-ty">XK</span> {
-  <span class="gd-ty">void</span> <span class="gd-fn">solve</span>() {
-  	<span class="gd-ty">ll</span> N; <span class="gd-ty">string</span> S; rd(N, S);
-  	<span class="gd-ty">ll</span> ans = 0;
-  	<span class="gd-kw">rep</span>(i, N) 
-  		ans ^= (S[i] - <span class="gd-str">&#x27;A&#x27;</span>) + 1;
-  	<span class="gd-kw">if</span>(((N % 2) + !(ans == 0)) % 2) wt(<span class="gd-str">&quot;Alice&quot;</span>);
-  	<span class="gd-kw">else</span> wt(<span class="gd-str">&quot;Bob&quot;</span>);
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-kw">namespace</span> <span class="mk-ns">XK</span> {
+  <span class="mk-ty">void</span> <span class="mk-fn">solve</span>() {
+  	<span class="mk-ty">ll</span> N; <span class="mk-ty">string</span> S; <span class="mk-pp">rd</span>(N, S);
+  	<span class="mk-ty">ll</span> ans = <span class="mk-num">0</span>;
+  	<span class="mk-kw">rep</span>(i, N) 
+  		ans ^= (S[i] - <span class="mk-str">&#x27;A&#x27;</span>) + <span class="mk-num">1</span>;
+  	<span class="mk-kw">if</span>(((N % <span class="mk-num">2</span>) + !(ans == <span class="mk-num">0</span>)) % <span class="mk-num">2</span>) <span class="mk-pp">wt</span>(<span class="mk-str">&quot;Alice&quot;</span>);
+  	<span class="mk-kw">else</span> <span class="mk-pp">wt</span>(<span class="mk-str">&quot;Bob&quot;</span>);
   }
 };</pre></div>
 </div>
@@ -356,7 +356,7 @@ https://atcoder.jp/contests/game-24/tasks/game_g
       <footer class="emacs-buffer-footer" id="footer">
         <div class="footer-left">
   <span>;; Copyright &copy; <span id="copyrightYear"></span> <a href="../index.html">SISTINE=Blog</a></span>
-  <span> • Theme: gruber-darker (GNU Emacs)</span>
+  <span> • Theme: monokai (GNU Emacs)</span>
 </div>
 <div class="footer-right"><span id="runday"></span><span>Powered by <a href="https://github.com/Meekdai/Gmeek" target="_blank" rel="noopener">Gmeek</a></span>
 </div>
@@ -454,18 +454,18 @@ https://atcoder.jp/contests/game-24/tasks/game_g
                 <span class="code-mode-label">acm-c++-mode • formula.c</span>
                 <span>C99 Projection</span>
               </div>
-              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="gd-cmt">// Pure perspective projection without matrices:</span>
-<span class="gd-ty">Vec2</span> <span class="gd-fn">project</span>(<span class="gd-ty">Vec3</span> p) {
-    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
+              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="mk-cmt">// Pure perspective projection without matrices:</span>
+<span class="mk-ty">Vec2</span> <span class="mk-fn">project</span>(<span class="mk-ty">Vec3</span> p) {
+    <span class="mk-kw">return</span> (<span class="mk-ty">Vec2</span>){
         .x = p.x / p.z,
         .y = p.y / p.z,
     };
 }
 
-<span class="gd-ty">Vec2</span> <span class="gd-fn">screen</span>(<span class="gd-ty">Vec2</span> p, <span class="gd-ty">float</span> w, <span class="gd-ty">float</span> h) {
-    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
-        .x = (p.x + 1.0f) * 0.5f * w,
-        .y = (1.0f - (p.y + 1.0f) * 0.5f) * h,
+<span class="mk-ty">Vec2</span> <span class="mk-fn">screen</span>(<span class="mk-ty">Vec2</span> p, <span class="mk-ty">float</span> w, <span class="mk-ty">float</span> h) {
+    <span class="mk-kw">return</span> (<span class="mk-ty">Vec2</span>){
+        .x = (p.x + <span class="mk-num">1.0f</span>) * <span class="mk-num">0.5f</span> * w,
+        .y = (<span class="mk-num">1.0f</span> - (p.y + <span class="mk-num">1.0f</span>) * <span class="mk-num">0.5f</span>) * h,
     };
 }</pre>
             </div>
@@ -480,40 +480,39 @@ https://atcoder.jp/contests/game-24/tasks/game_g
     <div class="ivy-posframe wide-modal">
       <div class="ivy-header" style="justify-content:space-between;">
         <div>
-          <span class="ivy-prompt">*~/.emacs*</span>
-          <span style="color:var(--gd-quartz);font-size:12px;"> — SistineFibel-2006/CODE/.emacs (emacs-lisp-mode)</span>
+          <span class="ivy-prompt">*~/.emacs.d*</span>
+          <span style="color:var(--gd-quartz);font-size:12px;"> — Sistine's Emacs Configuration (emacs-lisp-mode)</span>
         </div>
         <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
       </div>
       <div class="modal-buffer-body">
         <div class="code-buffer-frame" style="margin:0;">
           <div class="code-buffer-bar">
-            <span class="code-mode-label">emacs-lisp-mode • ~/.emacs</span>
+            <span class="code-mode-label">emacs-lisp-mode • ~/.emacs.d/init.el</span>
             <a href="https://github.com/SistineFibel-2006/CODE/blob/main/.emacs" target="_blank" rel="noopener">View on GitHub &rarr;</a>
           </div>
-          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="gd-cmt">;; Sistine's Emacs Setup (Gruber Darker + Relative Line Numbers)</span>
-(menu-bar-mode 0)
-(tool-bar-mode 0)
-(scroll-bar-mode 0)
-(column-number-mode 1)
+          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="mk-cmt">;; Sistine's Emacs Setup (Monokai + Relative Line Numbers + ACM C++)</span>
+(menu-bar-mode <span class="mk-num">0</span>)
+(tool-bar-mode <span class="mk-num">0</span>)
+(scroll-bar-mode <span class="mk-num">0</span>)
+(column-number-mode <span class="mk-num">1</span>)
 (global-display-line-numbers-mode)
-(add-to-list 'default-frame-alist '(font . <span class="gd-str">"Fira Code Retina"</span>))
+(add-to-list 'default-frame-alist '(font . <span class="mk-str">"Fira Code Retina"</span>))
 
-(<span class="gd-kw">rc/require-theme</span> 'gruber-darker)
-(<span class="gd-kw">with-eval-after-load</span> 'org (global-org-modern-mode))
-(ivy-posframe-mode 1)
+(<span class="mk-kw">load-theme</span> 'monokai <span class="mk-bool">t</span>)
+(<span class="mk-kw">with-eval-after-load</span> 'org (global-org-modern-mode))
+(ivy-posframe-mode <span class="mk-num">1</span>)
 
-<span class="gd-cmt">;; Relative line numbers &amp; major modes</span>
+<span class="mk-cmt">;; Relative line numbers &amp; major modes</span>
 '(display-line-numbers-type 'relative)
-(<span class="gd-kw">require</span> 'simpc-mode)
-(add-to-list 'auto-mode-alist '(<span class="gd-str">"\\.[hc]\\(pp\\)?\\'"</span> . simpc-mode))
-(<span class="gd-kw">rc/require</span> 'smex)
-(global-set-key (kbd <span class="gd-str">"M-x"</span>) 'smex)
-(<span class="gd-kw">rc/require</span> 'typst-ts-mode)
+(<span class="mk-kw">require</span> 'c++-ts-mode)
+(<span class="mk-kw">rc/require</span> 'smex)
+(global-set-key (kbd <span class="mk-str">"M-x"</span>) 'smex)
+(<span class="mk-kw">rc/require</span> 'typst-ts-mode)
 
-<span class="gd-cmt">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
-(define-key evil-normal-state-map (kbd <span class="gd-str">"&lt;escape&gt;"</span>)
-  (<span class="gd-kw">lambda</span> () (<span class="gd-kw">interactive</span>) (save-some-buffers t)))</pre>
+<span class="mk-cmt">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
+(define-key evil-normal-state-map (kbd <span class="mk-str">"&lt;escape&gt;"</span>)
+  (<span class="mk-kw">lambda</span> () (<span class="mk-kw">interactive</span>) (save-some-buffers <span class="mk-bool">t</span>)))</pre>
         </div>
       </div>
     </div>

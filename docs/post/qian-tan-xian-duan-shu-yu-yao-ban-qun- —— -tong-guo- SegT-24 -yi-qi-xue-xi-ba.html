@@ -95,8 +95,8 @@
       <button type="button" class="tab-action-btn hide-mobile" onclick="window.sistineToggleSidebar()" id="btnTopZen" title="Toggle sidebar window (C-x 1 / z)">
         <span>C-x 1</span>
       </button>
-      <button type="button" class="tab-action-btn" onclick="(function(){var c=document.documentElement.getAttribute('data-color-mode')==='dark'?'light':'dark';localStorage.setItem('sistine_theme_v2',c);window.sistineToggleTheme();})()" id="btnTopTheme" title="Switch Gruber Darker / Gruber Paper">
-        <span id="themeLabelSpan">Darker</span>
+      <button type="button" class="tab-action-btn" onclick="(function(){var c=document.documentElement.getAttribute('data-color-mode')==='dark'?'light':'dark';localStorage.setItem('sistine_theme_v2',c);window.sistineToggleTheme();})()" id="btnTopTheme" title="Switch Monokai / Paper">
+        <span id="themeLabelSpan">Monokai</span>
       </button>
       <a href="../rss.xml" target="_blank" rel="noopener" class="tab-action-btn hide-mobile" id="buttonRSS" title="RSS Feed">
         <span>RSS</span>
@@ -118,11 +118,11 @@
       <section class="sidebar-buffer-section profile-hero-box">
         <div class="buffer-section-header">
           <span class="buffer-section-title">*whoami.el*</span>
-          <span>gruber-darker</span>
+          <span>monokai</span>
         </div>
         <div class="profile-identity-row">
           <a href="../index.html" title="Home">
-            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="profile-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%23101010%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffdd33%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
+            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="profile-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%231e1f1c%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23e6db74%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
           </a>
           <div class="profile-title-wrap">
             <a href="../index.html" class="site-title-link">
@@ -134,7 +134,7 @@
         <div class="elisp-bio">
           <div>;; QQ3034019410——Atcoder:SistineFibel</div>
           <div>(<span class="el-kw">setq</span> major-interests '(<span class="el-sym">ICPC</span> <span class="el-sym">DP</span> <span class="el-sym">C++20</span> <span class="el-sym">OCaml</span>))</div>
-          <div>(<span class="el-kw">rc/require-theme</span> '<span class="el-str">gruber-darker</span>)</div>
+          <div>(<span class="el-kw">load-theme</span> '<span class="el-str">monokai</span> <span class="mk-bool">t</span>)</div>
         </div>
 
         <nav class="profile-links-row" aria-label="External & Quick Links">
@@ -280,11 +280,11 @@
 f(XY) = f(X) + f(Y)
 \]</div>
 <p>空串的总和是 \(0\)，于是就可以设计出来了：</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">using</span> S = <span class="gd-ty">long</span> <span class="gd-ty">long</span>;
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-kw">using</span> <span class="mk-ty">S</span> = <span class="mk-ty">long</span> <span class="mk-ty">long</span>;
 
-S op(S x, S y) {<span class="gd-kw">return</span> x + y;}
+S <span class="mk-fn">op</span>(S x, S y) {<span class="mk-kw">return</span> x + y;}
 
-S e() {<span class="gd-kw">return</span> 0;}</pre></div>
+S <span class="mk-fn">e</span>() {<span class="mk-kw">return</span> <span class="mk-num">0</span>;}</pre></div>
 <h3>例子2: 区间取最小值</h3>
 <div class="markdown-alert markdown-alert-note"><p class="markdown-alert-title">Note</p>
 <p><strong>【问题2】（区间取最小值）</strong></p>
@@ -299,29 +299,29 @@ S e() {<span class="gd-kw">return</span> 0;}</pre></div>
 f(X) = \min_{i \in X} i
 \]</div>
 <p>合并就是两边的最小值再取最小，可以写出：</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">using</span> S = <span class="gd-ty">long</span> <span class="gd-ty">long</span>;
-<span class="gd-kw">const</span> <span class="gd-ty">long</span> <span class="gd-ty">long</span> inf = 1LL &lt;&lt; 60; <span class="gd-cmt">// 需要给一个大于题目内所有数字的数</span>
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-kw">using</span> <span class="mk-ty">S</span> = <span class="mk-ty">long</span> <span class="mk-ty">long</span>;
+<span class="mk-kw">const</span> <span class="mk-ty">long</span> <span class="mk-ty">long</span> inf = <span class="mk-num">1LL</span> &lt;&lt; <span class="mk-num">60</span>; <span class="mk-cmt">// 需要给一个大于题目内所有数字的数</span>
 
-S op(S x, S y) {<span class="gd-kw">return</span> min(x, y);}
+S <span class="mk-fn">op</span>(S x, S y) {<span class="mk-kw">return</span> <span class="mk-fn">min</span>(x, y);}
 
-S e() {<span class="gd-kw">return</span> inf;}</pre></div>
+S <span class="mk-fn">e</span>() {<span class="mk-kw">return</span> inf;}</pre></div>
 <p>这里其实有一些很值得思考的点，比如幺元的设计：</p>
 <p>通常来讲，我们设计幺元只要能够满足 \(op(e,X) = op(X,e) = X\) 即可，但是我们也可以通过类似代数数据结构的角度来存储这个幺元，也就是将数据类型变成：是幺元、不是幺元（存储数据） 的形式。例如：</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">struct</span> <span class="gd-ty">S</span> {
-  <span class="gd-ty">bool</span> is_empty;
-  <span class="gd-ty">int</span> min;
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-kw">struct</span> <span class="mk-ty">S</span> {
+  <span class="mk-ty">bool</span> is_empty;
+  <span class="mk-ty">int</span> min;
 };
 
-S op(S x, S y) {
-  <span class="gd-kw">if</span>(x.is_empty) <span class="gd-kw">return</span> y;
-  <span class="gd-kw">if</span>(y.is_empty) <span class="gd-kw">return</span> x;
+S <span class="mk-fn">op</span>(S x, S y) {
+  <span class="mk-kw">if</span>(x.is_empty) <span class="mk-kw">return</span> y;
+  <span class="mk-kw">if</span>(y.is_empty) <span class="mk-kw">return</span> x;
   S z;
-  z.is_empty = <span class="gd-kw">false</span>;
-  z.min = min(x.min, y.min);
-  <span class="gd-kw">return</span> z;
+  z.is_empty = <span class="mk-bool">false</span>;
+  z.min = <span class="mk-fn">min</span>(x.min, y.min);
+  <span class="mk-kw">return</span> z;
 }
 
-S e() {<span class="gd-kw">return</span> {<span class="gd-kw">true</span>, 0};}</pre></div>
+S <span class="mk-fn">e</span>() {<span class="mk-kw">return</span> {<span class="mk-bool">true</span>, <span class="mk-num">0</span>};}</pre></div>
 <p>当然，这样的设计在这里看上去可能有些多余，但是在一些复杂的状态下，或许会变得很有利。</p>
 <h3>例子3: 多种值的组合</h3>
 <p>如果要查询多种值，可以考虑组合在一起共同维护。例如下面：</p>
@@ -336,19 +336,19 @@ S e() {<span class="gd-kw">return</span> {<span class="gd-kw">true</span>, 0};}<
 </ol>
 </div>
 <p>显然的解法是，用三个线段树来维护，但是我们也可以组合这些值：</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">struct</span> <span class="gd-ty">S</span> {
-  <span class="gd-ty">long</span> <span class="gd-ty">long</span> sum, min, max;
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-kw">struct</span> <span class="mk-ty">S</span> {
+  <span class="mk-ty">long</span> <span class="mk-ty">long</span> sum, min, max;
 };
 
-S op(S x, S y) {
+S <span class="mk-fn">op</span>(S x, S y) {
   S z;
   z.sum = x.sum + y.sum;
-  z.min = min(x.min, y.min);
-  z.max = max(x.max, y.max);
-  <span class="gd-kw">return</span> z;
+  z.min = <span class="mk-fn">min</span>(x.min, y.min);
+  z.max = <span class="mk-fn">max</span>(x.max, y.max);
+  <span class="mk-kw">return</span> z;
 }
 
-S e() {<span class="gd-kw">return</span> {0, inf, -inf};}</pre></div>
+S <span class="mk-fn">e</span>() {<span class="mk-kw">return</span> {<span class="mk-num">0</span>, inf, -inf};}</pre></div>
 <p>在这个问题中，我们将 \(3\) 个各自单独也能用线段树处理的值合并成了一个。另一方面，有时也会将多个相互关联的值作为一个整体信息来处理。</p>
 <div class="markdown-alert markdown-alert-note"><p class="markdown-alert-title">Note</p>
 <p><strong>【问题4】（区间最小值与个数）</strong></p>
@@ -359,19 +359,19 @@ S e() {<span class="gd-kw">return</span> {0, inf, -inf};}</pre></div>
 </ol>
 </div>
 <p>那么这里，我们只需要在合并的时候，同时合并最小值的个数即可</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">struct</span> <span class="gd-ty">S</span> {
-  <span class="gd-ty">int</span> min, cnt;
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-kw">struct</span> <span class="mk-ty">S</span> {
+  <span class="mk-ty">int</span> min, cnt;
 };
 
-S op(S x, S y) {
+S <span class="mk-fn">op</span>(S x, S y) {
   S z;
-  z.min = min(x.min, y.min);
-  <span class="gd-kw">if</span>(z.min == x.min) z.cnt += x.cnt;
-  <span class="gd-kw">if</span>(z.min == y.min) z.cnt += y.cnt;
-  <span class="gd-kw">return</span> z;
+  z.min = <span class="mk-fn">min</span>(x.min, y.min);
+  <span class="mk-kw">if</span>(z.min == x.min) z.cnt += x.cnt;
+  <span class="mk-kw">if</span>(z.min == y.min) z.cnt += y.cnt;
+  <span class="mk-kw">return</span> z;
 }
 
-S e() {<span class="gd-kw">return</span> {inf, 0};}</pre></div>
+S <span class="mk-fn">e</span>() {<span class="mk-kw">return</span> {inf, <span class="mk-num">0</span>};}</pre></div>
 <h3>要点</h3>
 <p>其实就是考虑通过 \(f(X),f(Y)\) 求得 \(f(XY)\) 的时候所需要的信息，通过这些信息来设计 \(f(X)\) 本身即可。</p>
 <div class="markdown-alert markdown-alert-note"><p class="markdown-alert-title">Note</p>
@@ -388,9 +388,9 @@ S e() {<span class="gd-kw">return</span> {inf, 0};}</pre></div>
 <p>第一堆的平均价格是 \(x\)，第二堆是 \(y\)，求两堆合并之后的平均价格。</p>
 </div>
 <p>聪明的你一定能想到，只有 \(x, y\) 显然是不能解决这个问题的，因为不知道每一堆的物品数量。所以显然不能用下面这个来设计</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">using</span> S = <span class="gd-ty">double</span>;
-S op(S x, S y) {
-  <span class="gd-kw">return</span> (x + y) / 2.0f;
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-kw">using</span> <span class="mk-ty">S</span> = <span class="mk-ty">double</span>;
+S <span class="mk-fn">op</span>(S x, S y) {
+  <span class="mk-kw">return</span> (x + y) / <span class="mk-num">2.0f</span>;
 }</pre></div>
 <p>而且实际上，\(op(x,y) = \frac{x + y}{2}\) 这个运算也是不满足结合律的，用笔演算一下就能发现，但是这个设计最主要的问题，在于不可以只用两堆物品的平均值来求得整体平均值。</p>
 <p>同时，需要注意的是，一般来讲，除法运算都是天然不满足结合律的。</p>
@@ -400,25 +400,25 @@ S op(S x, S y) {
 <li>\(X\) 中的物品总价</li>
 </ul>
 <p>所以这样就可以了！</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">struct</span> <span class="gd-ty">S</span> {
-  <span class="gd-ty">long</span> <span class="gd-ty">long</span> cnt;
-  <span class="gd-ty">long</span> <span class="gd-ty">long</span> sum;
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-kw">struct</span> <span class="mk-ty">S</span> {
+  <span class="mk-ty">long</span> <span class="mk-ty">long</span> cnt;
+  <span class="mk-ty">long</span> <span class="mk-ty">long</span> sum;
 };
 
-S op(S x, S y) {
+S <span class="mk-fn">op</span>(S x, S y) {
   S z;
   z.cnt = x.cnt + y.cnt;
   z.sum = x.sum + y.sum;
-  <span class="gd-kw">return</span> z;
+  <span class="mk-kw">return</span> z;
 }
 
-S e() {<span class="gd-kw">return</span> {0, 0};}
+S <span class="mk-fn">e</span>() {<span class="mk-kw">return</span> {<span class="mk-num">0</span>, <span class="mk-num">0</span>};}
 
 segtree&lt;S, op, e&gt; segt;
 
-<span class="gd-ty">double</span> <span class="gd-fn">wk</span>(<span class="gd-ty">int</span> L, <span class="gd-ty">int</span> R) {
-  S x = seg.prod(L, R);
-  <span class="gd-kw">return</span> 1.0f * x.sum / x.cnt;
+<span class="mk-ty">double</span> <span class="mk-fn">wk</span>(<span class="mk-ty">int</span> L, <span class="mk-ty">int</span> R) {
+  S x = seg.<span class="mk-fn">prod</span>(L, R);
+  <span class="mk-kw">return</span> <span class="mk-num">1.0f</span> * x.sum / x.cnt;
 }</pre></div>
 <p>在这个例子中，只需将平均值改写为“个数与总和”，就能分别独立地结合它们。另一方面，为了计算所需的信息可能需要辅助信息，而为了结合该辅助信息又可能需要其他信息。下一章将讨论在这种情况下依次添加所需信息的思路。</p>
 <h2>情形2: 添加求得的信息所需的必须的信息</h2>
@@ -441,23 +441,23 @@ segtree&lt;S, op, e&gt; segt;
 <li>\(Y\) 的第二小</li>
 </ul>
 <p>所以可以这样设计：</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">struct</span> <span class="gd-ty">S</span>{
-  <span class="gd-ty">int</span> min, min2;
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-kw">struct</span> <span class="mk-ty">S</span>{
+  <span class="mk-ty">int</span> min, min2;
 };
 
-S op(S x, S y) {
+S <span class="mk-fn">op</span>(S x, S y) {
   S z;
-  <span class="gd-kw">if</span>(x.min &lt; y.min) {
+  <span class="mk-kw">if</span>(x.<span class="mk-fn">min</span> &lt; y.min) {
     z.min = x.min;
-    z.min2 = min(x.min2, y.min);
-  } <span class="gd-kw">else</span> {
+    z.min2 = <span class="mk-fn">min</span>(x.min2, y.min);
+  } <span class="mk-kw">else</span> {
     z.min = y.min;
-    z.min2 = min(x.min, y.min2);
+    z.min2 = <span class="mk-fn">min</span>(x.min, y.min2);
   }
-  <span class="gd-kw">return</span> z;
+  <span class="mk-kw">return</span> z;
 }
 
-S e() {<span class="gd-kw">return</span> {inf, inf};}</pre></div>
+S <span class="mk-fn">e</span>() {<span class="mk-kw">return</span> {inf, inf};}</pre></div>
 <p>在这个例子里，想要的信息是 <code class="notranslate">min2</code>，但是为了让其变成可以合并的信息，所以我们添加了 <code class="notranslate">min</code>.</p>
 <h3>例子2: 超级大数字？！</h3>
 <div class="markdown-alert markdown-alert-note"><p class="markdown-alert-title">Note</p>
@@ -477,20 +477,20 @@ S e() {<span class="gd-kw">return</span> {inf, inf};}</pre></div>
 f(X) = (\text{val}(X), 10^{|X|})
 \]</div>
 <p>显然后面那个也是 \(10^{|XY|} = 10^{|X|} \times 10^{|Y|}\)，于是显然有转移：</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">using</span> <span class="gd-ty">mint</span> = Modint;
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-kw">using</span> <span class="mk-ty">mint</span> = <span class="mk-ty">Modint</span>;
 
-<span class="gd-kw">struct</span> <span class="gd-ty">S</span>{
-  <span class="gd-ty">mint</span> val, pow10;
+<span class="mk-kw">struct</span> <span class="mk-ty">S</span>{
+  <span class="mk-ty">mint</span> val, pow10;
 };
 
-S op(S x, S y) {
+S <span class="mk-fn">op</span>(S x, S y) {
   S z;
   z.val = x.val * y.pow10 + y.val;
   z.pow10 = x.pow10 * y.pow10;
-  <span class="gd-kw">return</span> z;
+  <span class="mk-kw">return</span> z;
 }
 
-S e() {<span class="gd-kw">return</span> {0, 1};}</pre></div>
+S <span class="mk-fn">e</span>() {<span class="mk-kw">return</span> {<span class="mk-num">0</span>, <span class="mk-num">1</span>};}</pre></div>
 <h4>插曲：滚动哈希</h4>
 <p>与上面这个问题几乎相同的情况下，有一个重要的问题：字符串的滚动hash.</p>
 <p>设 \(p\) 为素数，\(\text{base}\) 为随机整数，字符当作整数处理的时候，对于一个字符串 \(S=S_0S_1\ldots S_{K-1}\)，</p>
@@ -519,24 +519,24 @@ S e() {<span class="gd-kw">return</span> {0, 1};}</pre></div>
 <p>所以显然的，一个 \(f(X)\) 要存储这几个量的个数：<code class="notranslate">ABC</code>, <code class="notranslate">AB</code>, <code class="notranslate">A</code>, <code class="notranslate">C</code>, <code class="notranslate">BC</code></p>
 <p>但是，你会发现，得到 <code class="notranslate">AB</code> 和 <code class="notranslate">BC</code> 还需要 <code class="notranslate">B</code>，于是加入 <code class="notranslate">B</code> 之后就形成闭包了.</p>
 <p>这样一来就设计完成了！</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">struct</span> <span class="gd-ty">S</span> {
-	AR&lt;<span class="gd-ty">mm</span>, 3&gt; c;
-	<span class="gd-ty">mm</span> RG = 0, GB = 0, ans = 0;
-	S() : c({0, 0, 0}), RG(0), GB(0), ans(0) {}
-	S(<span class="gd-ty">int</span> i, <span class="gd-ty">ll</span> v) : RG(0), GB(0), ans(0) {
-		<span class="gd-ty">int</span> id = (T[i] == <span class="gd-str">&#x27;R&#x27;</span> ? 0 : (T[i] == <span class="gd-str">&#x27;G&#x27;</span> ? 1 : 2));
-		c = {0, 0, 0};
-		c[id] = v;
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-kw">struct</span> <span class="mk-ty">S</span> {
+	AR&lt;<span class="mk-ty">mm</span>, <span class="mk-num">3</span>&gt; c;
+	<span class="mk-ty">mm</span> RG = <span class="mk-num">0</span>, GB = <span class="mk-num">0</span>, ans = <span class="mk-num">0</span>;
+	S() : c({<span class="mk-num">0</span>, <span class="mk-num">0</span>, <span class="mk-num">0</span>}), RG(<span class="mk-num">0</span>), GB(<span class="mk-num">0</span>), <span class="mk-fn">ans</span>(<span class="mk-num">0</span>) {}
+	S(<span class="mk-ty">int</span> i, <span class="mk-ty">ll</span> <span class="mk-ty">v</span>) : RG(<span class="mk-num">0</span>), GB(<span class="mk-num">0</span>), <span class="mk-fn">ans</span>(<span class="mk-num">0</span>) {
+		<span class="mk-ty">int</span> id = (T[i] == <span class="mk-str">&#x27;R&#x27;</span> ? <span class="mk-num">0</span> : (T[i] == <span class="mk-str">&#x27;G&#x27;</span> ? <span class="mk-num">1</span> : <span class="mk-num">2</span>));
+		c = {<span class="mk-num">0</span>, <span class="mk-num">0</span>, <span class="mk-num">0</span>};
+		c[id] = <span class="mk-ty">v</span>;
 	}
 };
 
-S op(S l, S r) {
+S <span class="mk-fn">op</span>(S l, S r) {
 	S now;
-	<span class="gd-kw">rep</span>(i, 3) now.c[i] = l.c[i] + r.c[i];
-	now.RG = l.c[0] * r.c[1] + l.RG + r.RG;
-	now.GB = l.c[1] * r.c[2] + l.GB + r.GB;
-	now.ans = l.RG * r.c[2] + l.c[0] * r.GB + l.ans + r.ans;
-	<span class="gd-kw">return</span> now;
+	<span class="mk-kw">rep</span>(i, <span class="mk-num">3</span>) now.c[i] = l.c[i] + r.c[i];
+	now.RG = l.c[<span class="mk-num">0</span>] * r.c[<span class="mk-num">1</span>] + l.RG + r.RG;
+	now.GB = l.c[<span class="mk-num">1</span>] * r.c[<span class="mk-num">2</span>] + l.GB + r.GB;
+	now.ans = l.RG * r.c[<span class="mk-num">2</span>] + l.c[<span class="mk-num">0</span>] * r.GB + l.ans + r.ans;
+	<span class="mk-kw">return</span> now;
 }</pre></div>
 <p>注意我们添加的顺序：</p>
 <div class="math-display-block">\[
@@ -571,20 +571,20 @@ ABC \rightarrow A,AB,BC,C \rightarrow B
 \text{suffix}(XY) = \max(\text{suffix}(X)+\text{full}(Y),\text{suffix}(Y))
 \]</div>
 <p>所以有代码：</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">struct</span> <span class="gd-ty">S</span> {
-  <span class="gd-ty">long</span> <span class="gd-ty">long</span> ans, prefix, suffix, full;
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-kw">struct</span> <span class="mk-ty">S</span> {
+  <span class="mk-ty">long</span> <span class="mk-ty">long</span> ans, prefix, suffix, full;
 };
 
-S op(S x, S y) {
+S <span class="mk-fn">op</span>(S x, S y) {
   S z;
-  z.ans = max({x.ans, y.ans, x.suffix + y.prefix});
-  z.prefix = max(x.prefix, x.full + y.prefix);
-  z.suffix = max(x.suffix + y.full, y.suffix);
+  z.ans = <span class="mk-fn">max</span>({x.ans, y.ans, x.suffix + y.prefix});
+  z.prefix = <span class="mk-fn">max</span>(x.prefix, x.full + y.prefix);
+  z.suffix = <span class="mk-fn">max</span>(x.suffix + y.full, y.suffix);
   z.full = x.full + y.full;
-  <span class="gd-kw">return</span> z;
+  <span class="mk-kw">return</span> z;
 }
 
-S e() {<span class="gd-kw">return</span> {-inf, -inf, -inf, 0};}</pre></div>
+S <span class="mk-fn">e</span>() {<span class="mk-kw">return</span> {-inf, -inf, -inf, <span class="mk-num">0</span>};}</pre></div>
 <p>在这个例子中，</p>
 <p>\(ans⁡⟶prefix⁡,suffix⁡⟶full⁡\)</p>
 <p>按这个顺序，添加了结合所需的信息.   可以认为是将构建作为答案的部分数组时从小部分开始组合过程中出现的所有状态，都作为区间信息持有.</p>
@@ -625,7 +625,7 @@ S e() {<span class="gd-kw">return</span> {-inf, -inf, -inf, 0};}</pre></div>
       <footer class="emacs-buffer-footer" id="footer">
         <div class="footer-left">
   <span>;; Copyright &copy; <span id="copyrightYear"></span> <a href="../index.html">SISTINE=Blog</a></span>
-  <span> • Theme: gruber-darker (GNU Emacs)</span>
+  <span> • Theme: monokai (GNU Emacs)</span>
 </div>
 <div class="footer-right"><span id="runday"></span><span>Powered by <a href="https://github.com/Meekdai/Gmeek" target="_blank" rel="noopener">Gmeek</a></span>
 </div>
@@ -723,18 +723,18 @@ S e() {<span class="gd-kw">return</span> {-inf, -inf, -inf, 0};}</pre></div>
                 <span class="code-mode-label">acm-c++-mode • formula.c</span>
                 <span>C99 Projection</span>
               </div>
-              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="gd-cmt">// Pure perspective projection without matrices:</span>
-<span class="gd-ty">Vec2</span> <span class="gd-fn">project</span>(<span class="gd-ty">Vec3</span> p) {
-    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
+              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="mk-cmt">// Pure perspective projection without matrices:</span>
+<span class="mk-ty">Vec2</span> <span class="mk-fn">project</span>(<span class="mk-ty">Vec3</span> p) {
+    <span class="mk-kw">return</span> (<span class="mk-ty">Vec2</span>){
         .x = p.x / p.z,
         .y = p.y / p.z,
     };
 }
 
-<span class="gd-ty">Vec2</span> <span class="gd-fn">screen</span>(<span class="gd-ty">Vec2</span> p, <span class="gd-ty">float</span> w, <span class="gd-ty">float</span> h) {
-    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
-        .x = (p.x + 1.0f) * 0.5f * w,
-        .y = (1.0f - (p.y + 1.0f) * 0.5f) * h,
+<span class="mk-ty">Vec2</span> <span class="mk-fn">screen</span>(<span class="mk-ty">Vec2</span> p, <span class="mk-ty">float</span> w, <span class="mk-ty">float</span> h) {
+    <span class="mk-kw">return</span> (<span class="mk-ty">Vec2</span>){
+        .x = (p.x + <span class="mk-num">1.0f</span>) * <span class="mk-num">0.5f</span> * w,
+        .y = (<span class="mk-num">1.0f</span> - (p.y + <span class="mk-num">1.0f</span>) * <span class="mk-num">0.5f</span>) * h,
     };
 }</pre>
             </div>
@@ -749,40 +749,39 @@ S e() {<span class="gd-kw">return</span> {-inf, -inf, -inf, 0};}</pre></div>
     <div class="ivy-posframe wide-modal">
       <div class="ivy-header" style="justify-content:space-between;">
         <div>
-          <span class="ivy-prompt">*~/.emacs*</span>
-          <span style="color:var(--gd-quartz);font-size:12px;"> — SistineFibel-2006/CODE/.emacs (emacs-lisp-mode)</span>
+          <span class="ivy-prompt">*~/.emacs.d*</span>
+          <span style="color:var(--gd-quartz);font-size:12px;"> — Sistine's Emacs Configuration (emacs-lisp-mode)</span>
         </div>
         <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
       </div>
       <div class="modal-buffer-body">
         <div class="code-buffer-frame" style="margin:0;">
           <div class="code-buffer-bar">
-            <span class="code-mode-label">emacs-lisp-mode • ~/.emacs</span>
+            <span class="code-mode-label">emacs-lisp-mode • ~/.emacs.d/init.el</span>
             <a href="https://github.com/SistineFibel-2006/CODE/blob/main/.emacs" target="_blank" rel="noopener">View on GitHub &rarr;</a>
           </div>
-          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="gd-cmt">;; Sistine's Emacs Setup (Gruber Darker + Relative Line Numbers)</span>
-(menu-bar-mode 0)
-(tool-bar-mode 0)
-(scroll-bar-mode 0)
-(column-number-mode 1)
+          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="mk-cmt">;; Sistine's Emacs Setup (Monokai + Relative Line Numbers + ACM C++)</span>
+(menu-bar-mode <span class="mk-num">0</span>)
+(tool-bar-mode <span class="mk-num">0</span>)
+(scroll-bar-mode <span class="mk-num">0</span>)
+(column-number-mode <span class="mk-num">1</span>)
 (global-display-line-numbers-mode)
-(add-to-list 'default-frame-alist '(font . <span class="gd-str">"Fira Code Retina"</span>))
+(add-to-list 'default-frame-alist '(font . <span class="mk-str">"Fira Code Retina"</span>))
 
-(<span class="gd-kw">rc/require-theme</span> 'gruber-darker)
-(<span class="gd-kw">with-eval-after-load</span> 'org (global-org-modern-mode))
-(ivy-posframe-mode 1)
+(<span class="mk-kw">load-theme</span> 'monokai <span class="mk-bool">t</span>)
+(<span class="mk-kw">with-eval-after-load</span> 'org (global-org-modern-mode))
+(ivy-posframe-mode <span class="mk-num">1</span>)
 
-<span class="gd-cmt">;; Relative line numbers &amp; major modes</span>
+<span class="mk-cmt">;; Relative line numbers &amp; major modes</span>
 '(display-line-numbers-type 'relative)
-(<span class="gd-kw">require</span> 'simpc-mode)
-(add-to-list 'auto-mode-alist '(<span class="gd-str">"\\.[hc]\\(pp\\)?\\'"</span> . simpc-mode))
-(<span class="gd-kw">rc/require</span> 'smex)
-(global-set-key (kbd <span class="gd-str">"M-x"</span>) 'smex)
-(<span class="gd-kw">rc/require</span> 'typst-ts-mode)
+(<span class="mk-kw">require</span> 'c++-ts-mode)
+(<span class="mk-kw">rc/require</span> 'smex)
+(global-set-key (kbd <span class="mk-str">"M-x"</span>) 'smex)
+(<span class="mk-kw">rc/require</span> 'typst-ts-mode)
 
-<span class="gd-cmt">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
-(define-key evil-normal-state-map (kbd <span class="gd-str">"&lt;escape&gt;"</span>)
-  (<span class="gd-kw">lambda</span> () (<span class="gd-kw">interactive</span>) (save-some-buffers t)))</pre>
+<span class="mk-cmt">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
+(define-key evil-normal-state-map (kbd <span class="mk-str">"&lt;escape&gt;"</span>)
+  (<span class="mk-kw">lambda</span> () (<span class="mk-kw">interactive</span>) (save-some-buffers <span class="mk-bool">t</span>)))</pre>
         </div>
       </div>
     </div>

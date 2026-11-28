@@ -197,8 +197,8 @@ const ll M1 = 2013265921, M2 = 2281701377;
       <button type="button" class="tab-action-btn hide-mobile" onclick="window.sistineToggleSidebar()" id="btnTopZen" title="Toggle sidebar window (C-x 1 / z)">
         <span>C-x 1</span>
       </button>
-      <button type="button" class="tab-action-btn" onclick="(function(){var c=document.documentElement.getAttribute('data-color-mode')==='dark'?'light':'dark';localStorage.setItem('sistine_theme_v2',c);window.sistineToggleTheme();})()" id="btnTopTheme" title="Switch Gruber Darker / Gruber Paper">
-        <span id="themeLabelSpan">Darker</span>
+      <button type="button" class="tab-action-btn" onclick="(function(){var c=document.documentElement.getAttribute('data-color-mode')==='dark'?'light':'dark';localStorage.setItem('sistine_theme_v2',c);window.sistineToggleTheme();})()" id="btnTopTheme" title="Switch Monokai / Paper">
+        <span id="themeLabelSpan">Monokai</span>
       </button>
       <a href="../rss.xml" target="_blank" rel="noopener" class="tab-action-btn hide-mobile" id="buttonRSS" title="RSS Feed">
         <span>RSS</span>
@@ -220,11 +220,11 @@ const ll M1 = 2013265921, M2 = 2281701377;
       <section class="sidebar-buffer-section profile-hero-box">
         <div class="buffer-section-header">
           <span class="buffer-section-title">*whoami.el*</span>
-          <span>gruber-darker</span>
+          <span>monokai</span>
         </div>
         <div class="profile-identity-row">
           <a href="../index.html" title="Home">
-            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="profile-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%23101010%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffdd33%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
+            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="profile-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%231e1f1c%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23e6db74%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
           </a>
           <div class="profile-title-wrap">
             <a href="../index.html" class="site-title-link">
@@ -236,7 +236,7 @@ const ll M1 = 2013265921, M2 = 2281701377;
         <div class="elisp-bio">
           <div>;; QQ3034019410——Atcoder:SistineFibel</div>
           <div>(<span class="el-kw">setq</span> major-interests '(<span class="el-sym">ICPC</span> <span class="el-sym">DP</span> <span class="el-sym">C++20</span> <span class="el-sym">OCaml</span>))</div>
-          <div>(<span class="el-kw">rc/require-theme</span> '<span class="el-str">gruber-darker</span>)</div>
+          <div>(<span class="el-kw">load-theme</span> '<span class="el-str">monokai</span> <span class="mk-bool">t</span>)</div>
         </div>
 
         <nav class="profile-links-row" aria-label="External & Quick Links">
@@ -360,37 +360,37 @@ const ll M1 = 2013265921, M2 = 2281701377;
 </ul>
 <p>这题就写完了，</p>
 <p>你只需要维护一个 \(x^{-1}\) 的任何一个可以修改查询前缀和的东西就行了</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-cmt">//no-unlocked</span>
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-cmt">//no-unlocked</span>
 
-<span class="gd-kw">const</span> <span class="gd-ty">ll</span> M1 = 2013265921, M2 = 2281701377;
+<span class="mk-kw">const</span> <span class="mk-ty">ll</span> M1 = <span class="mk-num">2013265921</span>, M2 = <span class="mk-num">2281701377</span>;
 {
-	<span class="gd-ty">int</span> @n, @T;
-	fenwick&lt;<span class="gd-ty">ll</span>&gt; t1, t2;
-	t1.malloc(n + 1); t1.init(n + 1); t2.malloc(n + 1); t2.init(n + 1);
-	<span class="gd-ty">ll</span> a[n];
-	<span class="gd-kw">rep</span>(i, n) {
-		<span class="gd-ty">ll</span> @x; a[i] = x;
-		t1.add(i, powmod(a[i], M1 - 2, M1)); t2.add(i, powmod(a[i], M2 - 2, M2));
+	<span class="mk-ty">int</span> @n, @T;
+	fenwick&lt;<span class="mk-ty">ll</span>&gt; t1, t2;
+	t1.<span class="mk-fn">malloc</span>(n + <span class="mk-num">1</span>); t1.<span class="mk-fn">init</span>(n + <span class="mk-num">1</span>); t2.<span class="mk-fn">malloc</span>(n + <span class="mk-num">1</span>); t2.<span class="mk-fn">init</span>(n + <span class="mk-num">1</span>);
+	<span class="mk-ty">ll</span> a[n];
+	<span class="mk-kw">rep</span>(i, n) {
+		<span class="mk-ty">ll</span> @x; a[i] = x;
+		t1.<span class="mk-fn">add</span>(i, powmod(a[i], M1 - <span class="mk-num">2</span>, M1)); t2.<span class="mk-fn">add</span>(i, powmod(a[i], M2 - <span class="mk-num">2</span>, M2));
 	}
 
-	<span class="gd-kw">rep</span>(T) {
-		<span class="gd-ty">int</span> @op;
-		<span class="gd-kw">if</span>(op == 0) {
-			<span class="gd-ty">int</span> @l, @r; l --, r --;
-			<span class="gd-ty">ll</span> r1 = t1.get(r), r2 = t2.get(r);
-			<span class="gd-ty">ll</span> l1 = t1.get(l - 1), l2 = t2.get(l - 1);
-			wt((r1 - l1 + M1) % M1 == (r2 - l2 + M2) % M2 ? <span class="gd-str">&quot;yes&quot;</span> : <span class="gd-str">&quot;no&quot;</span>);
-		} <span class="gd-kw">else</span> {
-			<span class="gd-ty">int</span> @p; <span class="gd-ty">ll</span> @x; p --;
-			t1.add(p, -powmod(a[p], M1 - 2, M1));
-			t2.add(p, -powmod(a[p], M2 - 2, M2));
+	<span class="mk-kw">rep</span>(T) {
+		<span class="mk-ty">int</span> @op;
+		<span class="mk-kw">if</span>(op == <span class="mk-num">0</span>) {
+			<span class="mk-ty">int</span> @l, @r; l --, r --;
+			<span class="mk-ty">ll</span> r1 = t1.<span class="mk-fn">get</span>(r), r2 = t2.<span class="mk-fn">get</span>(r);
+			<span class="mk-ty">ll</span> l1 = t1.<span class="mk-fn">get</span>(l - <span class="mk-num">1</span>), l2 = t2.<span class="mk-fn">get</span>(l - <span class="mk-num">1</span>);
+			<span class="mk-pp">wt</span>((r1 - l1 + M1) % M1 == (r2 - l2 + M2) % M2 ? <span class="mk-str">&quot;yes&quot;</span> : <span class="mk-str">&quot;no&quot;</span>);
+		} <span class="mk-kw">else</span> {
+			<span class="mk-ty">int</span> @p; <span class="mk-ty">ll</span> @x; p --;
+			t1.<span class="mk-fn">add</span>(p, -powmod(a[p], M1 - <span class="mk-num">2</span>, M1));
+			t2.<span class="mk-fn">add</span>(p, -powmod(a[p], M2 - <span class="mk-num">2</span>, M2));
 			a[p] = x;
-			t1.add(p, powmod(a[p], M1 - 2, M1));
-			t2.add(p, powmod(a[p], M2 - 2, M2));
+			t1.<span class="mk-fn">add</span>(p, powmod(a[p], M1 - <span class="mk-num">2</span>, M1));
+			t2.<span class="mk-fn">add</span>(p, powmod(a[p], M2 - <span class="mk-num">2</span>, M2));
 		}
 	}
 }
-<span class="gd-cmt">// 代码是 clay</span></pre></div>
+<span class="mk-cmt">// 代码是 clay</span></pre></div>
 </div>
 
     <div class="post-after-meta">
@@ -424,7 +424,7 @@ const ll M1 = 2013265921, M2 = 2281701377;
       <footer class="emacs-buffer-footer" id="footer">
         <div class="footer-left">
   <span>;; Copyright &copy; <span id="copyrightYear"></span> <a href="../index.html">SISTINE=Blog</a></span>
-  <span> • Theme: gruber-darker (GNU Emacs)</span>
+  <span> • Theme: monokai (GNU Emacs)</span>
 </div>
 <div class="footer-right"><span id="runday"></span><span>Powered by <a href="https://github.com/Meekdai/Gmeek" target="_blank" rel="noopener">Gmeek</a></span>
 </div>
@@ -522,18 +522,18 @@ const ll M1 = 2013265921, M2 = 2281701377;
                 <span class="code-mode-label">acm-c++-mode • formula.c</span>
                 <span>C99 Projection</span>
               </div>
-              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="gd-cmt">// Pure perspective projection without matrices:</span>
-<span class="gd-ty">Vec2</span> <span class="gd-fn">project</span>(<span class="gd-ty">Vec3</span> p) {
-    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
+              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="mk-cmt">// Pure perspective projection without matrices:</span>
+<span class="mk-ty">Vec2</span> <span class="mk-fn">project</span>(<span class="mk-ty">Vec3</span> p) {
+    <span class="mk-kw">return</span> (<span class="mk-ty">Vec2</span>){
         .x = p.x / p.z,
         .y = p.y / p.z,
     };
 }
 
-<span class="gd-ty">Vec2</span> <span class="gd-fn">screen</span>(<span class="gd-ty">Vec2</span> p, <span class="gd-ty">float</span> w, <span class="gd-ty">float</span> h) {
-    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
-        .x = (p.x + 1.0f) * 0.5f * w,
-        .y = (1.0f - (p.y + 1.0f) * 0.5f) * h,
+<span class="mk-ty">Vec2</span> <span class="mk-fn">screen</span>(<span class="mk-ty">Vec2</span> p, <span class="mk-ty">float</span> w, <span class="mk-ty">float</span> h) {
+    <span class="mk-kw">return</span> (<span class="mk-ty">Vec2</span>){
+        .x = (p.x + <span class="mk-num">1.0f</span>) * <span class="mk-num">0.5f</span> * w,
+        .y = (<span class="mk-num">1.0f</span> - (p.y + <span class="mk-num">1.0f</span>) * <span class="mk-num">0.5f</span>) * h,
     };
 }</pre>
             </div>
@@ -548,40 +548,39 @@ const ll M1 = 2013265921, M2 = 2281701377;
     <div class="ivy-posframe wide-modal">
       <div class="ivy-header" style="justify-content:space-between;">
         <div>
-          <span class="ivy-prompt">*~/.emacs*</span>
-          <span style="color:var(--gd-quartz);font-size:12px;"> — SistineFibel-2006/CODE/.emacs (emacs-lisp-mode)</span>
+          <span class="ivy-prompt">*~/.emacs.d*</span>
+          <span style="color:var(--gd-quartz);font-size:12px;"> — Sistine's Emacs Configuration (emacs-lisp-mode)</span>
         </div>
         <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
       </div>
       <div class="modal-buffer-body">
         <div class="code-buffer-frame" style="margin:0;">
           <div class="code-buffer-bar">
-            <span class="code-mode-label">emacs-lisp-mode • ~/.emacs</span>
+            <span class="code-mode-label">emacs-lisp-mode • ~/.emacs.d/init.el</span>
             <a href="https://github.com/SistineFibel-2006/CODE/blob/main/.emacs" target="_blank" rel="noopener">View on GitHub &rarr;</a>
           </div>
-          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="gd-cmt">;; Sistine's Emacs Setup (Gruber Darker + Relative Line Numbers)</span>
-(menu-bar-mode 0)
-(tool-bar-mode 0)
-(scroll-bar-mode 0)
-(column-number-mode 1)
+          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="mk-cmt">;; Sistine's Emacs Setup (Monokai + Relative Line Numbers + ACM C++)</span>
+(menu-bar-mode <span class="mk-num">0</span>)
+(tool-bar-mode <span class="mk-num">0</span>)
+(scroll-bar-mode <span class="mk-num">0</span>)
+(column-number-mode <span class="mk-num">1</span>)
 (global-display-line-numbers-mode)
-(add-to-list 'default-frame-alist '(font . <span class="gd-str">"Fira Code Retina"</span>))
+(add-to-list 'default-frame-alist '(font . <span class="mk-str">"Fira Code Retina"</span>))
 
-(<span class="gd-kw">rc/require-theme</span> 'gruber-darker)
-(<span class="gd-kw">with-eval-after-load</span> 'org (global-org-modern-mode))
-(ivy-posframe-mode 1)
+(<span class="mk-kw">load-theme</span> 'monokai <span class="mk-bool">t</span>)
+(<span class="mk-kw">with-eval-after-load</span> 'org (global-org-modern-mode))
+(ivy-posframe-mode <span class="mk-num">1</span>)
 
-<span class="gd-cmt">;; Relative line numbers &amp; major modes</span>
+<span class="mk-cmt">;; Relative line numbers &amp; major modes</span>
 '(display-line-numbers-type 'relative)
-(<span class="gd-kw">require</span> 'simpc-mode)
-(add-to-list 'auto-mode-alist '(<span class="gd-str">"\\.[hc]\\(pp\\)?\\'"</span> . simpc-mode))
-(<span class="gd-kw">rc/require</span> 'smex)
-(global-set-key (kbd <span class="gd-str">"M-x"</span>) 'smex)
-(<span class="gd-kw">rc/require</span> 'typst-ts-mode)
+(<span class="mk-kw">require</span> 'c++-ts-mode)
+(<span class="mk-kw">rc/require</span> 'smex)
+(global-set-key (kbd <span class="mk-str">"M-x"</span>) 'smex)
+(<span class="mk-kw">rc/require</span> 'typst-ts-mode)
 
-<span class="gd-cmt">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
-(define-key evil-normal-state-map (kbd <span class="gd-str">"&lt;escape&gt;"</span>)
-  (<span class="gd-kw">lambda</span> () (<span class="gd-kw">interactive</span>) (save-some-buffers t)))</pre>
+<span class="mk-cmt">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
+(define-key evil-normal-state-map (kbd <span class="mk-str">"&lt;escape&gt;"</span>)
+  (<span class="mk-kw">lambda</span> () (<span class="mk-kw">interactive</span>) (save-some-buffers <span class="mk-bool">t</span>)))</pre>
         </div>
       </div>
     </div>

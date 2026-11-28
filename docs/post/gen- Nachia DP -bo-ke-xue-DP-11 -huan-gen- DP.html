@@ -79,8 +79,8 @@
       <button type="button" class="tab-action-btn hide-mobile" onclick="window.sistineToggleSidebar()" id="btnTopZen" title="Toggle sidebar window (C-x 1 / z)">
         <span>C-x 1</span>
       </button>
-      <button type="button" class="tab-action-btn" onclick="(function(){var c=document.documentElement.getAttribute('data-color-mode')==='dark'?'light':'dark';localStorage.setItem('sistine_theme_v2',c);window.sistineToggleTheme();})()" id="btnTopTheme" title="Switch Gruber Darker / Gruber Paper">
-        <span id="themeLabelSpan">Darker</span>
+      <button type="button" class="tab-action-btn" onclick="(function(){var c=document.documentElement.getAttribute('data-color-mode')==='dark'?'light':'dark';localStorage.setItem('sistine_theme_v2',c);window.sistineToggleTheme();})()" id="btnTopTheme" title="Switch Monokai / Paper">
+        <span id="themeLabelSpan">Monokai</span>
       </button>
       <a href="../rss.xml" target="_blank" rel="noopener" class="tab-action-btn hide-mobile" id="buttonRSS" title="RSS Feed">
         <span>RSS</span>
@@ -102,11 +102,11 @@
       <section class="sidebar-buffer-section profile-hero-box">
         <div class="buffer-section-header">
           <span class="buffer-section-title">*whoami.el*</span>
-          <span>gruber-darker</span>
+          <span>monokai</span>
         </div>
         <div class="profile-identity-row">
           <a href="../index.html" title="Home">
-            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="profile-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%23101010%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffdd33%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
+            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="profile-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%231e1f1c%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23e6db74%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
           </a>
           <div class="profile-title-wrap">
             <a href="../index.html" class="site-title-link">
@@ -118,7 +118,7 @@
         <div class="elisp-bio">
           <div>;; QQ3034019410——Atcoder:SistineFibel</div>
           <div>(<span class="el-kw">setq</span> major-interests '(<span class="el-sym">ICPC</span> <span class="el-sym">DP</span> <span class="el-sym">C++20</span> <span class="el-sym">OCaml</span>))</div>
-          <div>(<span class="el-kw">rc/require-theme</span> '<span class="el-str">gruber-darker</span>)</div>
+          <div>(<span class="el-kw">load-theme</span> '<span class="el-str">monokai</span> <span class="mk-bool">t</span>)</div>
         </div>
 
         <nav class="profile-links-row" aria-label="External & Quick Links">
@@ -239,33 +239,33 @@
 <p>下图用方框表示子树，可以看出，每个子树都是由「以自身为子节点为根的子树」与「根」合并而成的.</p>
 <p><img src="https://qiita-user-contents.imgix.net/https%3A%2F%2Fqiita-image-store.s3.ap-northeast-1.amazonaws.com%2F0%2F158134%2F660a407e-24c7-d7db-6434-060fb6047f23.png?ixlib=rb-4.0.0&auto=format&gif-q=60&q=75&s=d1f205667319bdae2d416fe880783d45" alt="img" /></p>
 <p>在此问题中，我们考虑对每个子树求解「从子树根节点到最远顶点的距离」这一问题。这与整体问题相同。在合并子树时，可以通过「将子树的解的最大值加上根节点的深度」这一操作来求解。实现该功能的代码如下所示。</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-ty">int</span> <span class="gd-fn">dfs</span>(<span class="gd-ty">int</span> u, <span class="gd-ty">int</span> fa = -1) {
-    <span class="gd-ty">int</span> ans = 0;
-    <span class="gd-kw">each</span>(v, e[u]) <span class="gd-kw">if</span>(v != fa) {
-        chmax(ans, dfs(v, u) + 1);
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-ty">int</span> <span class="mk-fn">dfs</span>(<span class="mk-ty">int</span> u, <span class="mk-ty">int</span> fa = -<span class="mk-num">1</span>) {
+    <span class="mk-ty">int</span> ans = <span class="mk-num">0</span>;
+    <span class="mk-kw">each</span>(<span class="mk-ty">v</span>, e[u]) <span class="mk-kw">if</span>(<span class="mk-ty">v</span> != fa) {
+        <span class="mk-fn">chmax</span>(ans, dfs(<span class="mk-ty">v</span>, u) + <span class="mk-num">1</span>);
     }
-    <span class="gd-kw">return</span> ans;
+    <span class="mk-kw">return</span> ans;
 }</pre></div>
 <p>但是这个显然不是 \(O(N)\) 的对吧，加上记忆化才是完整的</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-ty">void</span> <span class="gd-fn">dfs</span>(<span class="gd-ty">int</span> u, <span class="gd-ty">int</span> fa = -1) {
-    <span class="gd-kw">if</span>(dp[u][fa] != -1) <span class="gd-kw">return</span> dp[u][fa];
-    <span class="gd-ty">int</span> ans = 0;
-    <span class="gd-kw">each</span>(v, e[u]) <span class="gd-kw">if</span>(v != fa) {
-        ans = max(ans, dfs(v, u) + 1);
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-ty">void</span> <span class="mk-fn">dfs</span>(<span class="mk-ty">int</span> u, <span class="mk-ty">int</span> fa = -<span class="mk-num">1</span>) {
+    <span class="mk-kw">if</span>(dp[u][fa] != -<span class="mk-num">1</span>) <span class="mk-kw">return</span> dp[u][fa];
+    <span class="mk-ty">int</span> ans = <span class="mk-num">0</span>;
+    <span class="mk-kw">each</span>(<span class="mk-ty">v</span>, e[u]) <span class="mk-kw">if</span>(<span class="mk-ty">v</span> != fa) {
+        ans = <span class="mk-fn">max</span>(ans, dfs(<span class="mk-ty">v</span>, u) + <span class="mk-num">1</span>);
     }
-    <span class="gd-kw">return</span> dp[u][fa] = ans;
+    <span class="mk-kw">return</span> dp[u][fa] = ans;
 }</pre></div>
 <p>看上去很优美，对吧</p>
 <p><img src="https://qiita-user-contents.imgix.net/https%3A%2F%2Fqiita-image-store.s3.ap-northeast-1.amazonaws.com%2F0%2F158134%2Fff829749-6e35-ecca-6d1e-1119c49b4135.png?ixlib=rb-4.0.0&auto=format&gif-q=60&q=75&s=73582d17757fd101763aabe17123e3ef" alt="img" /></p>
 <p>如果对于这样一个菊花图来说，你会发现，如果我们只提取对<code class="notranslate">ans</code>有影响的部分，就是：</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-ty">int</span> ans = 0;
-chmax(ans, dp[root][0]);
-chmax(ans, dp[root][1]);
-chmax(ans, dp[root][2]);
-chmax(ans, dp[root][3]);
-chmax(ans, dp[root][4]);
-chmax(ans, dp[root][5]);
-chmax(ans, dp[root][6]);</pre></div>
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-ty">int</span> ans = <span class="mk-num">0</span>;
+<span class="mk-fn">chmax</span>(ans, dp[root][<span class="mk-num">0</span>]);
+<span class="mk-fn">chmax</span>(ans, dp[root][<span class="mk-num">1</span>]);
+<span class="mk-fn">chmax</span>(ans, dp[root][<span class="mk-num">2</span>]);
+<span class="mk-fn">chmax</span>(ans, dp[root][<span class="mk-num">3</span>]);
+<span class="mk-fn">chmax</span>(ans, dp[root][<span class="mk-num">4</span>]);
+<span class="mk-fn">chmax</span>(ans, dp[root][<span class="mk-num">5</span>]);
+<span class="mk-fn">chmax</span>(ans, dp[root][<span class="mk-num">6</span>]);</pre></div>
 <p>实际上就是在求： \(\max_{v \in e[u]} dp[u][v]\)</p>
 <p>而其余的也可以如下图所示：</p>
 <p><img src="https://qiita-user-contents.imgix.net/https%3A%2F%2Fqiita-image-store.s3.ap-northeast-1.amazonaws.com%2F0%2F158134%2F791145b6-44f6-1609-2ec4-c129e541b99d.png?ixlib=rb-4.0.0&auto=format&gif-q=60&q=75&s=f1e77e86850bf5712fb31e9054aba746" alt="img" /></p>
@@ -276,109 +276,109 @@ chmax(ans, dp[root][6]);</pre></div>
 <p>你可以理解为，正常的 树形 DP 是 「按照顶点」对应子树，因为本身 DP 时包含方向这个信息；而 换根 DP 需要「按有向边」的角度来思考</p>
 <h4>模板</h4>
 <p>用上面取 <code class="notranslate">MAX</code> 的例子来举例模板代码吧：</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">template</span> &lt;<span class="gd-kw">class</span> <span class="gd-ty">E</span>, <span class="gd-kw">class</span> <span class="gd-ty">V</span>, E (*merge)(E, E), E (*e)(), E (*add_edge)(<span class="gd-ty">V</span>, <span class="gd-ty">int</span>), <span class="gd-ty">V</span> (*add_root)(E, <span class="gd-ty">int</span>)&gt;
-<span class="gd-kw">struct</span> <span class="gd-ty">RerootingDP</span> {
-    <span class="gd-kw">struct</span> <span class="gd-ty">Edge</span> { <span class="gd-ty">int</span> to, idx, rev; };
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-kw">template</span> &lt;<span class="mk-kw">class</span> <span class="mk-ty">E</span>, <span class="mk-kw">class</span> <span class="mk-ty">V</span>, E (*merge)(E, E), E (*e)(), E (*add_edge)(<span class="mk-ty">V</span>, <span class="mk-ty">int</span>), <span class="mk-ty">V</span> (*add_root)(E, <span class="mk-ty">int</span>)&gt;
+<span class="mk-kw">struct</span> <span class="mk-ty">RerootingDP</span> {
+    <span class="mk-kw">struct</span> <span class="mk-ty">Edge</span> { <span class="mk-ty">int</span> to, idx, rev; };
     
-    <span class="gd-ty">int</span> n;
-    <span class="gd-ty">vector</span>&lt;<span class="gd-ty">vector</span>&lt;Edge&gt;&gt; g;
-    <span class="gd-ty">vector</span>&lt;<span class="gd-ty">vector</span>&lt;E&gt;&gt; dp;
-    <span class="gd-ty">vector</span>&lt;<span class="gd-ty">V</span>&gt; ans;
+    <span class="mk-ty">int</span> n;
+    <span class="mk-ty">vector</span>&lt;<span class="mk-ty">vector</span>&lt;<span class="mk-ty">Edge</span>&gt;&gt; g;
+    <span class="mk-ty">vector</span>&lt;<span class="mk-ty">vector</span>&lt;E&gt;&gt; dp;
+    <span class="mk-ty">vector</span>&lt;<span class="mk-ty">V</span>&gt; ans;
     
-    RerootingDP(<span class="gd-ty">int</span> n) : n(n) {
-        g.resize(n);
-        dp.resize(n);
-        ans.resize(n);
+    <span class="mk-ty">RerootingDP</span>(<span class="mk-ty">int</span> n) : <span class="mk-fn">n</span>(n) {
+        g.<span class="mk-fn">resize</span>(n);
+        dp.<span class="mk-fn">resize</span>(n);
+        ans.<span class="mk-fn">resize</span>(n);
     }
     
-    <span class="gd-ty">void</span> <span class="gd-fn">add_edge</span>(<span class="gd-ty">int</span> u, <span class="gd-ty">int</span> v) {
-        g[u].push_back({v, 0, (<span class="gd-ty">int</span>)g[v].size()});
-        g[v].push_back({u, 0, (<span class="gd-ty">int</span>)g[u].size() - 1});
+    <span class="mk-ty">void</span> <span class="mk-fn">add_edge</span>(<span class="mk-ty">int</span> u, <span class="mk-ty">int</span> <span class="mk-ty">v</span>) {
+        g[u].push_back({<span class="mk-ty">v</span>, <span class="mk-num">0</span>, (<span class="mk-ty">int</span>)g[<span class="mk-ty">v</span>].<span class="mk-fn">size</span>()});
+        g[<span class="mk-ty">v</span>].push_back({u, <span class="mk-num">0</span>, (<span class="mk-ty">int</span>)g[u].<span class="mk-fn">size</span>() - <span class="mk-num">1</span>});
     }
     
-    <span class="gd-ty">vector</span>&lt;<span class="gd-ty">V</span>&gt; build(<span class="gd-ty">int</span> root = 0) {
-        <span class="gd-ty">vector</span>&lt;<span class="gd-ty">int</span>&gt; parent(n, -1), order;
-        order.reserve(n);
+    <span class="mk-ty">vector</span>&lt;<span class="mk-ty">V</span>&gt; <span class="mk-fn">build</span>(<span class="mk-ty">int</span> root = <span class="mk-num">0</span>) {
+        <span class="mk-ty">vector</span>&lt;<span class="mk-ty">int</span>&gt; parent(n, -<span class="mk-num">1</span>), order;
+        order.<span class="mk-fn">reserve</span>(n);
         
-        <span class="gd-ty">stack</span>&lt;<span class="gd-ty">int</span>&gt; st;
-        st.push(root);
-        parent[root] = -2;
-        <span class="gd-kw">while</span> (!st.empty()) {
-            <span class="gd-ty">int</span> u = st.top(); st.pop();
-            order.push_back(u);
-            <span class="gd-kw">for</span> (<span class="gd-kw">auto</span>&amp; e : g[u]) {
-                <span class="gd-kw">if</span> (e.to == parent[u]) <span class="gd-kw">continue</span>;
+        <span class="mk-ty">stack</span>&lt;<span class="mk-ty">int</span>&gt; st;
+        st.<span class="mk-fn">push</span>(root);
+        parent[root] = -<span class="mk-num">2</span>;
+        <span class="mk-kw">while</span> (!st.<span class="mk-fn">empty</span>()) {
+            <span class="mk-ty">int</span> u = st.<span class="mk-fn">top</span>(); st.<span class="mk-fn">pop</span>();
+            order.<span class="mk-fn">push_back</span>(u);
+            <span class="mk-kw">for</span> (<span class="mk-kw">auto</span>&amp; e : g[u]) {
+                <span class="mk-kw">if</span> (e.to == parent[u]) <span class="mk-kw">continue</span>;
                 parent[e.to] = u;
-                st.push(e.to);
+                st.<span class="mk-fn">push</span>(e.to);
             }
         }
         
-        <span class="gd-kw">for</span> (<span class="gd-ty">int</span> i = n - 1; i &gt;= 1; i--) {
-            <span class="gd-ty">int</span> u = order[i];
-            <span class="gd-ty">int</span> p = parent[u];
-            E acc = e();
-            <span class="gd-kw">for</span> (<span class="gd-kw">auto</span>&amp; e : g[u]) {
-                <span class="gd-kw">if</span> (e.to == p) <span class="gd-kw">continue</span>;
+        <span class="mk-kw">for</span> (<span class="mk-ty">int</span> i = n - <span class="mk-num">1</span>; i &gt;= <span class="mk-num">1</span>; i--) {
+            <span class="mk-ty">int</span> u = order[i];
+            <span class="mk-ty">int</span> p = parent[u];
+            E acc = <span class="mk-fn">e</span>();
+            <span class="mk-kw">for</span> (<span class="mk-kw">auto</span>&amp; e : g[u]) {
+                <span class="mk-kw">if</span> (e.to == p) <span class="mk-kw">continue</span>;
                 acc = merge(acc, dp[u][e.rev]);
             }
-            <span class="gd-ty">V</span> val = add_root(acc, u);
-            <span class="gd-kw">for</span> (<span class="gd-kw">auto</span>&amp; e : g[p]) {
-                <span class="gd-kw">if</span> (e.to == u) {
+            <span class="mk-ty">V</span> val = add_root(acc, u);
+            <span class="mk-kw">for</span> (<span class="mk-kw">auto</span>&amp; e : g[p]) {
+                <span class="mk-kw">if</span> (e.to == u) {
                     dp[p][e.rev] = add_edge(val, e.idx);
-                    <span class="gd-kw">break</span>;
+                    <span class="mk-kw">break</span>;
                 }
             }
         }
         
         ans[root] = add_root(e(), root);
-        <span class="gd-kw">return</span> ans;
+        <span class="mk-kw">return</span> ans;
     }
     
-    <span class="gd-ty">vector</span>&lt;<span class="gd-ty">V</span>&gt; reroot(<span class="gd-ty">int</span> root = 0) {
+    <span class="mk-ty">vector</span>&lt;<span class="mk-ty">V</span>&gt; <span class="mk-fn">reroot</span>(<span class="mk-ty">int</span> root = <span class="mk-num">0</span>) {
         build(root);
         
-        <span class="gd-kw">for</span> (<span class="gd-ty">int</span> u = 0; u &lt; n; u++) {
-            <span class="gd-ty">int</span> m = g[u].size();
-            <span class="gd-ty">vector</span>&lt;E&gt; suffix(m + 1, e());
-            <span class="gd-kw">for</span> (<span class="gd-ty">int</span> i = m - 1; i &gt;= 0; i--) {
-                suffix[i] = merge(dp[u][i], suffix[i + 1]);
+        <span class="mk-kw">for</span> (<span class="mk-ty">int</span> u = <span class="mk-num">0</span>; u &lt; n; u++) {
+            <span class="mk-ty">int</span> m = g[u].<span class="mk-fn">size</span>();
+            <span class="mk-ty">vector</span>&lt;E&gt; suffix(m + <span class="mk-num">1</span>, e());
+            <span class="mk-kw">for</span> (<span class="mk-ty">int</span> i = m - <span class="mk-num">1</span>; i &gt;= <span class="mk-num">0</span>; i--) {
+                suffix[i] = merge(dp[u][i], suffix[i + <span class="mk-num">1</span>]);
             }
             
-            E prefix = e();
-            <span class="gd-kw">for</span> (<span class="gd-ty">int</span> i = 0; i &lt; m; i++) {
-                <span class="gd-ty">int</span> v = g[u][i].to;
-                E other = merge(prefix, suffix[i + 1]);
-                <span class="gd-ty">V</span> val = add_root(other, u);
-                dp[v][g[u][i].rev] = add_edge(val, g[u][i].rev);
+            E prefix = <span class="mk-fn">e</span>();
+            <span class="mk-kw">for</span> (<span class="mk-ty">int</span> i = <span class="mk-num">0</span>; i &lt; m; i++) {
+                <span class="mk-ty">int</span> <span class="mk-ty">v</span> = g[u][i].to;
+                E other = merge(prefix, suffix[i + <span class="mk-num">1</span>]);
+                <span class="mk-ty">V</span> val = add_root(other, u);
+                dp[<span class="mk-ty">v</span>][g[u][i].rev] = add_edge(val, g[u][i].rev);
                 prefix = merge(prefix, dp[u][i]);
             }
             
             ans[u] = add_root(prefix, u);
         }
         
-        <span class="gd-kw">return</span> ans;
+        <span class="mk-kw">return</span> ans;
     }
 };</pre></div>
 <p>求每个顶点到最远点的距离：</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-ty">int</span> <span class="gd-fn">merge</span>(<span class="gd-ty">int</span> a, <span class="gd-ty">int</span> b) { <span class="gd-kw">return</span> max(a, b); }  <span class="gd-cmt">// 二元运算 (E \cdot E)</span>
-<span class="gd-ty">int</span> <span class="gd-fn">e</span>() { <span class="gd-kw">return</span> 0; } <span class="gd-cmt">// 单位元 (E id)</span>
-<span class="gd-ty">int</span> <span class="gd-fn">add_edge</span>(<span class="gd-ty">int</span> v, <span class="gd-ty">int</span> idx) { <span class="gd-kw">return</span> v + 1; } <span class="gd-cmt">// 与新边聚合 (V, int) V: Dp数组的数值类型</span>
-<span class="gd-ty">int</span> <span class="gd-fn">add_root</span>(<span class="gd-ty">int</span> e, <span class="gd-ty">int</span> u) { <span class="gd-kw">return</span> e; } <span class="gd-cmt">//与当前节点聚合  (E, int)</span>
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-ty">int</span> <span class="mk-fn">merge</span>(<span class="mk-ty">int</span> a, <span class="mk-ty">int</span> b) { <span class="mk-kw">return</span> <span class="mk-fn">max</span>(a, b); }  <span class="mk-cmt">// 二元运算 (E \cdot E)</span>
+<span class="mk-ty">int</span> <span class="mk-fn">e</span>() { <span class="mk-kw">return</span> <span class="mk-num">0</span>; } <span class="mk-cmt">// 单位元 (E id)</span>
+<span class="mk-ty">int</span> <span class="mk-fn">add_edge</span>(<span class="mk-ty">int</span> <span class="mk-ty">v</span>, <span class="mk-ty">int</span> idx) { <span class="mk-kw">return</span> <span class="mk-ty">v</span> + <span class="mk-num">1</span>; } <span class="mk-cmt">// 与新边聚合 (V, int) V: Dp数组的数值类型</span>
+<span class="mk-ty">int</span> <span class="mk-fn">add_root</span>(<span class="mk-ty">int</span> e, <span class="mk-ty">int</span> u) { <span class="mk-kw">return</span> e; } <span class="mk-cmt">//与当前节点聚合  (E, int)</span>
 
-<span class="gd-ty">int</span> <span class="gd-fn">main</span>() {
-    <span class="gd-ty">int</span> n;
+<span class="mk-ty">int</span> <span class="mk-fn">main</span>() {
+    <span class="mk-ty">int</span> n;
     cin &gt;&gt; n;
-    RerootingDP&lt;<span class="gd-ty">int</span>, <span class="gd-ty">int</span>, merge, e, add_edge, add_root&gt; reroot(n);
-    <span class="gd-kw">for</span> (<span class="gd-ty">int</span> i = 0; i &lt; n - 1; i++) {
-        <span class="gd-ty">int</span> u, v;
-        cin &gt;&gt; u &gt;&gt; v;
-        reroot.add_edge(u - 1, v - 1, i, i);
+    <span class="mk-ty">RerootingDP</span>&lt;<span class="mk-ty">int</span>, <span class="mk-ty">int</span>, merge, e, add_edge, add_root&gt; reroot(n);
+    <span class="mk-kw">for</span> (<span class="mk-ty">int</span> i = <span class="mk-num">0</span>; i &lt; n - <span class="mk-num">1</span>; i++) {
+        <span class="mk-ty">int</span> u, <span class="mk-ty">v</span>;
+        cin &gt;&gt; u &gt;&gt; <span class="mk-ty">v</span>;
+        reroot.<span class="mk-fn">add_edge</span>(u - <span class="mk-num">1</span>, <span class="mk-ty">v</span> - <span class="mk-num">1</span>, i, i);
     }
-    <span class="gd-kw">auto</span> ans = reroot.reroot();
-    <span class="gd-kw">for</span> (<span class="gd-ty">int</span> i = 0; i &lt; n; i++) {
+    <span class="mk-kw">auto</span> ans = reroot.<span class="mk-fn">reroot</span>();
+    <span class="mk-kw">for</span> (<span class="mk-ty">int</span> i = <span class="mk-num">0</span>; i &lt; n; i++) {
         cout &lt;&lt; ans[i] &lt;&lt; endl;
     }
-    <span class="gd-kw">return</span> 0;
+    <span class="mk-kw">return</span> <span class="mk-num">0</span>;
 }</pre></div>
 <h4>例题与其他阅读</h4>
 <h5>例题</h5>
@@ -420,7 +420,7 @@ chmax(ans, dp[root][6]);</pre></div>
       <footer class="emacs-buffer-footer" id="footer">
         <div class="footer-left">
   <span>;; Copyright &copy; <span id="copyrightYear"></span> <a href="../index.html">SISTINE=Blog</a></span>
-  <span> • Theme: gruber-darker (GNU Emacs)</span>
+  <span> • Theme: monokai (GNU Emacs)</span>
 </div>
 <div class="footer-right"><span id="runday"></span><span>Powered by <a href="https://github.com/Meekdai/Gmeek" target="_blank" rel="noopener">Gmeek</a></span>
 </div>
@@ -518,18 +518,18 @@ chmax(ans, dp[root][6]);</pre></div>
                 <span class="code-mode-label">acm-c++-mode • formula.c</span>
                 <span>C99 Projection</span>
               </div>
-              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="gd-cmt">// Pure perspective projection without matrices:</span>
-<span class="gd-ty">Vec2</span> <span class="gd-fn">project</span>(<span class="gd-ty">Vec3</span> p) {
-    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
+              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="mk-cmt">// Pure perspective projection without matrices:</span>
+<span class="mk-ty">Vec2</span> <span class="mk-fn">project</span>(<span class="mk-ty">Vec3</span> p) {
+    <span class="mk-kw">return</span> (<span class="mk-ty">Vec2</span>){
         .x = p.x / p.z,
         .y = p.y / p.z,
     };
 }
 
-<span class="gd-ty">Vec2</span> <span class="gd-fn">screen</span>(<span class="gd-ty">Vec2</span> p, <span class="gd-ty">float</span> w, <span class="gd-ty">float</span> h) {
-    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
-        .x = (p.x + 1.0f) * 0.5f * w,
-        .y = (1.0f - (p.y + 1.0f) * 0.5f) * h,
+<span class="mk-ty">Vec2</span> <span class="mk-fn">screen</span>(<span class="mk-ty">Vec2</span> p, <span class="mk-ty">float</span> w, <span class="mk-ty">float</span> h) {
+    <span class="mk-kw">return</span> (<span class="mk-ty">Vec2</span>){
+        .x = (p.x + <span class="mk-num">1.0f</span>) * <span class="mk-num">0.5f</span> * w,
+        .y = (<span class="mk-num">1.0f</span> - (p.y + <span class="mk-num">1.0f</span>) * <span class="mk-num">0.5f</span>) * h,
     };
 }</pre>
             </div>
@@ -544,40 +544,39 @@ chmax(ans, dp[root][6]);</pre></div>
     <div class="ivy-posframe wide-modal">
       <div class="ivy-header" style="justify-content:space-between;">
         <div>
-          <span class="ivy-prompt">*~/.emacs*</span>
-          <span style="color:var(--gd-quartz);font-size:12px;"> — SistineFibel-2006/CODE/.emacs (emacs-lisp-mode)</span>
+          <span class="ivy-prompt">*~/.emacs.d*</span>
+          <span style="color:var(--gd-quartz);font-size:12px;"> — Sistine's Emacs Configuration (emacs-lisp-mode)</span>
         </div>
         <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
       </div>
       <div class="modal-buffer-body">
         <div class="code-buffer-frame" style="margin:0;">
           <div class="code-buffer-bar">
-            <span class="code-mode-label">emacs-lisp-mode • ~/.emacs</span>
+            <span class="code-mode-label">emacs-lisp-mode • ~/.emacs.d/init.el</span>
             <a href="https://github.com/SistineFibel-2006/CODE/blob/main/.emacs" target="_blank" rel="noopener">View on GitHub &rarr;</a>
           </div>
-          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="gd-cmt">;; Sistine's Emacs Setup (Gruber Darker + Relative Line Numbers)</span>
-(menu-bar-mode 0)
-(tool-bar-mode 0)
-(scroll-bar-mode 0)
-(column-number-mode 1)
+          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="mk-cmt">;; Sistine's Emacs Setup (Monokai + Relative Line Numbers + ACM C++)</span>
+(menu-bar-mode <span class="mk-num">0</span>)
+(tool-bar-mode <span class="mk-num">0</span>)
+(scroll-bar-mode <span class="mk-num">0</span>)
+(column-number-mode <span class="mk-num">1</span>)
 (global-display-line-numbers-mode)
-(add-to-list 'default-frame-alist '(font . <span class="gd-str">"Fira Code Retina"</span>))
+(add-to-list 'default-frame-alist '(font . <span class="mk-str">"Fira Code Retina"</span>))
 
-(<span class="gd-kw">rc/require-theme</span> 'gruber-darker)
-(<span class="gd-kw">with-eval-after-load</span> 'org (global-org-modern-mode))
-(ivy-posframe-mode 1)
+(<span class="mk-kw">load-theme</span> 'monokai <span class="mk-bool">t</span>)
+(<span class="mk-kw">with-eval-after-load</span> 'org (global-org-modern-mode))
+(ivy-posframe-mode <span class="mk-num">1</span>)
 
-<span class="gd-cmt">;; Relative line numbers &amp; major modes</span>
+<span class="mk-cmt">;; Relative line numbers &amp; major modes</span>
 '(display-line-numbers-type 'relative)
-(<span class="gd-kw">require</span> 'simpc-mode)
-(add-to-list 'auto-mode-alist '(<span class="gd-str">"\\.[hc]\\(pp\\)?\\'"</span> . simpc-mode))
-(<span class="gd-kw">rc/require</span> 'smex)
-(global-set-key (kbd <span class="gd-str">"M-x"</span>) 'smex)
-(<span class="gd-kw">rc/require</span> 'typst-ts-mode)
+(<span class="mk-kw">require</span> 'c++-ts-mode)
+(<span class="mk-kw">rc/require</span> 'smex)
+(global-set-key (kbd <span class="mk-str">"M-x"</span>) 'smex)
+(<span class="mk-kw">rc/require</span> 'typst-ts-mode)
 
-<span class="gd-cmt">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
-(define-key evil-normal-state-map (kbd <span class="gd-str">"&lt;escape&gt;"</span>)
-  (<span class="gd-kw">lambda</span> () (<span class="gd-kw">interactive</span>) (save-some-buffers t)))</pre>
+<span class="mk-cmt">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
+(define-key evil-normal-state-map (kbd <span class="mk-str">"&lt;escape&gt;"</span>)
+  (<span class="mk-kw">lambda</span> () (<span class="mk-kw">interactive</span>) (save-some-buffers <span class="mk-bool">t</span>)))</pre>
         </div>
       </div>
     </div>

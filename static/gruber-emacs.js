@@ -197,9 +197,9 @@
     const next = cur === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-color-mode', next);
     localStorage.setItem('meek_theme', next);
-    const label = next === 'dark' ? 'gruber-darker' : 'gruber-paper-light';
+    const label = next === 'dark' ? 'monokai' : 'monokai-paper-light';
     const btn = document.getElementById('themeLabelSpan');
-    if (btn) btn.textContent = next === 'dark' ? 'Darker' : 'Paper';
+    if (btn) btn.textContent = next === 'dark' ? 'Monokai' : 'Paper';
     echoMessage('Loaded custom theme <span class="echo-hi">' + label + '</span>');
     const iframe = document.querySelector('.utterances-frame');
     if (iframe && iframe.contentWindow) {
@@ -945,7 +945,7 @@
       const ctx = canvas.getContext('2d');
       const isLight = document.documentElement.getAttribute('data-color-mode') === 'light';
 
-      ctx.fillStyle = isLight ? '#ebe7dc' : '#101010';
+      ctx.fillStyle = isLight ? '#ebe8de' : '#1e1f1c';
       ctx.fillRect(0, 0, w, h);
 
       const mesh = MESHES[STATE.formula.model] || MESHES.tesseract;
@@ -979,12 +979,12 @@
           const hi = e[2] === 1;
           ctx.strokeStyle = hi
             ? isLight
-              ? '#9e6c00'
-              : '#ffdd33'
+              ? '#007799'
+              : '#66d9ef'
             : isLight
-            ? '#2d7d14'
-            : '#73c936';
-          ctx.globalAlpha = hi ? 0.92 : 0.72;
+            ? '#0d8562'
+            : '#5fe1a8';
+          ctx.globalAlpha = hi ? 0.94 : 0.78;
           ctx.beginPath();
           ctx.moveTo(a.sx, a.sy);
           ctx.lineTo(b.sx, b.sy);
@@ -996,7 +996,7 @@
       if (STATE.formula.dots) {
         const dotSize = Math.max(2.5, 3.4 * dpr);
         projected.forEach((p) => {
-          ctx.fillStyle = isLight ? '#9e6c00' : '#ffdd33';
+          ctx.fillStyle = isLight ? '#8f6800' : '#e6db74';
           ctx.fillRect(p.sx - dotSize * 0.5, p.sy - dotSize * 0.5, dotSize, dotSize);
         });
       }
@@ -1738,7 +1738,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     const curTheme = document.documentElement.getAttribute('data-color-mode') || 'dark';
     const themeLbl = document.getElementById('themeLabelSpan');
-    if (themeLbl) themeLbl.textContent = curTheme === 'light' ? 'Paper' : 'Darker';
+    if (themeLbl) themeLbl.textContent = curTheme === 'light' ? 'Paper' : 'Monokai';
 
     applyFrameModes();
     initFormula3D();
