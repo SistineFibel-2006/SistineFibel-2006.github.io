@@ -2,6 +2,8 @@ name: build Gmeek
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
   issues:
     types: [opened, edited]
   schedule:
@@ -11,7 +13,7 @@ jobs:
   build:
     name: Generate blog
     runs-on: ubuntu-24.04
-    if: ${{ github.event.repository.owner.id == github.event.sender.id || github.event_name == 'schedule' }}
+    if: ${{ (github.event.repository.owner.id == github.event.sender.id || github.event_name == 'schedule') && !startsWith(github.event.head_commit.message, '🎉auto update') }}
     permissions: write-all
     steps:
       - name: Checkout
@@ -22,6 +24,7 @@ jobs:
         uses: actions/configure-pages@v4
 
       - name: Get config.json
+        if: ${{ github.event_name != 'push' }}
         run: |
           echo "====== check config.josn file ======"
           cat config.json
@@ -31,9 +34,10 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: 3.8
+          python-version: '3.11'
 
       - name: Clone source code
+        if: ${{ github.event_name != 'push' }}
         run: |
           GMEEK_VERSION=$(jq -r ".GMEEK_VERSION" config.json)
           git clone https://github.com/Meekdai/Gmeek.git /opt/Gmeek;
@@ -42,11 +46,13 @@ jobs:
           if [ $GMEEK_VERSION == 'last' ]; then git checkout $lastTag; else git checkout $GMEEK_VERSION; fi;
 
       - name: Install dependencies
+        if: ${{ github.event_name != 'push' }}
         run: |
           pip install --upgrade pip
           pip install -r /opt/Gmeek/requirements.txt
 
       - name: Generate new html
+        if: ${{ github.event_name != 'push' }}
         run: |
           cp -r ./* /opt/Gmeek/
           cd /opt/Gmeek/
@@ -54,8 +60,13 @@ jobs:
           cp -a /opt/Gmeek/docs ${{ github.workspace }} 
           cp -a /opt/Gmeek/backup ${{ github.workspace }} 
           cp /opt/Gmeek/blogBase.json ${{ github.workspace }} 
+
+      - name: Sync Tsoding Emacs static assets & metadata
+        run: |
+          python scripts/sync_tsoding_meta.py
           
       - name: update html
+        if: ${{ github.event_name != 'push' }}
         run: |
           git config --local user.email "$(jq -r ".email" config.json)"
           git config --local user.name "${{ github.repository_owner }}"

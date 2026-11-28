@@ -1,15 +1,23 @@
 <!DOCTYPE html>
-<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<html data-color-mode="dark" data-site-root=".." data-page-kind="post" lang="zh-CN">
 <head>
-    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
-    <meta name="viewport" content="width=device-width,initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
-    <script src='https://blog.meekdai.com/Gmeek/plugins/GmeekVercount.js'></script>
-    <link rel="icon" href="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp"><script>
-        let theme = localStorage.getItem("meek_theme") || "light";
-        document.documentElement.setAttribute("data-color-mode", theme);
-    </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <link rel="icon" href="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cantarell:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../tsoding-emacs.css" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem("sistine_theme_v2") || "dark";
+      document.documentElement.setAttribute("data-color-mode", saved);
+      localStorage.setItem("meek_theme", saved);
+    })();
+  </script>
+  <script src='https://blog.meekdai.com/Gmeek/plugins/GmeekVercount.js'></script>
+  
 <meta name="description" content="# NowCoder-SummerDay2-L & B solution
 
 ## B : [B-Bitwise Maximization_2026牛客暑期多校训练营2](https://ac.nowcoder.com/acm/contest/133877/B)
@@ -29,8 +37,8 @@ X + Y = X \oplus Y + (X \land Y) \times 2
 $$
 于是我们发现，这个新式子的前半是 $\bigoplus_{i \in N} a_i = sum$，所以我们只要最大化后半段即可！
 
-而我们会发现，$sum$ 中是 $1$ 的位一定会被分成 $1$ 和 $0$，而其对第后半的式子贡献总是 $0$；而 $sum$ 中是 $0$ 的位可以被分成 $1$ 和 $1$，或是 $0$ 和 $0$ 。">
-<meta property="og:title" content="NowCoder-SummerDay2-L & B solution">
+而我们会发现，$sum$ 中是 $1$ 的位一定会被分成 $1$ 和 $0$，而其对第后半的式子贡献总是 $0$；而 $sum$ 中是 $0$ 的位可以被分成 $1$ 和 $1$，或是 $0$ 和 $0$ 。" />
+<meta property="og:title" content="NowCoder-SummerDay2-L & B solution" />
 <meta property="og:description" content="# NowCoder-SummerDay2-L & B solution
 
 ## B : [B-Bitwise Maximization_2026牛客暑期多校训练营2](https://ac.nowcoder.com/acm/contest/133877/B)
@@ -50,78 +58,200 @@ X + Y = X \oplus Y + (X \land Y) \times 2
 $$
 于是我们发现，这个新式子的前半是 $\bigoplus_{i \in N} a_i = sum$，所以我们只要最大化后半段即可！
 
-而我们会发现，$sum$ 中是 $1$ 的位一定会被分成 $1$ 和 $0$，而其对第后半的式子贡献总是 $0$；而 $sum$ 中是 $0$ 的位可以被分成 $1$ 和 $1$，或是 $0$ 和 $0$ 。">
-<meta property="og:type" content="article">
-<meta property="og:url" content="https://SistineFibel-2006.github.io/post/NowCoder-SummerDay2-L%20%26%20B%20solution.html">
-<meta property="og:image" content="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp">
-<title>NowCoder-SummerDay2-L & B solution</title>
-<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+而我们会发现，$sum$ 中是 $1$ 的位一定会被分成 $1$ 和 $0$，而其对第后半的式子贡献总是 $0$；而 $sum$ 中是 $0$ 的位可以被分成 $1$ 和 $1$，或是 $0$ 和 $0$ 。" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://SistineFibel-2006.github.io/post/NowCoder-SummerDay2-L%20%26%20B%20solution.html" />
+<meta property="og:image" content="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" />
+<title>NowCoder-SummerDay2-L & B solution — SISTINE=Blog</title>
 
 
-</head>
-<style>
-body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
-#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
-#footer {margin-top:64px; text-align: center;font-size: small;}
-
-</style>
-
-<style>
-.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
-.title-right{display:flex;margin:auto 0 0 auto;}
-.title-right .circle{padding: 14px 16px;margin-right:8px;}
-#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
-#postBody hr{height:2px;}
-#cmButton{height:48px;margin-top:48px;}
-#comments{margin-top:64px;}
-.g-emoji{font-size:24px;}
-@media (max-width: 600px) {
-    body {padding: 8px;}
-    .postTitle{font-size:24px;}
-}
-.copy-feedback {
-    display: none;
-    position: absolute;
-    top: 10px;
-    right: 50px;
-    color: var(--color-fg-on-emphasis);
-    background-color: var(--color-fg-muted);
-    border-radius: 3px;
-    padding: 5px 8px;
-    font-size: 12px;
-}
-</style>
+  
 <style>.markdown-alert{padding:0.5rem 1rem;margin-bottom:1rem;border-left:.25em solid var(--borderColor-default,var(--color-border-default));}.markdown-alert .markdown-alert-title {display:flex;font-weight:var(--base-text-weight-medium,500);align-items:center;line-height:1;}.markdown-alert>:first-child {margin-top:0;}.markdown-alert>:last-child {margin-bottom:0;}</style><style>.markdown-alert.markdown-alert-note {border-left-color:var(--borderColor-accent-emphasis, var(--color-accent-emphasis));background-color:var(--color-accent-subtle);}.markdown-alert.markdown-alert-note .markdown-alert-title {color: var(--fgColor-accent,var(--color-accent-fg));}</style>
 
-
-
+</head>
 <body>
-    <div id="header">
-<h1 class="postTitle">NowCoder-SummerDay2-L & B solution</h1>
-<div class="title-right">
-    <a href="https://SistineFibel-2006.github.io" id="buttonHome" class="btn btn-invisible circle" title="首页">
-        <svg class="octicon" width="16" height="16">
-            <path id="pathHome" fill-rule="evenodd"></path>
-        </svg>
-    </a>
-    
-    <a href="https://github.com/SistineFibel-2006/SistineFibel-2006.github.io/issues/17" target="_blank" class="btn btn-invisible circle" title="Issue">
-        <svg class="octicon" width="16" height="16">
-            <path id="pathIssue" fill-rule="evenodd"></path>
-        </svg>
-    </a>
-    
+  <!-- Top Emacs tab-bar-mode -->
+  <header class="emacs-tab-bar" role="navigation" aria-label="Emacs Buffer Tabs">
+    <div class="tab-bar-left">
+      <span class="emacs-brand-pill" title="GNU Emacs • gruber-darker • Fira Code Retina">
+        <span class="emacs-brand-dot"></span>
+        <span>emacs@sistine</span>
+      </span>
+      <a href="../index.html" class="emacs-tab " id="tabHomeBuffer">
+        <span class="tab-idx">1:</span>
+        <span>*SISTINE=Blog*</span>
+      </a>
+      <a href="../tag.html" class="emacs-tab " id="tabTagBuffer">
+        <span class="tab-idx">2:</span>
+        <span>*dired:tags*</span>
+      </a>
+      
+<span class="emacs-tab active" title="NowCoder-SummerDay2-L &amp; B solution">
+  <span class="tab-idx">*</span>
+  <span>NowCoder-SummerDay2-…</span>
+  <a href="../index.html" class="tab-close" title="Kill buffer & return home">&times;</a>
+</span>
 
-    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
-        <svg class="octicon" width="16" height="16" >
-            <path id="themeSwitch" fill-rule="evenodd"></path>
-        </svg>
-    </a>
+      <button type="button" class="emacs-tab" onclick="window.sistineOpenModal('formulaModal')" id="tabFormulaBuffer">
+        <span class="tab-idx">3:</span>
+        <span>*formula.c*</span>
+      </button>
+      <button type="button" class="emacs-tab hide-mobile" onclick="window.sistineOpenModal('emacsConfigModal')" id="tabInitElBuffer">
+        <span class="tab-idx">4:</span>
+        <span>*~/.emacs*</span>
+      </button>
+    </div>
 
+    <div class="tab-bar-right">
+      <button type="button" class="tab-action-btn" onclick="window.sistineOpenIvy('')" id="btnTopMx" title="Run M-x smex command palette (Ctrl+K or /)">
+        <kbd>M-x</kbd><span>smex</span>
+      </button>
+      <button type="button" class="tab-action-btn hide-mobile" onclick="window.sistineToggleSidebar()" id="btnTopZen" title="Toggle sidebar window (C-x 1 / z)">
+        <span>C-x 1</span>
+      </button>
+      <button type="button" class="tab-action-btn" onclick="(function(){var c=document.documentElement.getAttribute('data-color-mode')==='dark'?'light':'dark';localStorage.setItem('sistine_theme_v2',c);window.sistineToggleTheme();})()" id="btnTopTheme" title="Switch Gruber Darker / Gruber Paper">
+        <span id="themeLabelSpan">Darker</span>
+      </button>
+      <a href="../rss.xml" target="_blank" rel="noopener" class="tab-action-btn hide-mobile" id="buttonRSS" title="RSS Feed">
+        <span>RSS</span>
+      </a>
+    </div>
+  </header>
+
+  
+<div class="reading-progress-track" aria-hidden="true">
+  <div class="reading-progress-bar" id="readingProgressBar"></div>
 </div>
-</div>
-    <div id="content">
-<div class="markdown-body" id="postBody"><h1>NowCoder-SummerDay2-L &amp; B solution</h1>
+
+
+  <!-- Main Emacs Split Window Frame -->
+  <div class="emacs-frame">
+    <!-- Left Window: Tsoding Hero + 3D Formula + Judge Button + Dired Tags -->
+    <aside class="emacs-sidebar" aria-label="Sidebar Buffers">
+      <!-- Section 1: Tsoding Hero Identity (*whoami*) -->
+      <section class="sidebar-buffer-section tsoding-hero-box">
+        <div class="buffer-section-header">
+          <span class="buffer-section-title">*whoami.el*</span>
+          <span>gruber-darker</span>
+        </div>
+        <div class="tsoding-identity-row">
+          <a href="../index.html" title="Home">
+            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="tsoding-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%23101010%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffdd33%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
+          </a>
+          <div class="tsoding-title-wrap">
+            <a href="../index.html" class="site-title-link">
+              <span>SISTINE=Blog</span><span class="emacs-cursor" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="elisp-bio">
+          <div>;; QQ3034019410——Atcoder:SistineFibel</div>
+          <div>(<span class="el-kw">setq</span> major-interests '(<span class="el-sym">ICPC</span> <span class="el-sym">DP</span> <span class="el-sym">C++20</span> <span class="el-sym">OCaml</span>))</div>
+          <div>(<span class="el-kw">rc/require-theme</span> '<span class="el-str">gruber-darker</span>)</div>
+        </div>
+
+        <nav class="tsoding-links-row" aria-label="External & Quick Links">
+          <a class="tsoding-link" href="https://atcoder.jp/users/SistineFibel" target="_blank" rel="noopener">atcoder</a>
+          <a class="tsoding-link" href="https://github.com/SistineFibel-2006" target="_blank" rel="noopener">github</a>
+          <a class="tsoding-link" href="https://github.com/SistineFibel-2006/CODE" target="_blank" rel="noopener">code</a>
+          <a class="tsoding-link" href="../tag.html">archive</a>
+          <button type="button" class="tsoding-link" onclick="window.sistineRandomPost()">random</button>
+          
+          
+        </nav>
+      </section>
+
+      <!-- Section 2: Tsoding formula (x' = x/z) 3D Wireframe Canvas -->
+      <section class="sidebar-buffer-section">
+        <div class="buffer-section-header">
+          <span class="buffer-section-title">*formula.c*</span>
+          <span id="formulaMeshName">tesseract</span>
+        </div>
+        <div class="formula-canvas-wrap">
+          <canvas id="formulaCanvas" width="288" height="184" title="Drag to rotate 3D mesh"></canvas>
+          <div class="formula-hud">
+            <span class="hud-eq">p' = (x/z, y/z)</span>
+            <span>drag to rotate</span>
+          </div>
+        </div>
+        <div class="formula-controls">
+          <button type="button" class="mini-btn active" data-formula-model="tesseract">Cube⁴</button>
+          <button type="button" class="mini-btn" data-formula-model="segtree">SegTree</button>
+          <button type="button" class="mini-btn" data-formula-model="dpdag">DP-DAG</button>
+          <button type="button" class="mini-btn" data-formula-model="torus">Torus</button>
+          <button type="button" class="mini-btn active" id="btnFormulaAuto" title="Auto-rotate">Auto</button>
+          <button type="button" class="mini-btn" onclick="window.sistineOpenModal('formulaModal')" title="Expand 3D Playground">⤢</button>
+        </div>
+      </section>
+
+      <!-- Section 3: Tsoding /button/ × CP Verdict Easter Egg -->
+      <section class="sidebar-buffer-section">
+        <div class="buffer-section-header">
+          <span class="buffer-section-title">*judge-button*</span>
+          <span>tsoding/button</span>
+        </div>
+        <div class="judge-box">
+          <div class="judge-top-row">
+            <button type="button" class="judge-submit-btn" id="judgeSubmitBtn">
+              <span>&#9654; Submit / Click Me!</span>
+            </button>
+            <span class="judge-counter-badge" id="judgeCounterBadge" title="Submission clicks">#0</span>
+          </div>
+          <div class="judge-verdict-line" id="judgeVerdictLine">
+            ;; Ready: 点击提交代码或触发 Tsoding / 算法竞赛随机吐槽事件
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Emacs Dired Tag Directory -->
+      <section class="sidebar-buffer-section" style="border-bottom:none;flex:1;">
+        <div class="buffer-section-header">
+          <span class="buffer-section-title">*dired: ~/blog/tags/*</span>
+          <a href="../tag.html" style="font-size:11px;">search &rarr;</a>
+        </div>
+        <div class="dired-tag-list" id="diredTagList">
+          <a class="dired-tag-item active" href="../index.html">
+            <span class="dired-perms">drwxr-xr-x</span>
+            <span class="dired-tag-name">*all-posts*</span>
+            <span class="dired-tag-count">...</span>
+          </a>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Right Main Window: Buffer Content + Footer -->
+    <main class="emacs-main-buffer" id="content">
+      
+<div class="article-workspace">
+  <article class="article-buffer-col">
+    <header class="article-header-drawer">
+      <div class="article-breadcrumb">
+        <a href="../index.html">&larr; *SISTINE=Blog*</a>
+        <span>/</span>
+        <span>posts</span>
+        <span>/</span>
+        <span style="color:var(--gd-yellow);">buffer.org</span>
+      </div>
+
+      <h1 class="article-title" id="articleMainTitle" data-raw-title="NowCoder-SummerDay2-L &amp; B solution">NowCoder-SummerDay2-L & B solution</h1>
+
+      <div class="org-properties-drawer">
+        <div class="prop-items">
+          <span><span class="prop-key">:DATE:</span> <span class="prop-val" id="propCreatedDate">--</span></span>
+          <span><span class="prop-key">:LENGTH:</span> <span class="prop-val" id="propWordCount">--</span></span>
+          <span><span class="prop-key">:TAGS:</span> <span class="prop-val" id="propTagLinks">--</span></span>
+        </div>
+        <div class="prop-actions">
+          
+          <a href="https://github.com/SistineFibel-2006/SistineFibel-2006.github.io/issues/17" target="_blank" rel="noopener" class="mini-btn" title="View source GitHub Issue">Issue Source &nearr;</a>
+          
+          <button type="button" class="mini-btn" onclick="window.sistineToggleSidebar()" title="Toggle sidebar focus mode (z)">Zen (z)</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="markdown-body" id="postBody"><h1>NowCoder-SummerDay2-L &amp; B solution</h1>
 <h2>B : <a href="https://ac.nowcoder.com/acm/contest/133877/B" rel="nofollow">B-Bitwise Maximization_2026牛客暑期多校训练营2</a></h2>
 <div class="markdown-alert markdown-alert-note"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-info mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
 <p>$N$ 个数，分成两组 $A,B$，最大化 $\bigoplus_{i \in A} a_i + \bigoplus_{i \in B} a_i$</p>
@@ -244,170 +374,261 @@ $f(A)$ 表示排列 $A$ 的逆序对数。</li>
 <p>那么有人会说，总乘2不就好了？</p>
 <p>但是这里涉及 $P$ 刚好是原排列的情况，这时 $A = A_P$，那么就不能乘2了，而这里刚好满足，如果 $g \neq 0$，那么一定 $P$ 不是原排列！</p>
 <p>复杂度 $O(n \cdot 2^n)$，空间 $O(2 ^n)$</p></div>
-<div style="font-size:small;margin-top:8px;float:right;"></div>
 
-<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
-<div class="comments" id="comments"></div>
+    <div class="post-after-meta">
+      <span></span>
+      <a href="../index.html">&larr; Back to *SISTINE=Blog*</a>
+    </div>
 
+    <nav class="post-prev-next" id="postPrevNextNav" aria-label="Adjacent Posts"></nav>
+
+    
+    <button class="emacs-comment-btn" type="button" onclick="openComments()" id="cmButton">
+      &#9998; M-x open-comments (评论)
+    </button>
+    <div class="comments" id="comments" style="margin-top:20px;"></div>
+    
+  </article>
+
+  <aside class="imenu-sidebar" id="imenuSidebar" aria-label="Article Outline">
+    <div class="imenu-sticky">
+      <div class="imenu-title">
+        <span>*imenu / outline*</span>
+        <span style="color:var(--gd-quartz);font-weight:400;">TOC</span>
+      </div>
+      <nav class="imenu-list" id="imenuList"></nav>
+    </div>
+  </aside>
 </div>
-    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://SistineFibel-2006.github.io">SISTINE=Blog</a></div>
-<div id="footer2">
-    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+
+<button type="button" class="mobile-imenu-btn" id="mobileImenuBtn" aria-label="Toggle Table of Contents">&#9776; *imenu*</button>
+
+      <footer class="emacs-buffer-footer" id="footer">
+        <div class="footer-left">
+  <span>;; Copyright &copy; <span id="copyrightYear"></span> <a href="../index.html">SISTINE=Blog</a></span>
+  <span> • Theme: <a href="https://github.com/rexim/gruber-darker-theme" target="_blank" rel="noopener">gruber-darker</a> &times; <a href="https://tsoding.github.io/" target="_blank" rel="noopener">tsoding</a></span>
 </div>
-
+<div class="footer-right"><span id="runday"></span><span>Powered by <a href="https://github.com/Meekdai/Gmeek" target="_blank" rel="noopener">Gmeek</a></span>
+</div>
 <script>
-var now=new Date();
-document.getElementById("copyrightYear").innerHTML=now.getFullYear();
-
-if(""!=""){
-    var startSite=new Date("");
-    var diff=now.getTime()-startSite.getTime();
-    var diffDay=Math.floor(diff/(1000*60*60*24));
-    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
-}
-</script></div>
-</body>
-<script>
-var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z', 'copy': 'M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z', 'check': 'M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'};
-var utterancesLoad=0;
-
-let themeSettings={
-    "dark": ["dark","moon","#00f0ff","dark-blue"],
-    "light": ["light","sun","#ff5000","github-light"],
-    "auto": ["auto","sync","","preferred-color-scheme"]
-};
-function changeTheme(mode, icon, color, utheme){
-    document.documentElement.setAttribute("data-color-mode",mode);
-    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
-    document.getElementById("themeSwitch").parentNode.style.color=color;
-    if(utterancesLoad==1){utterancesTheme(utheme);}
-}
-function modeSwitch(){
-    let currentMode=document.documentElement.getAttribute('data-color-mode');
-    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
-    localStorage.setItem("meek_theme", newMode);
-    if(themeSettings[newMode]){
-        changeTheme(...themeSettings[newMode]);
-    }
-}
-function utterancesTheme(theme){
-    const message={type:'set-theme',theme: theme};
-    const iframe=document.getElementsByClassName('utterances-frame')[0];
-    iframe.contentWindow.postMessage(message,'https://utteranc.es');
-}
-if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
-console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+(function(){
+  var y = document.getElementById("copyrightYear");
+  if (y) y.textContent = new Date().getFullYear();
+  if ("" !== "") {
+    var startSite = new Date("");
+    var diffDay = Math.floor((Date.now() - startSite.getTime()) / 86400000);
+    var r = document.getElementById("runday");
+    if (r) r.textContent = "网站运行 " + diffDay + " 天 • ";
+  }
+})();
 </script>
+      </footer>
+    </main>
+  </div>
 
-<script>
-document.getElementById("pathHome").setAttribute("d",IconList["home"]);
-document.getElementById("pathIssue").setAttribute("d",IconList["github"]);
+  <!-- Bottom Fixed Emacs mode-line + minibuffer -->
+  <div class="emacs-bottom-dock">
+    <div class="emacs-mode-line">
+      <div class="ml-left">
+        <span class="evil-state-tag" id="evilStateBadge">NORMAL</span>
+        <span>U:**-</span>
+        <span class="ml-buf-id">NowCoder-SummerDay2-L &amp; B so</span>
+        <span class="ml-pos" id="mlLineCol">(L1, C0)</span>
+        <span class="ml-pos" id="mlScrollPct">Top</span>
+      </div>
+      <div class="ml-right">
+        <span class="ml-modes">(Org-Modern SimpC MathJax Imenu)</span>
+        <button type="button" class="ml-btn" onclick="window.sistineToggleLinum()" title="Cycle relative / absolute / off line numbers">[linum]</button>
+        <button type="button" class="ml-btn" onclick="window.sistineToggleCRT()" title="Toggle retro CRT scanlines">[crt]</button>
+        <button type="button" class="ml-btn" onclick="window.sistineOpenModal('helpModal')" title="Keyboard shortcuts">[?]</button>
+        <span id="mlClock">--:--</span>
+      </div>
+    </div>
+    <div class="emacs-minibuffer">
+      <span class="minibuffer-echo" id="minibufferEcho">
+        ;; Press <span class="echo-hi">M-x</span> (<span class="echo-hi">Ctrl+K</span> or <span class="echo-hi">/</span>) for smex • <span class="echo-hi">j/k</span> move • <span class="echo-hi">RET</span> open • <span class="echo-hi">r</span> random • <span class="echo-hi">?</span> help
+      </span>
+      <span class="minibuffer-keychord" id="minibufferKey"></span>
+    </div>
+  </div>
 
+  <!-- Modal 1: ivy-posframe / smex M-x Command & Post Search Palette -->
+  <div class="posframe-backdrop" id="ivyBackdrop" role="dialog" aria-modal="true" aria-label="M-x smex command palette">
+    <div class="ivy-posframe">
+      <div class="ivy-header">
+        <span class="ivy-count" id="ivyCount">0/0</span>
+        <span class="ivy-prompt">M-x</span>
+        <input type="text" class="ivy-input" id="ivyInput" placeholder="输入文章名、算法标签（如 DP / 线段树 / ARC / OCaml）或 Emacs 命令..." autocomplete="off" />
+      </div>
+      <div class="ivy-results" id="ivyResults"></div>
+      <div class="ivy-footer">
+        <span>&uarr;/&darr; or C-n/C-p 选择 • RET 执行 • ESC / C-g 关闭</span>
+        <span>ivy-posframe-mode + smex</span>
+      </div>
+    </div>
+  </div>
 
-
-function openComments(){
-    cm=document.getElementById("comments");
-    cmButton=document.getElementById("cmButton");
-    cmButton.disabled=true;
-    cmButton.innerHTML="loading";
-    span=document.createElement("span");
-    span.setAttribute("class","AnimatedEllipsis");
-    cmButton.appendChild(span);
-
-    script=document.createElement("script");
-    script.setAttribute("src","https://utteranc.es/client.js");
-    script.setAttribute("repo","SistineFibel-2006/SistineFibel-2006.github.io");
-    script.setAttribute("issue-term","title");
-    
-    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
-    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
-    else{script.setAttribute("theme","preferred-color-scheme");}
-    
-    script.setAttribute("crossorigin","anonymous");
-    script.setAttribute("async","");
-    cm.appendChild(script);
-
-    int=self.setInterval("iFrameLoading()",200);
-}
-
-function iFrameLoading(){
-    var utterances=document.getElementsByClassName('utterances');
-    if(utterances.length==1){
-        if(utterances[0].style.height!=""){
-            utterancesLoad=1;
-            int=window.clearInterval(int);
-            document.getElementById("cmButton").style.display="none";
-            console.log("utterances Load OK");
-        }
-    }
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-    const createClipboardHTML = (codeContent, additionalClasses = '') => `
-        <pre class="notranslate"><code class="notranslate">${codeContent}</code></pre>
-        <div class="clipboard-container position-absolute right-0 top-0 ${additionalClasses}">
-            <clipboard-copy class="ClipboardButton btn m-2 p-0" role="button" style="display: inherit;">
-                <svg height="16" width="16" class="octicon octicon-copy m-2"><path d="${IconList["copy"]}"></path></svg>
-                <svg height="16" width="16" class="octicon octicon-check color-fg-success m-2 d-none"><path d="${IconList["check"]}"></path></svg>
-            </clipboard-copy>
-            <div class="copy-feedback">Copied!</div>
+  <!-- Modal 2: Tsoding *formula.c* Interactive 3D Wireframe Playground -->
+  <div class="posframe-backdrop" id="formulaModal" role="dialog" aria-modal="true" aria-label="Tsoding 3D Formula Playground">
+    <div class="ivy-posframe wide-modal">
+      <div class="ivy-header" style="justify-content:space-between;">
+        <div>
+          <span class="ivy-prompt">*formula.c*</span>
+          <span style="color:var(--gd-quartz);font-size:12px;"> — One Formula That Demystifies 3D Graphics (x' = x/z, y' = y/z)</span>
         </div>
-    `;
-
-    const handleCodeElements = (selector = '') => {
-        document.querySelectorAll(selector).forEach(codeElement => {
-            const codeContent = codeElement.innerHTML;
-            const newStructure = document.createElement('div');
-            newStructure.className = 'snippet-clipboard-content position-relative overflow-auto';
-            newStructure.innerHTML = createClipboardHTML(codeContent);
-
-            const parentElement = codeElement.parentElement;
-            if (selector.includes('highlight')) {
-                parentElement.insertBefore(newStructure, codeElement.nextSibling);
-                parentElement.removeChild(codeElement);
-            } else {
-                parentElement.parentElement.replaceChild(newStructure, parentElement);
-            }
-        });
+        <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
+      </div>
+      <div class="modal-buffer-body">
+        <div class="formula-modal-grid">
+          <div>
+            <canvas id="formulaModalCanvas" width="520" height="340"></canvas>
+            <div class="formula-controls" style="margin-top:10px;">
+              <button type="button" class="mini-btn active" data-formula-model="tesseract">Hypercube</button>
+              <button type="button" class="mini-btn" data-formula-model="segtree">Segment Tree</button>
+              <button type="button" class="mini-btn" data-formula-model="dpdag">DP Lattice</button>
+              <button type="button" class="mini-btn" data-formula-model="torus">Torus</button>
+              <button type="button" class="mini-btn active" id="btnFormulaWire">Wireframe</button>
+            </div>
+          </div>
+          <div>
+            <div class="slider-row">
+              <span>Camera Z (dz)</span>
+              <input type="range" id="formulaDzRange" min="1.6" max="4.5" step="0.05" value="2.75" />
+            </div>
+            <div class="slider-row">
+              <span>Angular ω</span>
+              <input type="range" id="formulaSpeedRange" min="0" max="2.4" step="0.05" value="0.65" />
+            </div>
+            <div class="code-buffer-frame" style="margin:10px 0 0 0;">
+              <div class="code-buffer-bar">
+                <span class="code-mode-label">simpc-mode • formula.c</span>
+                <span>Tsoding Style</span>
+              </div>
+              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="pl-c">// No WebGL, no matrices needed:</span>
+Vec2 <span class="pl-en">project</span>(Vec3 p) {
+    <span class="pl-k">return</span> (Vec2){
+        .x = p.x / p.z,
+        .y = p.y / p.z,
     };
+}
 
-    handleCodeElements('pre.notranslate > code.notranslate');
-    handleCodeElements('div.highlight > pre.notranslate');
+Vec2 <span class="pl-en">screen</span>(Vec2 p, <span class="pl-k">float</span> w, <span class="pl-k">float</span> h) {
+    <span class="pl-k">return</span> (Vec2){
+        .x = (p.x + <span class="pl-c1">1.0f</span>) * <span class="pl-c1">0.5f</span> * w,
+        .y = (<span class="pl-c1">1.0f</span> - (p.y + <span class="pl-c1">1.0f</span>) * <span class="pl-c1">0.5f</span>) * h,
+    };
+}</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
-    let currentFeedback = null;
-    document.querySelectorAll('clipboard-copy').forEach(copyButton => {
-        copyButton.addEventListener('click', () => {
-            const codeContent = copyButton.closest('.snippet-clipboard-content').innerText;
-            const tempTextArea = document.createElement('textarea');
-            tempTextArea.value = codeContent;
-            document.body.appendChild(tempTextArea);
-            tempTextArea.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempTextArea);
+  <!-- Modal 3: Sistine's Actual ~/.emacs Configuration Buffer -->
+  <div class="posframe-backdrop" id="emacsConfigModal" role="dialog" aria-modal="true" aria-label="Sistine .emacs Configuration">
+    <div class="ivy-posframe wide-modal">
+      <div class="ivy-header" style="justify-content:space-between;">
+        <div>
+          <span class="ivy-prompt">*~/.emacs*</span>
+          <span style="color:var(--gd-quartz);font-size:12px;"> — SistineFibel-2006/CODE/.emacs (emacs-lisp-mode)</span>
+        </div>
+        <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
+      </div>
+      <div class="modal-buffer-body">
+        <div class="code-buffer-frame" style="margin:0;">
+          <div class="code-buffer-bar">
+            <span class="code-mode-label">emacs-lisp-mode • ~/.emacs</span>
+            <a href="https://github.com/SistineFibel-2006/CODE/blob/main/.emacs" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+          </div>
+          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="pl-c">;; Sistine's Emacs Setup (Tsoding rc.el + Gruber Darker + Relative Line Numbers)</span>
+(menu-bar-mode <span class="pl-c1">0</span>)
+(tool-bar-mode <span class="pl-c1">0</span>)
+(scroll-bar-mode <span class="pl-c1">0</span>)
+(column-number-mode <span class="pl-c1">1</span>)
+(global-display-line-numbers-mode)
+(add-to-list 'default-frame-alist '(font . <span class="pl-s">"Fira Code Retina"</span>))
 
-            const copyIcon = copyButton.querySelector('.octicon-copy');
-            const checkIcon = copyButton.querySelector('.octicon-check');
-            const copyFeedback = copyButton.nextElementSibling;
+(<span class="pl-k">rc/require-theme</span> 'gruber-darker)
+(<span class="pl-k">with-eval-after-load</span> 'org (global-org-modern-mode))
+(ivy-posframe-mode <span class="pl-c1">1</span>)
 
-            if (currentFeedback && currentFeedback !== copyFeedback) {currentFeedback.style.display = 'none';}
-            currentFeedback = copyFeedback;
+<span class="pl-c">;; Relative line numbers &amp; languages</span>
+'(display-line-numbers-type 'relative)
+(<span class="pl-k">require</span> 'simpc-mode)
+(add-to-list 'auto-mode-alist '(<span class="pl-s">"\\.[hc]\\(pp\\)?\\'"</span> . simpc-mode))
+(<span class="pl-k">rc/require</span> 'smex)
+(global-set-key (kbd <span class="pl-s">"M-x"</span>) 'smex)
+(<span class="pl-k">rc/require</span> 'typst-ts-mode)
 
-            copyIcon.classList.add('d-none');
-            checkIcon.classList.remove('d-none');
-            copyFeedback.style.display = 'block';
-            copyButton.style.borderColor = 'var(--color-success-fg)';
+<span class="pl-c">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
+(define-key evil-normal-state-map (kbd <span class="pl-s">"&lt;escape&gt;"</span>)
+  (<span class="pl-k">lambda</span> () (<span class="pl-k">interactive</span>) (save-some-buffers t)))</pre>
+        </div>
+      </div>
+    </div>
+  </div>
 
-            setTimeout(() => {
-                copyIcon.classList.remove('d-none');
-                checkIcon.classList.add('d-none');
-                copyFeedback.style.display = 'none';
-                copyButton.style.borderColor = '';
-            }, 2000);
-        });
-    });
-});
+  <!-- Modal 4: Keyboard Shortcuts Help (?) -->
+  <div class="posframe-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-label="Keyboard Shortcuts">
+    <div class="ivy-posframe">
+      <div class="ivy-header" style="justify-content:space-between;">
+        <span class="ivy-prompt">*Help: Evil &amp; Emacs Keybindings*</span>
+        <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
+      </div>
+      <div class="modal-buffer-body">
+        <div class="keybind-grid">
+          <div class="keybind-row"><span>打开 M-x (smex 搜索文章/命令)</span><kbd>Ctrl+K / Alt+X / :</kbd></div>
+          <div class="keybind-row"><span>快速检索全部博客</span><kbd>/</kbd></div>
+          <div class="keybind-row"><span>上下移动光标 / 滚动 (更新相对行号)</span><kbd>j / k</kbd></div>
+          <div class="keybind-row"><span>打开当前光标所在文章</span><kbd>Enter / o</kbd></div>
+          <div class="keybind-row"><span>跳到缓冲区顶部 / 底部</span><kbd>gg / G</kbd></div>
+          <div class="keybind-row"><span>随机抽一篇题解</span><kbd>r</kbd></div>
+          <div class="keybind-row"><span>文章页：上一篇 / 下一篇</span><kbd>[ / ]</kbd></div>
+          <div class="keybind-row"><span>单窗口专注阅读 (C-x 1)</span><kbd>z</kbd></div>
+          <div class="keybind-row"><span>保存缓冲区彩蛋 / 关闭弹窗</span><kbd>Esc</kbd></div>
+          <div class="keybind-row"><span>显示本快捷键帮助</span><kbd>?</kbd></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var IconList = {'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z', 'copy': 'M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z', 'check': 'M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'};
+    var utterancesLoad = 0;
+  </script>
+  <script src="../tsoding-emacs.js"></script>
+  
+<script>
+
+function openComments() {
+  var cm = document.getElementById("comments");
+  var cmButton = document.getElementById("cmButton");
+  cmButton.disabled = true;
+  cmButton.textContent = "Loading Utterances buffer...";
+
+  var script = document.createElement("script");
+  script.setAttribute("src", "https://utteranc.es/client.js");
+  script.setAttribute("repo", "SistineFibel-2006/SistineFibel-2006.github.io");
+  script.setAttribute("issue-term", "title");
+  var curMode = document.documentElement.getAttribute("data-color-mode") || "dark";
+  script.setAttribute("theme", curMode === "light" ? "github-light" : "github-dark");
+  script.setAttribute("crossorigin", "anonymous");
+  script.setAttribute("async", "");
+  cm.appendChild(script);
+
+  var poll = setInterval(function () {
+    var utterances = document.getElementsByClassName("utterances");
+    if (utterances.length === 1 && utterances[0].style.height !== "") {
+      utterancesLoad = 1;
+      clearInterval(poll);
+      cmButton.style.display = "none";
+    }
+  }, 250);
+}
 
 </script>
-<script src='https://blog.meekdai.com/Gmeek/plugins/articletoc.js'></script><script>MathJax = {tex: {inlineMath: [["$", "$"]]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script>MathJax = {tex: {inlineMath: [["$", "$"]]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
+</body>
 </html>

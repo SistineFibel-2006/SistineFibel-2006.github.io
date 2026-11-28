@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+
+{% block tab_home_active %}active{% endblock %}
+
+{% block head %}
+<meta name="description" content="{{ blogBase['subTitle'] }}" />
+<meta property="og:title" content="{{ blogBase['title'] }}" />
+<meta property="og:description" content="{{ blogBase['subTitle'] }}" />
+<meta property="og:type" content="blog" />
+<meta property="og:url" content="{{ blogBase['homeUrl'] }}" />
+<meta property="og:image" content="{{ blogBase['ogImage'] }}" />
+<title>{{ blogBase['title'] }}</title>
+{% endblock %}
+
+{% block style %}
+{{ blogBase['indexStyle'] }}
+{% endblock %}
+
+{% block content %}
+<!-- Org-Modern Buffer Preamble + Competitive Programming & Blog Stats -->
+<section class="org-preamble">
+  <div class="org-meta-lines">
+    <div><span class="org-kw">#+TITLE:</span> <span class="org-val-hi">{{ blogBase['title'] }}</span> <span style="color:var(--gd-dim);">— Recreational &amp; Competitive Programming Notes</span></div>
+    <div><span class="org-kw">#+SUBTITLE:</span> <span class="org-val">{{ blogBase['subTitle'] }}</span></div>
+    <div><span class="org-kw">#+STARTUP:</span> <span class="org-val">gruber-darker org-modern relative-line-numbers smex</span> <span id="activeFilterBadge" style="color:var(--gd-green);margin-left:6px;">[{{ postListJson|length }} buffers]</span></div>
+  </div>
+
+  <div class="stats-strip">
+    <div class="stat-cell">
+      <div class="stat-label">Total Buffers</div>
+      <div class="stat-value" id="statTotalPosts">{{ postListJson|length }}<span class="stat-unit">posts</span></div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-label">Total Words</div>
+      <div class="stat-value" id="statTotalWords">148.2k<span class="stat-unit">chars</span></div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-label">Primary Topic</div>
+      <div class="stat-value" id="statTopTag" style="font-size:17px;">动态规划</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-label">Site Views</div>
+      <div class="stat-value" id="statSiteViews">--<span class="stat-unit">pv</span></div>
+    </div>
+  </div>
+
+  <!-- 52-Week Blog / Practice Activity Heatmap -->
+  <div class="heatmap-panel">
+    <div class="heatmap-header">
+      <span id="heatmapHoverInfo">;; 52-week commit &amp; writeup graph (hover or click any cell)</span>
+      <span class="heatmap-legend">
+        <span>Less</span>
+        <span class="heat-swatch" style="background:var(--heat-0);"></span>
+        <span class="heat-swatch" style="background:var(--heat-1);"></span>
+        <span class="heat-swatch" style="background:var(--heat-2);"></span>
+        <span class="heat-swatch" style="background:var(--heat-4);"></span>
+        <span class="heat-swatch" style="background:var(--heat-peak);"></span>
+        <span>More</span>
+      </span>
+    </div>
+    <div class="heatmap-scroll">
+      <div class="heatmap-grid" id="heatmapGrid" aria-label="Blog activity heatmap"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Emacs Isearch & Buffer Mode Toolbar -->
+<div class="buffer-toolbar">
+  <div class="isearch-box">
+    <span class="isearch-prompt">C-s isearch:</span>
+    <input type="search" class="isearch-input" id="isearchInput" placeholder="实时筛选全部题解与笔记（标题 / 算法标签 / 日期）..." aria-label="Filter posts" />
+    <button type="button" class="isearch-clear" id="isearchClear" title="Clear filter">Reset</button>
+  </div>
+  <div class="toolbar-actions">
+    <button type="button" class="mini-btn" id="btnShowAllPosts" title="Show all posts in one buffer">All</button>
+    <button type="button" class="mini-btn" id="btnCycleSort" title="Cycle sort order">Sort: Date</button>
+    <button type="button" class="mini-btn" onclick="window.sistineToggleLinum()" title="Cycle relative / absolute / hidden line numbers">Linum</button>
+    <button type="button" class="mini-btn" onclick="window.sistineRandomPost()" title="Pick random problem (r)">&#127922; Random</button>
+  </div>
+</div>
+
+<!-- Post Buffer List with Relative Line Numbers -->
+<nav class="post-buffer-list" id="postBufferList" aria-label="Blog Posts">
+{% for num in postListJson -%}
+  <a class="post-buffer-row{% if loop.index0 == 0 %} active-line{% endif %}" href="./{{ postListJson[num]['postUrl']|e }}" data-post-url="{{ postListJson[num]['postUrl']|e }}" data-raw-title="{{ postListJson[num]['postTitle']|e }}" data-tags="{{ postListJson[num]['labels']|join(',')|e }}">
+    <span class="linum-cell">{{ 1 if loop.index0 == 0 else loop.index0 }}</span>
+    <div class="post-row-main">
+      <div class="post-row-left">
+        {% if postListJson[num]['top'] == 1 -%}
+        <span class="org-todo-kw kw-pin">PIN</span>
+        {% elif '动态规划' in postListJson[num]['labels'] -%}
+        <span class="org-todo-kw kw-dp">DP</span>
+        {% elif '数据结构' in postListJson[num]['labels'] -%}
+        <span class="org-todo-kw kw-ds">DS</span>
+        {% elif 'GAME' in postListJson[num]['labels'] -%}
+        <span class="org-todo-kw kw-game">GAME</span>
+        {% elif 'Ocaml' in postListJson[num]['labels'] -%}
+        <span class="org-todo-kw kw-fp">ML</span>
+        {% else -%}
+        <span class="org-todo-kw kw-note">SOL</span>
+        {%- endif %}
+        <span class="post-row-title">{{ postListJson[num]['postTitle']|e }}</span>
+      </div>
+      <div class="post-row-right">
+        {% if postListJson[num]['labels']|length > 0 -%}
+        <span class="org-tag-group">:{{ postListJson[num]['labels']|join(':') }}:</span>
+        {%- endif %}
+        <span class="post-word-meta">{% if postListJson[num]['commentNum'] > 0 %}{{ postListJson[num]['commentNum'] }} cmt{% endif %}</span>
+        <span class="org-timestamp">&lt;{{ postListJson[num]['createdDate'] }}&gt;</span>
+      </div>
+    </div>
+  </a>
+{%- endfor %}
+</nav>
+
+{%- if blogBase['prevUrl']!='disabled' or blogBase['nextUrl']!='disabled' -%}
+<nav class="emacs-pagination" id="ssrPagination" aria-label="Pagination">
+  {%- if blogBase['prevUrl']=='disabled' -%}
+  <span class="page-nav-disabled">&larr; {{ i18n['Previous'] }}</span>
+  {% else -%}
+  <a class="page-nav-link" rel="prev" href=".{{ blogBase['prevUrl'] }}">&larr; {{ i18n['Previous'] }}</a>
+  {%- endif -%}
+
+  <span style="color:var(--gd-quartz);font-size:12px;">;; Tip: click [All] above or press M-x to browse all buffers at once</span>
+
+  {%- if blogBase['nextUrl']=='disabled' -%}
+  <span class="page-nav-disabled">{{ i18n['Next'] }} &rarr;</span>
+  {% else -%}
+  <a class="page-nav-link" rel="next" href=".{{ blogBase['nextUrl'] }}">{{ i18n['Next'] }} &rarr;</a>
+  {%- endif -%}
+</nav>
+{%- endif %}
+{% endblock %}
+
+{% block script %}
+<script>
+(function () {
+  var syncPv = setInterval(function () {
+    var pv = document.getElementById("busuanzi_value_site_pv");
+    var target = document.getElementById("statSiteViews");
+    if (pv && pv.textContent.trim() !== "" && target) {
+      var rawNum = Number(pv.textContent.trim());
+      var formatted = !isNaN(rawNum) ? rawNum.toLocaleString() : pv.textContent.trim();
+      target.innerHTML = formatted + '<span class="stat-unit">pv</span>';
+      clearInterval(syncPv);
+    }
+  }, 500);
+  setTimeout(function () { clearInterval(syncPv); }, 12000);
+})();
+</script>
+{{ blogBase['indexScript'] }}
+{% endblock %}
