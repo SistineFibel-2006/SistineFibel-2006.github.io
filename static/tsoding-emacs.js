@@ -1,0 +1,1682 @@
+/* ==========================================================================
+   SISTINE=Blog — Tsoding × Gruber Darker × Sistine's .emacs Runtime
+   Zero dependencies • Vanilla JS • Emacs Evil + Smex + Tsoding 3D Formula
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  const SITE_ROOT = (document.documentElement.dataset.siteRoot || '.').replace(/\/+$/, '');
+  const PAGE_KIND = document.documentElement.dataset.pageKind || 'list';
+
+  const STATE = {
+    posts: [],
+    labelColors: {},
+    activeLine: 0,
+    activeTag: 'All',
+    activeDate: '',
+    searchQuery: '',
+    sortBy: 'newest',
+    showAllOnHome: false,
+    linumMode: localStorage.getItem('sistine_linum_mode') || 'relative', // 'relative' | 'absolute' | 'off'
+    crtMode: localStorage.getItem('sistine_crt_mode') === '1',
+    sidebarCollapsed: localStorage.getItem('sistine_sidebar_collapsed') === '1',
+    ivyOpen: false,
+    ivyItems: [],
+    ivyIndex: 0,
+    lastGTime: 0,
+    formula: {
+      model: 'tesseract',
+      wire: true,
+      dots: true,
+      auto: true,
+      yaw: 0.55,
+      pitch: 0.32,
+      dz: 2.75,
+      speed: 0.65,
+      dragging: false,
+      lastX: 0,
+      lastY: 0,
+      modalOpen: false
+    }
+  };
+
+  /* ------------------------------------------------------------------------
+     Utility Helpers
+     ------------------------------------------------------------------------ */
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  // Convert literal markdown **bold** inside issue titles into clean HTML
+  function formatInlineTitle(rawTitle) {
+    const safe = escapeHtml(rawTitle || '');
+    return safe.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  }
+
+  function resolvePostHref(postUrl) {
+    if (!postUrl) return SITE_ROOT + '/index.html';
+    if (/^https?:\/\//i.test(postUrl)) return postUrl;
+    return SITE_ROOT + '/' + postUrl.replace(/^\/+/, '');
+  }
+
+  function echoMessage(htmlMsg, keychord) {
+    const echoEl = document.getElementById('minibufferEcho');
+    const keyEl = document.getElementById('minibufferKey');
+    if (echoEl) echoEl.innerHTML = htmlMsg;
+    if (keyEl) keyEl.textContent = keychord || '';
+  }
+
+  function setEvilState(tagText, isCmd) {
+    const el = document.getElementById('evilStateBadge');
+    if (!el) return;
+    el.textContent = tagText;
+    el.classList.toggle('state-cmd', Boolean(isCmd));
+  }
+
+  function classifyTopicBadge(post) {
+    if (post.top) return { text: 'PIN', cls: 'kw-pin' };
+    const labels = post.labels || [];
+    const title = (post.postTitle || '').toUpperCase();
+    if (labels.includes('动态规划') || title.includes('DP')) return { text: 'DP', cls: 'kw-dp' };
+    if (labels.includes('数据结构') || title.includes('线段树') || title.includes('SEGT')) return { text: 'DS', cls: 'kw-ds' };
+    if (labels.includes('GAME') || title.includes('GAME')) return { text: 'GAME', cls: 'kw-game' };
+    if (labels.includes('Ocaml') || title.includes('OCAML')) return { text: 'ML', cls: 'kw-fp' };
+    return { text: 'SOL', cls: 'kw-note' };
+  }
+
+  function estimateReadMin(words) {
+    const w = Number(words) || 600;
+    return Math.max(1, Math.round(w / 420));
+  }
+
+  function formatWordShort(words) {
+    const w = Number(words) || 0;
+    if (!w) return '';
+    return w >= 1000 ? (w / 1000).toFixed(1) + 'k' : String(w);
+  }
+
+  /* ------------------------------------------------------------------------
+     Theme, CRT, Sidebar & Line Number Modes
+     ------------------------------------------------------------------------ */
+  function applyFrameModes() {
+    document.body.classList.toggle('crt-mode', STATE.crtMode);
+    document.body.classList.toggle('sidebar-collapsed', STATE.sidebarCollapsed);
+    document.body.classList.toggle('linum-off', STATE.linumMode === 'off');
+    updatePostRelativeLinums();
+  }
+
+  window.sistineToggleTheme = function () {
+    const cur = document.documentElement.getAttribute('data-color-mode') || 'dark';
+    const next = cur === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-color-mode', next);
+    localStorage.setItem('meek_theme', next);
+    const label = next === 'dark' ? 'gruber-darker' : 'gruber-paper-light';
+    const btn = document.getElementById('themeLabelSpan');
+    if (btn) btn.textContent = next === 'dark' ? 'Darker' : 'Paper';
+    echoMessage('Loaded custom theme <span class="echo-hi">' + label + '</span>');
+    const iframe = document.querySelector('.utterances-frame');
+    if (iframe && iframe.contentWindow) {
+      iframe.contentWindow.postMessage(
+        { type: 'set-theme', theme: next === 'dark' ? 'github-dark' : 'github-light' },
+        'https://utteranc.es'
+      );
+    }
+  };
+
+  window.sistineToggleSidebar = function () {
+    STATE.sidebarCollapsed = !STATE.sidebarCollapsed;
+    localStorage.setItem('sistine_sidebar_collapsed', STATE.sidebarCollapsed ? '1' : '0');
+    applyFrameModes();
+    echoMessage(
+      STATE.sidebarCollapsed
+        ? 'delete-other-windows (<span class="echo-hi">C-x 1</span>) — Zen buffer active'
+        : 'split-window-right (<span class="echo-hi">C-x 3</span>) — Sidebar restored'
+    );
+  };
+
+  window.sistineToggleLinum = function () {
+    const order = ['relative', 'absolute', 'off'];
+    STATE.linumMode = order[(order.indexOf(STATE.linumMode) + 1) % order.length];
+    localStorage.setItem('sistine_linum_mode', STATE.linumMode);
+    applyFrameModes();
+    echoMessage("display-line-numbers-type set to <span class=\"echo-hi\">'" + STATE.linumMode + '</span>');
+  };
+
+  window.sistineToggleCRT = function () {
+    STATE.crtMode = !STATE.crtMode;
+    localStorage.setItem('sistine_crt_mode', STATE.crtMode ? '1' : '0');
+    applyFrameModes();
+    echoMessage(
+      'Tsoding CRT scanline filter ' +
+        (STATE.crtMode ? '<span class="echo-ok">enabled</span>' : 'disabled')
+    );
+  };
+
+  window.sistineRandomPost = function () {
+    if (!STATE.posts.length) return;
+    const pick = STATE.posts[Math.floor(Math.random() * STATE.posts.length)];
+    echoMessage('Jumping to random buffer: <span class="echo-hi">' + escapeHtml(pick.postTitle) + '</span>');
+    window.location.href = resolvePostHref(pick.postUrl);
+  };
+
+  /* ------------------------------------------------------------------------
+     Emacs Relative Line Numbers Engine (display-line-numbers-type 'relative')
+     ------------------------------------------------------------------------ */
+  function updatePostRelativeLinums() {
+    const rows = Array.from(document.querySelectorAll('.post-buffer-row')).filter(
+      (r) => r.style.display !== 'none'
+    );
+    if (!rows.length) return;
+    if (STATE.activeLine >= rows.length) STATE.activeLine = rows.length - 1;
+    if (STATE.activeLine < 0) STATE.activeLine = 0;
+
+    rows.forEach((row, idx) => {
+      const isCurrent = idx === STATE.activeLine;
+      row.classList.toggle('active-line', isCurrent);
+      const cell = row.querySelector('.linum-cell');
+      if (!cell) return;
+      if (STATE.linumMode === 'off') {
+        cell.textContent = '';
+      } else if (STATE.linumMode === 'absolute') {
+        cell.textContent = String(idx + 1);
+      } else {
+        cell.textContent = isCurrent ? String(idx + 1) : String(Math.abs(idx - STATE.activeLine));
+      }
+    });
+
+    const mlPos = document.getElementById('mlLineCol');
+    if (mlPos && PAGE_KIND !== 'post') {
+      mlPos.textContent = '(L' + (STATE.activeLine + 1) + ', C0)';
+    }
+  }
+
+  function bindRowHoverLinums(container) {
+    if (!container) return;
+    const rows = Array.from(container.querySelectorAll('.post-buffer-row'));
+    rows.forEach((row) => {
+      row.addEventListener('mouseenter', () => {
+        const visible = Array.from(container.querySelectorAll('.post-buffer-row')).filter(
+          (r) => r.style.display !== 'none'
+        );
+        const idx = visible.indexOf(row);
+        if (idx !== -1) {
+          STATE.activeLine = idx;
+          updatePostRelativeLinums();
+        }
+        const title = row.getAttribute('data-raw-title') || '';
+        const tags = row.getAttribute('data-tags') || '';
+        echoMessage(
+          'Buffer -> <span class="echo-ok">' +
+            escapeHtml(title) +
+            '</span>' +
+            (tags ? ' <span class="echo-hi">:' + escapeHtml(tags.split(',').join(':')) + ':</span>' : '')
+        );
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Load blogMeta.json / postList.json & Hydrate Sidebar + Dashboard + Views
+     ------------------------------------------------------------------------ */
+  async function loadBlogMetadata() {
+    let meta = null;
+    try {
+      const res = await fetch(SITE_ROOT + '/blogMeta.json');
+      if (res.ok) meta = await res.json();
+    } catch (_) {}
+
+    if (!meta) {
+      try {
+        const res2 = await fetch(SITE_ROOT + '/postList.json');
+        if (res2.ok) {
+          const raw = await res2.json();
+          const posts = [];
+          Object.keys(raw).forEach((k) => {
+            if (k === 'labelColorDict') return;
+            posts.push(Object.assign({ id: k, wordCount: 0, top: 0 }, raw[k]));
+          });
+          meta = { posts, labelColorDict: raw.labelColorDict || {} };
+        }
+      } catch (_) {}
+    }
+
+    if (!meta || !Array.isArray(meta.posts)) return;
+    STATE.posts = meta.posts;
+    STATE.labelColors = meta.labelColorDict || {};
+
+    renderSidebarDiredTags();
+    renderStatsAndHeatmap();
+    enhanceExistingPostRows();
+
+    if (PAGE_KIND === 'tag') {
+      initDedicatedTagPage();
+    } else if (PAGE_KIND === 'post') {
+      enhancePostArticleMeta();
+    }
+  }
+
+  function renderSidebarDiredTags() {
+    const box = document.getElementById('diredTagList');
+    if (!box) return;
+    const counts = { All: STATE.posts.length };
+    STATE.posts.forEach((p) => {
+      (p.labels || []).forEach((lb) => {
+        counts[lb] = (counts[lb] || 0) + 1;
+      });
+    });
+
+    const sorted = Object.keys(counts).sort((a, b) => {
+      if (a === 'All') return -1;
+      if (b === 'All') return 1;
+      return counts[b] - counts[a];
+    });
+
+    box.innerHTML = sorted
+      .map((tag) => {
+        const active = STATE.activeTag === tag ? ' active' : '';
+        const labelDisp = tag === 'All' ? '*all-posts*' : tag + '/';
+        return (
+          '<button type="button" class="dired-tag-item' +
+          active +
+          '" data-tag="' +
+          escapeHtml(tag) +
+          '">' +
+          '<span class="dired-perms">drwxr-xr-x</span>' +
+          '<span class="dired-tag-name">' +
+          escapeHtml(labelDisp) +
+          '</span>' +
+          '<span class="dired-tag-count">' +
+          counts[tag] +
+          '</span>' +
+          '</button>'
+        );
+      })
+      .join('');
+
+    box.querySelectorAll('.dired-tag-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const chosen = btn.getAttribute('data-tag') || 'All';
+        if (PAGE_KIND === 'post') {
+          window.location.href =
+            chosen === 'All'
+              ? SITE_ROOT + '/index.html'
+              : SITE_ROOT + '/tag.html#' + encodeURIComponent(chosen);
+          return;
+        }
+        STATE.activeTag = chosen;
+        STATE.activeDate = '';
+        STATE.showAllOnHome = true;
+        renderSidebarDiredTags();
+        renderFilteredPostBuffer();
+        echoMessage('dired filter -> <span class="echo-hi">' + escapeHtml(chosen) + '</span>');
+      });
+    });
+  }
+
+  function renderStatsAndHeatmap() {
+    const totalPostsEl = document.getElementById('statTotalPosts');
+    const totalWordsEl = document.getElementById('statTotalWords');
+    const topTagEl = document.getElementById('statTopTag');
+
+    const totalWords = STATE.posts.reduce((acc, p) => acc + (Number(p.wordCount) || 0), 0);
+    const tagCounts = {};
+    STATE.posts.forEach((p) => {
+      (p.labels || []).forEach((lb) => {
+        tagCounts[lb] = (tagCounts[lb] || 0) + 1;
+      });
+    });
+    const topTagEntry = Object.entries(tagCounts).sort((a, b) => b[1] - a[1])[0];
+
+    if (totalPostsEl) {
+      totalPostsEl.innerHTML = STATE.posts.length + '<span class="stat-unit">buffers</span>';
+    }
+    if (totalWordsEl) {
+      totalWordsEl.innerHTML =
+        (totalWords >= 1000 ? (totalWords / 1000).toFixed(1) + 'k' : String(totalWords)) +
+        '<span class="stat-unit">chars</span>';
+    }
+    if (topTagEl && topTagEntry) {
+      topTagEl.innerHTML =
+        escapeHtml(topTagEntry[0]) + '<span class="stat-unit">×' + topTagEntry[1] + '</span>';
+    }
+
+    // Build 52-week Heatmap anchored on latest post date or current date
+    const grid = document.getElementById('heatmapGrid');
+    if (!grid) return;
+
+    const byDate = {};
+    let maxTime = Date.now();
+    STATE.posts.forEach((p) => {
+      const d = p.createdDate;
+      if (!d) return;
+      if (!byDate[d]) byDate[d] = [];
+      byDate[d].push(p);
+      const t = Date.parse(d + 'T00:00:00Z');
+      if (!Number.isNaN(t) && t > maxTime) maxTime = t;
+    });
+
+    const endDate = new Date(maxTime);
+    // Align end to Saturday of that week so 52*7 columns form neat Sun..Sat rows
+    const endDay = endDate.getUTCDay();
+    const alignedEnd = new Date(Date.UTC(endDate.getUTCFullYear(), endDate.getUTCMonth(), endDate.getUTCDate() + (6 - endDay)));
+    const totalDays = 52 * 7;
+    const cells = [];
+
+    for (let i = totalDays - 1; i >= 0; i--) {
+      const cur = new Date(alignedEnd.getTime() - i * 86400000);
+      const iso = cur.toISOString().slice(0, 10);
+      const list = byDate[iso] || [];
+      const count = list.length;
+      const words = list.reduce((s, p) => s + (Number(p.wordCount) || 800), 0);
+      let level = 0;
+      if (count === 1 && words < 1500) level = 2;
+      else if (count === 1 && words < 3000) level = 3;
+      else if (count === 1) level = 4;
+      else if (count >= 2) level = 5;
+
+      cells.push(
+        '<button type="button" class="heat-cell" data-level="' +
+          level +
+          '" data-date="' +
+          iso +
+          '" data-count="' +
+          count +
+          '" aria-label="' +
+          iso +
+          ': ' +
+          count +
+          ' posts"></button>'
+      );
+    }
+    grid.innerHTML = cells.join('');
+
+    const statusSpan = document.getElementById('heatmapHoverInfo');
+    grid.querySelectorAll('.heat-cell').forEach((cell) => {
+      cell.addEventListener('mouseenter', () => {
+        const d = cell.getAttribute('data-date');
+        const list = byDate[d] || [];
+        const msg = list.length
+          ? '[' + d + '] ' + list.length + ' post(s): ' + list.map((x) => x.postTitle).join(' | ')
+          : '[' + d + '] 0 submissions';
+        if (statusSpan) statusSpan.textContent = msg;
+        echoMessage('<span class="echo-hi">' + escapeHtml(msg) + '</span>');
+      });
+      cell.addEventListener('click', () => {
+        const d = cell.getAttribute('data-date');
+        const list = byDate[d] || [];
+        if (!list.length) {
+          echoMessage('No posts recorded on ' + d);
+          return;
+        }
+        if (list.length === 1) {
+          window.location.href = resolvePostHref(list[0].postUrl);
+          return;
+        }
+        STATE.activeDate = d;
+        STATE.showAllOnHome = true;
+        renderFilteredPostBuffer();
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Post Buffer Rendering & Instant Filtering (*posts.org* & tag.html)
+     ------------------------------------------------------------------------ */
+  function buildPostRowHTML(post, idx) {
+    const badge = classifyTopicBadge(post);
+    const wordsText = post.wordCount
+      ? formatWordShort(post.wordCount) + ' · ' + estimateReadMin(post.wordCount) + 'm'
+      : '';
+    const tags = post.labels || [];
+    const orgTags = tags.length ? ':' + tags.map(escapeHtml).join(':') + ':' : '';
+    return (
+      '<a class="post-buffer-row" href="' +
+      escapeHtml(resolvePostHref(post.postUrl)) +
+      '" data-raw-title="' +
+      escapeHtml(post.postTitle) +
+      '" data-tags="' +
+      escapeHtml(tags.join(',')) +
+      '">' +
+      '<span class="linum-cell">' +
+      (idx + 1) +
+      '</span>' +
+      '<div class="post-row-main">' +
+      '<div class="post-row-left">' +
+      '<span class="org-todo-kw ' +
+      badge.cls +
+      '">' +
+      badge.text +
+      '</span>' +
+      '<span class="post-row-title">' +
+      formatInlineTitle(post.postTitle) +
+      '</span>' +
+      '</div>' +
+      '<div class="post-row-right">' +
+      (orgTags ? '<span class="org-tag-group">' + orgTags + '</span>' : '') +
+      (wordsText ? '<span class="post-word-meta">' + escapeHtml(wordsText) + '</span>' : '') +
+      '<span class="org-timestamp">&lt;' +
+      escapeHtml(post.createdDate || '') +
+      '&gt;</span>' +
+      '</div>' +
+      '</div>' +
+      '</a>'
+    );
+  }
+
+  function enhanceExistingPostRows() {
+    const container = document.getElementById('postBufferList');
+    if (!container) return;
+    // Format **bold** in SSR titles & add word counts from blogMeta
+    const byUrl = {};
+    STATE.posts.forEach((p) => {
+      byUrl[p.postUrl] = p;
+    });
+    container.querySelectorAll('.post-buffer-row').forEach((row) => {
+      const rawTitle = row.getAttribute('data-raw-title');
+      const titleEl = row.querySelector('.post-row-title');
+      if (rawTitle && titleEl) {
+        titleEl.innerHTML = formatInlineTitle(rawTitle);
+      }
+      const relUrl = row.getAttribute('data-post-url') || '';
+      const matched = byUrl[relUrl];
+      if (matched) {
+        const badgeEl = row.querySelector('.org-todo-kw');
+        if (badgeEl) {
+          const b = classifyTopicBadge(matched);
+          badgeEl.className = 'org-todo-kw ' + b.cls;
+          badgeEl.textContent = b.text;
+        }
+        const wordEl = row.querySelector('.post-word-meta');
+        if (wordEl && matched.wordCount) {
+          wordEl.textContent =
+            formatWordShort(matched.wordCount) + ' · ' + estimateReadMin(matched.wordCount) + 'm';
+        }
+      }
+    });
+    bindRowHoverLinums(container);
+    updatePostRelativeLinums();
+
+    const showAllBtn = document.getElementById('btnShowAllPosts');
+    if (showAllBtn && STATE.posts.length) {
+      showAllBtn.textContent = 'All (' + STATE.posts.length + ')';
+    }
+  }
+
+  function renderFilteredPostBuffer() {
+    const container = document.getElementById('postBufferList');
+    if (!container || !STATE.posts.length) return;
+
+    const q = STATE.searchQuery.trim().toLowerCase();
+    let list = STATE.posts.filter((p) => {
+      if (STATE.activeTag !== 'All' && !(p.labels || []).includes(STATE.activeTag)) return false;
+      if (STATE.activeDate && p.createdDate !== STATE.activeDate) return false;
+      if (!q) return true;
+      const hay = (p.postTitle + ' ' + (p.labels || []).join(' ') + ' ' + (p.createdDate || '')).toLowerCase();
+      return q.split(/\s+/).every((tok) => hay.includes(tok));
+    });
+
+    if (STATE.sortBy === 'words') {
+      list = list.slice().sort((a, b) => (Number(b.wordCount) || 0) - (Number(a.wordCount) || 0));
+    } else if (STATE.sortBy === 'title') {
+      list = list.slice().sort((a, b) => (a.postTitle || '').localeCompare(b.postTitle || '', 'zh-CN'));
+    } else {
+      list = list
+        .slice()
+        .sort((a, b) => (b.top || 0) - (a.top || 0) || (b.createdAt || 0) - (a.createdAt || 0));
+    }
+
+    if (!list.length) {
+      container.innerHTML =
+        '<div class="empty-buffer-msg">;; Search failed: no matching buffers for "' +
+        escapeHtml(STATE.searchQuery || STATE.activeTag) +
+        '" — press [Reset] to clear filter.</div>';
+    } else {
+      container.innerHTML = list.map((p, idx) => buildPostRowHTML(p, idx)).join('');
+    }
+
+    const pagination = document.getElementById('ssrPagination');
+    if (pagination) {
+      pagination.style.display =
+        STATE.showAllOnHome || q || STATE.activeTag !== 'All' || STATE.activeDate ? 'none' : '';
+    }
+
+    const filterStatus = document.getElementById('activeFilterBadge');
+    if (filterStatus) {
+      const parts = [];
+      if (STATE.activeTag !== 'All') parts.push('tag:' + STATE.activeTag);
+      if (STATE.activeDate) parts.push('date:' + STATE.activeDate);
+      if (q) parts.push('query:"' + STATE.searchQuery.trim() + '"');
+      filterStatus.textContent = parts.length
+        ? '[' + list.length + '/' + STATE.posts.length + ' • ' + parts.join(' ') + ']'
+        : '[' + list.length + ' buffers]';
+    }
+
+    STATE.activeLine = 0;
+    bindRowHoverLinums(container);
+    updatePostRelativeLinums();
+  }
+
+  function initListToolbarControls() {
+    const searchInput = document.getElementById('isearchInput');
+    const clearBtn = document.getElementById('isearchClear');
+    const showAllBtn = document.getElementById('btnShowAllPosts');
+    const sortBtn = document.getElementById('btnCycleSort');
+
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        STATE.searchQuery = searchInput.value;
+        STATE.showAllOnHome = true;
+        renderFilteredPostBuffer();
+      });
+    }
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        STATE.searchQuery = '';
+        STATE.activeTag = 'All';
+        STATE.activeDate = '';
+        if (searchInput) searchInput.value = '';
+        renderSidebarDiredTags();
+        renderFilteredPostBuffer();
+        echoMessage('Mark deactivated; buffer filter cleared');
+      });
+    }
+    if (showAllBtn) {
+      showAllBtn.addEventListener('click', () => {
+        STATE.showAllOnHome = true;
+        showAllBtn.classList.add('active');
+        renderFilteredPostBuffer();
+        echoMessage('Loaded all ' + STATE.posts.length + ' buffers into *posts.org*');
+      });
+    }
+    if (sortBtn) {
+      sortBtn.addEventListener('click', () => {
+        const modes = ['newest', 'words', 'title'];
+        const labels = { newest: 'Sort: Date', words: 'Sort: Length', title: 'Sort: Name' };
+        STATE.sortBy = modes[(modes.indexOf(STATE.sortBy) + 1) % modes.length];
+        STATE.showAllOnHome = true;
+        sortBtn.textContent = labels[STATE.sortBy];
+        renderFilteredPostBuffer();
+        echoMessage('Buffer sorted by <span class="echo-hi">' + STATE.sortBy + '</span>');
+      });
+    }
+  }
+
+  function initDedicatedTagPage() {
+    const chipWrap = document.getElementById('tagChipCloud');
+    const counts = { All: STATE.posts.length };
+    STATE.posts.forEach((p) => {
+      (p.labels || []).forEach((lb) => {
+        counts[lb] = (counts[lb] || 0) + 1;
+      });
+    });
+
+    const hashTag = decodeURIComponent((window.location.hash || '').replace(/^#/, ''));
+    if (hashTag) {
+      if (counts[hashTag] !== undefined) STATE.activeTag = hashTag;
+      else {
+        STATE.searchQuery = hashTag;
+        const inp = document.getElementById('isearchInput');
+        if (inp) inp.value = hashTag;
+      }
+    }
+
+    function drawChips() {
+      if (!chipWrap) return;
+      const sorted = Object.keys(counts).sort((a, b) => {
+        if (a === 'All') return -1;
+        if (b === 'All') return 1;
+        return counts[b] - counts[a];
+      });
+      chipWrap.innerHTML = sorted
+        .map((lb) => {
+          const act = STATE.activeTag === lb ? ' active' : '';
+          return (
+            '<button type="button" class="tag-chip-btn' +
+            act +
+            '" data-chip="' +
+            escapeHtml(lb) +
+            '">:' +
+            escapeHtml(lb) +
+            ': (' +
+            counts[lb] +
+            ')</button>'
+          );
+        })
+        .join('');
+      chipWrap.querySelectorAll('.tag-chip-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const lb = btn.getAttribute('data-chip') || 'All';
+          STATE.activeTag = lb;
+          window.location.hash = lb === 'All' ? '' : '#' + encodeURIComponent(lb);
+          drawChips();
+          renderSidebarDiredTags();
+          renderFilteredPostBuffer();
+        });
+      });
+    }
+
+    drawChips();
+    renderSidebarDiredTags();
+    renderFilteredPostBuffer();
+  }
+
+  /* ------------------------------------------------------------------------
+     Feature #1: Tsoding "formula" 3D Wireframe Engine (x' = x/z, y' = y/z)
+     ------------------------------------------------------------------------ */
+  function build3DMeshes() {
+    // 1. Projected 4D Tesseract / Dual Cube (Tsoding classic)
+    const tVerts = [];
+    const tEdges = [];
+    for (let i = 0; i < 8; i++) {
+      const sx = i & 1 ? 1 : -1;
+      const sy = i & 2 ? 1 : -1;
+      const sz = i & 4 ? 1 : -1;
+      tVerts.push({ x: sx * 0.72, y: sy * 0.72, z: sz * 0.72 });
+      tVerts.push({ x: sx * 0.34, y: sy * 0.34, z: sz * 0.34 });
+      tEdges.push([i * 2, i * 2 + 1, 1]); // inner-outer strut
+    }
+    for (let i = 0; i < 8; i++) {
+      for (let b = 0; b < 3; b++) {
+        const j = i ^ (1 << b);
+        if (i < j) {
+          tEdges.push([i * 2, j * 2, 0]);
+          tEdges.push([i * 2 + 1, j * 2 + 1, 1]);
+        }
+      }
+    }
+
+    // 2. 3D Segment Tree Pyramid (Tribute to Sistine's SegTree & Monoids post)
+    const sVerts = [];
+    const sEdges = [];
+    const levels = [
+      [{ x: 0, y: 0.78, z: 0 }],
+      [
+        { x: -0.45, y: 0.26, z: -0.22 },
+        { x: 0.45, y: 0.26, z: 0.22 }
+      ],
+      [
+        { x: -0.68, y: -0.24, z: -0.42 },
+        { x: -0.22, y: -0.24, z: 0.14 },
+        { x: 0.22, y: -0.24, z: -0.14 },
+        { x: 0.68, y: -0.24, z: 0.42 }
+      ],
+      [
+        { x: -0.78, y: -0.72, z: -0.56 },
+        { x: -0.56, y: -0.72, z: -0.2 },
+        { x: -0.32, y: -0.72, z: 0.28 },
+        { x: -0.1, y: -0.72, z: 0.02 },
+        { x: 0.1, y: -0.72, z: -0.02 },
+        { x: 0.32, y: -0.72, z: -0.28 },
+        { x: 0.56, y: -0.72, z: 0.2 },
+        { x: 0.78, y: -0.72, z: 0.56 }
+      ]
+    ];
+    const offsets = [];
+    levels.forEach((lv) => {
+      offsets.push(sVerts.length);
+      lv.forEach((v) => sVerts.push(v));
+    });
+    for (let l = 0; l < levels.length - 1; l++) {
+      for (let k = 0; k < levels[l].length; k++) {
+        const pIdx = offsets[l] + k;
+        const c1 = offsets[l + 1] + k * 2;
+        const c2 = offsets[l + 1] + k * 2 + 1;
+        sEdges.push([pIdx, c1, l === 0 ? 1 : 0]);
+        sEdges.push([pIdx, c2, l === 0 ? 1 : 0]);
+      }
+    }
+    for (let k = 0; k < 7; k++) {
+      sEdges.push([offsets[3] + k, offsets[3] + k + 1, 0]);
+    }
+
+    // 3. 3D DP State Lattice (Tribute to Nachia DP series)
+    const dVerts = [];
+    const dEdges = [];
+    const N = 3;
+    for (let x = 0; x < N; x++) {
+      for (let y = 0; y < N; y++) {
+        for (let z = 0; z < N; z++) {
+          dVerts.push({
+            x: (x - 1) * 0.58,
+            y: (y - 1) * 0.58,
+            z: (z - 1) * 0.58
+          });
+        }
+      }
+    }
+    const idx3 = (x, y, z) => x * 9 + y * 3 + z;
+    const optPath = new Set(['0,0,0-1,0,0', '1,0,0-1,1,0', '1,1,0-1,1,1', '1,1,1-2,1,1', '2,1,1-2,2,1', '2,2,1-2,2,2']);
+    for (let x = 0; x < N; x++) {
+      for (let y = 0; y < N; y++) {
+        for (let z = 0; z < N; z++) {
+          const a = idx3(x, y, z);
+          if (x + 1 < N) {
+            const key = x + ',' + y + ',' + z + '-' + (x + 1) + ',' + y + ',' + z;
+            dEdges.push([a, idx3(x + 1, y, z), optPath.has(key) ? 1 : 0]);
+          }
+          if (y + 1 < N) {
+            const key = x + ',' + y + ',' + z + '-' + x + ',' + (y + 1) + ',' + z;
+            dEdges.push([a, idx3(x, y + 1, z), optPath.has(key) ? 1 : 0]);
+          }
+          if (z + 1 < N) {
+            const key = x + ',' + y + ',' + z + '-' + x + ',' + y + ',' + (z + 1);
+            dEdges.push([a, idx3(x, y, z + 1), optPath.has(key) ? 1 : 0]);
+          }
+        }
+      }
+    }
+
+    // 4. Parametric Torus
+    const rVerts = [];
+    const rEdges = [];
+    const U = 14;
+    const V = 8;
+    const R = 0.62;
+    const r = 0.26;
+    for (let i = 0; i < U; i++) {
+      const u = (i / U) * Math.PI * 2;
+      for (let j = 0; j < V; j++) {
+        const v = (j / V) * Math.PI * 2;
+        rVerts.push({
+          x: (R + r * Math.cos(v)) * Math.cos(u),
+          y: r * Math.sin(v),
+          z: (R + r * Math.cos(v)) * Math.sin(u)
+        });
+        const cur = i * V + j;
+        const nextU = ((i + 1) % U) * V + j;
+        const nextV = i * V + ((j + 1) % V);
+        rEdges.push([cur, nextU, j % 4 === 0 ? 1 : 0]);
+        rEdges.push([cur, nextV, 0]);
+      }
+    }
+
+    return {
+      tesseract: { name: 'tesseract', verts: tVerts, edges: tEdges },
+      segtree: { name: 'seg-tree', verts: sVerts, edges: sEdges },
+      dpdag: { name: 'dp-dag', verts: dVerts, edges: dEdges },
+      torus: { name: 'torus', verts: rVerts, edges: rEdges }
+    };
+  }
+
+  function initFormula3D() {
+    const smallCanvas = document.getElementById('formulaCanvas');
+    const modalCanvas = document.getElementById('formulaModalCanvas');
+    if (!smallCanvas && !modalCanvas) return;
+
+    const MESHES = build3DMeshes();
+
+    function attachDrag(canvas) {
+      if (!canvas) return;
+      const start = (x, y) => {
+        STATE.formula.dragging = true;
+        STATE.formula.lastX = x;
+        STATE.formula.lastY = y;
+      };
+      const move = (x, y) => {
+        if (!STATE.formula.dragging) return;
+        const dx = x - STATE.formula.lastX;
+        const dy = y - STATE.formula.lastY;
+        STATE.formula.lastX = x;
+        STATE.formula.lastY = y;
+        STATE.formula.yaw += dx * 0.012;
+        STATE.formula.pitch = Math.max(-1.45, Math.min(1.45, STATE.formula.pitch + dy * 0.012));
+      };
+      const stop = () => {
+        STATE.formula.dragging = false;
+      };
+
+      canvas.addEventListener('mousedown', (e) => start(e.clientX, e.clientY));
+      window.addEventListener('mousemove', (e) => move(e.clientX, e.clientY));
+      window.addEventListener('mouseup', stop);
+
+      canvas.addEventListener(
+        'touchstart',
+        (e) => {
+          if (e.touches.length === 1) start(e.touches[0].clientX, e.touches[0].clientY);
+        },
+        { passive: true }
+      );
+      canvas.addEventListener(
+        'touchmove',
+        (e) => {
+          if (e.touches.length === 1) move(e.touches[0].clientX, e.touches[0].clientY);
+        },
+        { passive: true }
+      );
+      canvas.addEventListener('touchend', stop);
+    }
+
+    attachDrag(smallCanvas);
+    attachDrag(modalCanvas);
+
+    function drawOnCanvas(canvas) {
+      if (!canvas) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width < 4 || rect.height < 4) return;
+      const w = Math.round(rect.width * dpr);
+      const h = Math.round(rect.height * dpr);
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      const ctx = canvas.getContext('2d');
+      const isLight = document.documentElement.getAttribute('data-color-mode') === 'light';
+
+      ctx.fillStyle = isLight ? '#ebe7dc' : '#101010';
+      ctx.fillRect(0, 0, w, h);
+
+      const mesh = MESHES[STATE.formula.model] || MESHES.tesseract;
+      const cy = Math.cos(STATE.formula.yaw);
+      const sy = Math.sin(STATE.formula.yaw);
+      const cp = Math.cos(STATE.formula.pitch);
+      const sp = Math.sin(STATE.formula.pitch);
+      const aspect = h / w;
+      const scale = 1.32;
+
+      const projected = mesh.verts.map((v) => {
+        // rotate_xz (yaw)
+        const x1 = v.x * cy - v.z * sy;
+        const z1 = v.x * sy + v.z * cy;
+        // rotate_yz (pitch)
+        const y2 = v.y * cp - z1 * sp;
+        const z2 = v.y * sp + z1 * cp + STATE.formula.dz;
+        const invZ = 1 / Math.max(0.25, z2);
+        // Tsoding's One Formula: p' = p / z
+        const px = x1 * invZ * scale * aspect;
+        const py = y2 * invZ * scale;
+        return {
+          sx: (px + 1) * 0.5 * w,
+          sy: (1 - (py + 1) * 0.5) * h,
+          z: z2
+        };
+      });
+
+      if (STATE.formula.wire) {
+        ctx.lineWidth = Math.max(1, 1.25 * dpr);
+        mesh.edges.forEach((e) => {
+          const a = projected[e[0]];
+          const b = projected[e[1]];
+          const hi = e[2] === 1;
+          ctx.strokeStyle = hi
+            ? isLight
+              ? '#9e6c00'
+              : '#ffdd33'
+            : isLight
+            ? '#2d7d14'
+            : '#73c936';
+          ctx.globalAlpha = hi ? 0.92 : 0.72;
+          ctx.beginPath();
+          ctx.moveTo(a.sx, a.sy);
+          ctx.lineTo(b.sx, b.sy);
+          ctx.stroke();
+        });
+        ctx.globalAlpha = 1;
+      }
+
+      if (STATE.formula.dots) {
+        const dotSize = Math.max(2.5, 3.4 * dpr);
+        projected.forEach((p) => {
+          ctx.fillStyle = isLight ? '#9e6c00' : '#ffdd33';
+          ctx.fillRect(p.sx - dotSize * 0.5, p.sy - dotSize * 0.5, dotSize, dotSize);
+        });
+      }
+    }
+
+    let lastTs = performance.now();
+    function tick(now) {
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+      if (STATE.formula.auto && !STATE.formula.dragging) {
+        STATE.formula.yaw += dt * STATE.formula.speed;
+      }
+      drawOnCanvas(smallCanvas);
+      if (STATE.formula.modalOpen) drawOnCanvas(modalCanvas);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    // Wire up model/toggle buttons
+    document.querySelectorAll('[data-formula-model]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const m = btn.getAttribute('data-formula-model');
+        STATE.formula.model = m;
+        document.querySelectorAll('[data-formula-model]').forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-formula-model') === m);
+        });
+        const label = document.getElementById('formulaMeshName');
+        if (label) label.textContent = MESHES[m] ? MESHES[m].name : m;
+        echoMessage("formula.c: loaded mesh <span class=\"echo-hi\">'" + escapeHtml(m) + '</span>');
+      });
+    });
+
+    const btnAuto = document.getElementById('btnFormulaAuto');
+    if (btnAuto) {
+      btnAuto.addEventListener('click', () => {
+        STATE.formula.auto = !STATE.formula.auto;
+        btnAuto.classList.toggle('active', STATE.formula.auto);
+      });
+    }
+    const btnWire = document.getElementById('btnFormulaWire');
+    if (btnWire) {
+      btnWire.addEventListener('click', () => {
+        STATE.formula.wire = !STATE.formula.wire;
+        btnWire.classList.toggle('active', STATE.formula.wire);
+      });
+    }
+
+    const dzSlider = document.getElementById('formulaDzRange');
+    if (dzSlider) {
+      dzSlider.addEventListener('input', () => {
+        STATE.formula.dz = parseFloat(dzSlider.value) || 2.75;
+      });
+    }
+    const speedSlider = document.getElementById('formulaSpeedRange');
+    if (speedSlider) {
+      speedSlider.addEventListener('input', () => {
+        STATE.formula.speed = parseFloat(speedSlider.value) || 0.65;
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Feature #3: Tsoding /button/ × Competitive Programming Judge Easter Egg
+     ------------------------------------------------------------------------ */
+  const JUDGE_EVENTS = [
+    { pill: 'AC', cls: 'verdict-ac', msg: 'Accepted (4ms, 3.2MB) — 样例全过直接一发入魂！' },
+    { pill: 'AC', cls: 'verdict-ac', msg: 'Accepted (18ms) — 换根 DP 状态转移零瑕疵！' },
+    { pill: 'WA', cls: 'verdict-wa', msg: 'Wrong Answer on test 2 — 十年 OI 一场空，不开 long long 见祖宗。' },
+    { pill: 'WA', cls: 'verdict-wa', msg: 'Wrong Answer on test 59 — 模数 998244353 写成了 1000000007！' },
+    { pill: 'TLE', cls: 'verdict-tle', msg: 'Time Limit Exceeded — 凸数列没用 min-plus 卷积，O(N²) 当场去世。' },
+    { pill: 'NOB.H', cls: 'verdict-nob', msg: 'cc -o nob nob.c && ./nob — 0 npm packages, 0 bloat, pure C!' },
+    { pill: 'EMACS', cls: 'verdict-emacs', msg: 'M-x simpc-mode: g++ -O2 -std=c++20 -Wall sol.cpp — Compilation finished.' },
+    { pill: 'OCAML', cls: 'verdict-emacs', msg: 'utop # let solve = List.fold_left monoid_op e xs — val solve : int = 42' },
+    { pill: 'AC', cls: 'verdict-ac', msg: 'Accepted (1ms) — 幺半群满足结合律，懒标记下传稳如老狗！' },
+    { pill: 'RE', cls: 'verdict-re', msg: 'Runtime Error (SIGSEGV) — 线段树数组只开了 2*N 没开 4*N！' },
+    { pill: 'NOB.H', cls: 'verdict-nob', msg: 'Tsoding: "Have you tried projecting p\' = p / z without a game engine?"' },
+    { pill: 'TLE', cls: 'verdict-tle', msg: 'TLE on pretest 12 — std::endl 忘改成 "\\n"，喜提罚时 +20。' },
+    { pill: 'EMACS', cls: 'verdict-emacs', msg: 'gruber-darker-theme loaded • Fira Code Retina • relative line numbers ON.' },
+    { pill: 'AC', cls: 'verdict-ac', msg: 'AtCoder Rating +48 — 水色 / 青色冲刺中！' }
+  ];
+
+  function initJudgeButton() {
+    const btn = document.getElementById('judgeSubmitBtn');
+    const countEl = document.getElementById('judgeCounterBadge');
+    const lineEl = document.getElementById('judgeVerdictLine');
+    if (!btn || !countEl || !lineEl) return;
+
+    let clicks = parseInt(localStorage.getItem('sistine_judge_clicks') || '0', 10) || 0;
+    countEl.textContent = '#' + clicks;
+
+    window.sistineJudgeClick = function () {
+      clicks += 1;
+      localStorage.setItem('sistine_judge_clicks', String(clicks));
+      countEl.textContent = '#' + clicks;
+
+      let ev;
+      if (clicks === 1) {
+        ev = { pill: 'HELLO', cls: 'verdict-ac', msg: 'First submission! (致敬 tsoding.github.io/button/)' };
+      } else if (clicks === 42) {
+        ev = { pill: '42', cls: 'verdict-nob', msg: 'Milestone #42 — 宇宙、生命与动态规划的终极答案！' };
+      } else if (clicks % 25 === 0) {
+        ev = { pill: 'AK!', cls: 'verdict-ac', msg: 'Milestone #' + clicks + ' — 全场穿题 AK！Rating 暴涨！' };
+      } else {
+        ev = JUDGE_EVENTS[Math.floor(Math.random() * JUDGE_EVENTS.length)];
+      }
+
+      lineEl.innerHTML =
+        '<span class="verdict-pill ' + ev.cls + '">[' + escapeHtml(ev.pill) + ']</span>' + escapeHtml(ev.msg);
+      echoMessage(
+        'Submission #' +
+          clicks +
+          ' -> <span class="echo-hi">[' +
+          escapeHtml(ev.pill) +
+          ']</span> ' +
+          escapeHtml(ev.msg)
+      );
+    };
+
+    btn.addEventListener('click', window.sistineJudgeClick);
+  }
+
+  /* ------------------------------------------------------------------------
+     Article Reading Enhancements (post.html): Imenu TOC, Code Headers, Prev/Next
+     ------------------------------------------------------------------------ */
+  function detectCodeMode(classStr) {
+    const s = (classStr || '').toLowerCase();
+    if (s.includes('c++') || s.includes('cpp') || s.includes('-c')) return 'simpc-mode • C/C++';
+    if (s.includes('ocaml') || s.includes('ml')) return 'tuareg-mode • OCaml';
+    if (s.includes('python') || s.includes('py')) return 'python-ts-mode • Python';
+    if (s.includes('haskell')) return 'haskell-mode • Haskell';
+    if (s.includes('typst')) return 'typst-ts-mode • Typst';
+    if (s.includes('rust')) return 'rust-mode • Rust';
+    if (s.includes('sh') || s.includes('bash')) return 'sh-mode • Shell';
+    return 'prog-mode • Code';
+  }
+
+  function initPostArticleFeatures() {
+    if (PAGE_KIND !== 'post') return;
+
+    // Clean **bold** in article <h1> and tab
+    const titleEl = document.getElementById('articleMainTitle');
+    if (titleEl) {
+      const raw = titleEl.getAttribute('data-raw-title') || titleEl.textContent;
+      titleEl.innerHTML = formatInlineTitle(raw);
+    }
+
+    const body = document.getElementById('postBody');
+    if (!body) return;
+
+    // 1. Enhance code blocks into Gruber Darker simpc-mode / tuareg-mode buffers with relative line numbers
+    const rawPreBlocks = Array.from(body.querySelectorAll('div.highlight, pre.notranslate'));
+    const handledPres = new Set();
+
+    rawPreBlocks.forEach((node) => {
+      const pre = node.tagName === 'PRE' ? node : node.querySelector('pre');
+      if (!pre || handledPres.has(pre)) return;
+      handledPres.add(pre);
+
+      const wrapperTarget = node.classList.contains('highlight') ? node : pre;
+      const modeName = detectCodeMode(node.className + ' ' + pre.className);
+      const rawText = pre.innerText.replace(/\n$/, '');
+      const lineCount = Math.max(1, rawText.split('\n').length);
+
+      const frame = document.createElement('div');
+      frame.className = 'code-buffer-frame';
+
+      const bar = document.createElement('div');
+      bar.className = 'code-buffer-bar';
+      bar.innerHTML =
+        '<span class="code-mode-label">' +
+        escapeHtml(modeName) +
+        ' <span style="color:var(--gd-quartz);font-weight:400;">(' +
+        lineCount +
+        'L)</span></span>' +
+        '<div class="code-bar-actions">' +
+        '<button type="button" class="code-copy-btn">M-w Copy</button>' +
+        '</div>';
+
+      const scrollArea = document.createElement('div');
+      scrollArea.className = 'code-scroll-area';
+
+      const gutter = document.createElement('div');
+      gutter.className = 'code-linum-gutter';
+      const spans = [];
+      for (let i = 1; i <= lineCount; i++) {
+        spans.push('<span data-line="' + i + '">' + i + '</span>');
+      }
+      gutter.innerHTML = spans.join('');
+
+      wrapperTarget.parentNode.insertBefore(frame, wrapperTarget);
+      frame.appendChild(bar);
+      frame.appendChild(scrollArea);
+      scrollArea.appendChild(gutter);
+      scrollArea.appendChild(pre);
+      if (wrapperTarget !== pre && wrapperTarget.parentNode) {
+        wrapperTarget.parentNode.removeChild(wrapperTarget);
+      }
+
+      // Hover code block to compute Emacs relative line numbers inside code!
+      pre.addEventListener('mousemove', (e) => {
+        if (STATE.linumMode !== 'relative') return;
+        const rect = pre.getBoundingClientRect();
+        const lineH = 13.5 * 1.6;
+        const curLine = Math.min(
+          lineCount,
+          Math.max(1, Math.floor((e.clientY - rect.top - 12) / lineH) + 1)
+        );
+        Array.from(gutter.children).forEach((sp, idx) => {
+          const ln = idx + 1;
+          sp.classList.toggle('active', ln === curLine);
+          sp.textContent = ln === curLine ? String(ln) : String(Math.abs(ln - curLine));
+        });
+      });
+
+      pre.addEventListener('mouseleave', () => {
+        Array.from(gutter.children).forEach((sp, idx) => {
+          sp.classList.remove('active');
+          sp.textContent = String(idx + 1);
+        });
+      });
+
+      const copyBtn = bar.querySelector('.code-copy-btn');
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(rawText).then(() => {
+          copyBtn.textContent = 'Copied!';
+          copyBtn.classList.add('copied');
+          echoMessage('Saved ' + lineCount + ' lines to kill-ring (<span class="echo-ok">M-w</span>)');
+          setTimeout(() => {
+            copyBtn.textContent = 'M-w Copy';
+            copyBtn.classList.remove('copied');
+          }, 1800);
+        });
+      });
+    });
+
+    // 2. Build *imenu* Outline Sidebar + Scroll Spy + Reading Progress
+    const headings = Array.from(body.querySelectorAll('h1, h2, h3, h4'));
+    const imenuList = document.getElementById('imenuList');
+    const imenuSidebar = document.getElementById('imenuSidebar');
+    const mobileImenuBtn = document.getElementById('mobileImenuBtn');
+
+    if (headings.length && imenuList) {
+      imenuList.innerHTML = headings
+        .map((h, idx) => {
+          if (!h.id) {
+            h.id = 'sec-' + idx + '-' + h.textContent.trim().replace(/\s+/g, '-').slice(0, 32);
+          }
+          const depth = Math.min(4, Math.max(1, parseInt(h.tagName.slice(1), 10) || 2));
+          return (
+            '<a class="imenu-link imenu-depth-' +
+            depth +
+            '" href="#' +
+            escapeHtml(h.id) +
+            '" data-target-id="' +
+            escapeHtml(h.id) +
+            '">' +
+            escapeHtml(h.textContent.trim()) +
+            '</a>'
+          );
+        })
+        .join('');
+
+      if (mobileImenuBtn && imenuSidebar) {
+        mobileImenuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          imenuSidebar.classList.toggle('mobile-open');
+        });
+        document.addEventListener('click', (e) => {
+          if (
+            imenuSidebar.classList.contains('mobile-open') &&
+            !imenuSidebar.contains(e.target) &&
+            e.target !== mobileImenuBtn
+          ) {
+            imenuSidebar.classList.remove('mobile-open');
+          }
+        });
+      }
+    } else if (imenuList) {
+      imenuList.innerHTML = '<span style="color:var(--gd-dim);font-size:11.5px;">;; (No headings)</span>';
+    }
+
+    const progressBar = document.getElementById('readingProgressBar');
+    function onScrollSpy() {
+      const docEl = document.documentElement;
+      const scrollTop = window.scrollY || docEl.scrollTop;
+      const maxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, Math.round((scrollTop / maxScroll) * 100)));
+      if (progressBar) progressBar.style.width = pct + '%';
+
+      const mlPct = document.getElementById('mlScrollPct');
+      if (mlPct) mlPct.textContent = pct === 0 ? 'Top' : pct >= 99 ? 'Bot' : pct + '%';
+
+      const mlPos = document.getElementById('mlLineCol');
+      if (mlPos && PAGE_KIND === 'post') {
+        const approxLine = Math.max(1, Math.round(scrollTop / 26) + 1);
+        mlPos.textContent = '(L' + approxLine + ', C0)';
+      }
+
+      if (headings.length && imenuList) {
+        let activeId = headings[0].id;
+        for (const h of headings) {
+          if (h.getBoundingClientRect().top <= 110) activeId = h.id;
+        }
+        imenuList.querySelectorAll('.imenu-link').forEach((lk) => {
+          lk.classList.toggle('active', lk.getAttribute('data-target-id') === activeId);
+        });
+      }
+    }
+    window.addEventListener('scroll', onScrollSpy, { passive: true });
+    onScrollSpy();
+  }
+
+  function enhancePostArticleMeta() {
+    const rawTitleEl = document.getElementById('articleMainTitle');
+    const curTitle = rawTitleEl ? rawTitleEl.getAttribute('data-raw-title') : '';
+    const idx = STATE.posts.findIndex((p) => p.postTitle === curTitle);
+    if (idx === -1) return;
+
+    const cur = STATE.posts[idx];
+    const dateEl = document.getElementById('propCreatedDate');
+    const wordsEl = document.getElementById('propWordCount');
+    const tagsEl = document.getElementById('propTagLinks');
+
+    if (dateEl && cur.createdDate) dateEl.textContent = '<' + cur.createdDate + '>';
+    if (wordsEl && cur.wordCount) {
+      wordsEl.textContent = cur.wordCount + ' 字 (~' + estimateReadMin(cur.wordCount) + ' min)';
+    }
+    if (tagsEl && (cur.labels || []).length) {
+      tagsEl.innerHTML = cur.labels
+        .map(
+          (lb) =>
+            '<a class="org-tag" href="' +
+            SITE_ROOT +
+            '/tag.html#' +
+            encodeURIComponent(lb) +
+            '">:' +
+            escapeHtml(lb) +
+            '</a>'
+        )
+        .join('') + ':';
+    }
+
+    // Prev / Next post cards (STATE.posts is newest-first)
+    const navWrap = document.getElementById('postPrevNextNav');
+    if (!navWrap) return;
+    const newer = idx > 0 ? STATE.posts[idx - 1] : null;
+    const older = idx + 1 < STATE.posts.length ? STATE.posts[idx + 1] : null;
+    STATE.newerPost = newer;
+    STATE.olderPost = older;
+
+    navWrap.innerHTML =
+      (older
+        ? '<a class="prev-next-card" href="' +
+          escapeHtml(resolvePostHref(older.postUrl)) +
+          '"><span class="pn-dir">← Older Buffer [</span><span class="pn-title">' +
+          formatInlineTitle(older.postTitle) +
+          '</span></a>'
+        : '<div class="prev-next-card" style="opacity:0.45"><span class="pn-dir">← Older Buffer</span><span class="pn-title">Beginning of archive</span></div>') +
+      (newer
+        ? '<a class="prev-next-card align-right" href="' +
+          escapeHtml(resolvePostHref(newer.postUrl)) +
+          '"><span class="pn-dir">] Newer Buffer →</span><span class="pn-title">' +
+          formatInlineTitle(newer.postTitle) +
+          '</span></a>'
+        : '<div class="prev-next-card align-right" style="opacity:0.45"><span class="pn-dir">Newer Buffer →</span><span class="pn-title">Latest buffer</span></div>');
+  }
+
+  /* ------------------------------------------------------------------------
+     Feature #2: ivy-posframe / smex M-x Command Palette & Modals
+     ------------------------------------------------------------------------ */
+  function getCommandCatalog() {
+    const cmds = [
+      {
+        kind: 'M-x',
+        kindCls: 'kind-cmd',
+        title: 'random-problem — 随机抽取一篇题解 / 博客 (r)',
+        anno: 'Interactive',
+        run: () => window.sistineRandomPost()
+      },
+      {
+        kind: 'M-x',
+        kindCls: 'kind-cmd',
+        title: 'formula-playground — 打开 Tsoding 3D (x\'=x/z) 交互渲染器',
+        anno: '*formula.c*',
+        run: () => window.sistineOpenModal('formulaModal')
+      },
+      {
+        kind: 'M-x',
+        kindCls: 'kind-cmd',
+        title: 'view-dotfiles-emacs — 查看 Sistine 的 .emacs 配置缓冲区',
+        anno: '~/.emacs',
+        run: () => window.sistineOpenModal('emacsConfigModal')
+      },
+      {
+        kind: 'M-x',
+        kindCls: 'kind-cmd',
+        title: 'judge-submit — 触发评测机彩蛋按钮 (AC / WA / TLE / nob.h)',
+        anno: 'button',
+        run: () => {
+          if (window.sistineJudgeClick) window.sistineJudgeClick();
+        }
+      },
+      {
+        kind: 'M-x',
+        kindCls: 'kind-cmd',
+        title: 'toggle-relative-lines — 切换相对行号 / 绝对行号 / 隐藏',
+        anno: "linum: '" + STATE.linumMode,
+        run: () => window.sistineToggleLinum()
+      },
+      {
+        kind: 'M-x',
+        kindCls: 'kind-cmd',
+        title: 'toggle-sidebar — 切换单窗口专注模式 (C-x 1)',
+        anno: 'window',
+        run: () => window.sistineToggleSidebar()
+      },
+      {
+        kind: 'M-x',
+        kindCls: 'kind-cmd',
+        title: 'toggle-crt-scanlines — 切换复古 CRT 扫描线滤镜',
+        anno: STATE.crtMode ? 'ON' : 'OFF',
+        run: () => window.sistineToggleCRT()
+      },
+      {
+        kind: 'M-x',
+        kindCls: 'kind-cmd',
+        title: 'load-theme — 切换 Gruber Darker / Gruber Paper 亮暗主题',
+        anno: 'deftheme',
+        run: () => window.sistineToggleTheme()
+      },
+      {
+        kind: 'M-x',
+        kindCls: 'kind-cmd',
+        title: 'find-file: *SISTINE=Blog* — 返回首页缓冲区',
+        anno: 'index.html',
+        run: () => {
+          window.location.href = SITE_ROOT + '/index.html';
+        }
+      },
+      {
+        kind: 'M-x',
+        kindCls: 'kind-cmd',
+        title: 'dired: *tags* — 打开全部标签搜索页',
+        anno: 'tag.html',
+        run: () => {
+          window.location.href = SITE_ROOT + '/tag.html';
+        }
+      },
+      {
+        kind: 'M-x',
+        kindCls: 'kind-cmd',
+        title: 'describe-bindings — 查看 Evil / Emacs 快捷键说明 (?)',
+        anno: 'Help',
+        run: () => window.sistineOpenModal('helpModal')
+      }
+    ];
+
+    const postItems = STATE.posts.map((p) => ({
+      kind: 'POST',
+      kindCls: 'kind-post',
+      title: p.postTitle,
+      anno: (p.labels || []).join(', ') + ' • ' + (p.createdDate || ''),
+      searchStr: p.postTitle + ' ' + (p.labels || []).join(' ') + ' ' + (p.createdDate || ''),
+      run: () => {
+        window.location.href = resolvePostHref(p.postUrl);
+      }
+    }));
+
+    return cmds.concat(postItems);
+  }
+
+  function highlightOrderless(text, query) {
+    let safe = escapeHtml(text);
+    const tokens = query
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 4);
+    tokens.forEach((tok) => {
+      const escapedTok = tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      safe = safe.replace(new RegExp('(' + escapedTok + ')', 'ig'), '<mark>$1</mark>');
+    });
+    return safe;
+  }
+
+  function renderIvyResults(query) {
+    const listEl = document.getElementById('ivyResults');
+    const countEl = document.getElementById('ivyCount');
+    if (!listEl) return;
+
+    const all = getCommandCatalog();
+    const q = (query || '').trim().toLowerCase();
+    const filtered = !q
+      ? all
+      : all.filter((item) => {
+          const hay = ((item.searchStr || item.title) + ' ' + (item.anno || '')).toLowerCase();
+          return q.split(/\s+/).every((tok) => hay.includes(tok));
+        });
+
+    STATE.ivyItems = filtered.slice(0, 40);
+    if (STATE.ivyIndex >= STATE.ivyItems.length) STATE.ivyIndex = 0;
+    if (countEl) countEl.textContent = filtered.length + '/' + all.length;
+
+    if (!STATE.ivyItems.length) {
+      listEl.innerHTML =
+        '<div style="padding:16px;color:var(--gd-brown);">[No match] — try another keyword</div>';
+      return;
+    }
+
+    listEl.innerHTML = STATE.ivyItems
+      .map((item, i) => {
+        const sel = i === STATE.ivyIndex ? ' selected' : '';
+        return (
+          '<div class="ivy-item' +
+          sel +
+          '" data-ivy-idx="' +
+          i +
+          '">' +
+          '<div class="ivy-item-left">' +
+          '<span class="ivy-kind ' +
+          item.kindCls +
+          '">' +
+          escapeHtml(item.kind) +
+          '</span>' +
+          '<span class="ivy-label">' +
+          highlightOrderless(item.title, query) +
+          '</span>' +
+          '</div>' +
+          '<span class="ivy-annotation">' +
+          escapeHtml(item.anno || '') +
+          '</span>' +
+          '</div>'
+        );
+      })
+      .join('');
+
+    listEl.querySelectorAll('.ivy-item').forEach((el) => {
+      el.addEventListener('mouseenter', () => {
+        STATE.ivyIndex = parseInt(el.getAttribute('data-ivy-idx'), 10) || 0;
+        listEl.querySelectorAll('.ivy-item').forEach((n, k) => {
+          n.classList.toggle('selected', k === STATE.ivyIndex);
+        });
+      });
+      el.addEventListener('click', () => {
+        const idx = parseInt(el.getAttribute('data-ivy-idx'), 10) || 0;
+        const chosen = STATE.ivyItems[idx];
+        window.sistineCloseModals();
+        if (chosen && chosen.run) chosen.run();
+      });
+    });
+
+    const activeDom = listEl.querySelector('.ivy-item.selected');
+    if (activeDom) activeDom.scrollIntoView({ block: 'nearest' });
+  }
+
+  window.sistineOpenIvy = function (prefill) {
+    window.sistineCloseModals();
+    const modal = document.getElementById('ivyBackdrop');
+    const input = document.getElementById('ivyInput');
+    if (!modal || !input) return;
+    STATE.ivyOpen = true;
+    STATE.ivyIndex = 0;
+    modal.classList.add('open');
+    setEvilState('M-X', true);
+    input.value = prefill || '';
+    renderIvyResults(input.value);
+    setTimeout(() => input.focus(), 10);
+  };
+
+  window.sistineOpenModal = function (modalId) {
+    window.sistineCloseModals();
+    const el = document.getElementById(modalId);
+    if (!el) return;
+    el.classList.add('open');
+    if (modalId === 'formulaModal') STATE.formula.modalOpen = true;
+    setEvilState('VIEW', true);
+  };
+
+  window.sistineCloseModals = function () {
+    STATE.ivyOpen = false;
+    STATE.formula.modalOpen = false;
+    document.querySelectorAll('.posframe-backdrop.open').forEach((el) => {
+      el.classList.remove('open');
+    });
+    setEvilState('NORMAL', false);
+  };
+
+  function initModalsAndKeyboard() {
+    const ivyInput = document.getElementById('ivyInput');
+    if (ivyInput) {
+      ivyInput.addEventListener('input', () => {
+        STATE.ivyIndex = 0;
+        renderIvyResults(ivyInput.value);
+      });
+      ivyInput.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || (e.ctrlKey && e.key === 'n')) {
+          e.preventDefault();
+          if (STATE.ivyItems.length) {
+            STATE.ivyIndex = (STATE.ivyIndex + 1) % STATE.ivyItems.length;
+            renderIvyResults(ivyInput.value);
+          }
+        } else if (e.key === 'ArrowUp' || (e.ctrlKey && e.key === 'p')) {
+          e.preventDefault();
+          if (STATE.ivyItems.length) {
+            STATE.ivyIndex = (STATE.ivyIndex - 1 + STATE.ivyItems.length) % STATE.ivyItems.length;
+            renderIvyResults(ivyInput.value);
+          }
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          const chosen = STATE.ivyItems[STATE.ivyIndex];
+          window.sistineCloseModals();
+          if (chosen && chosen.run) chosen.run();
+        } else if (e.key === 'Escape' || (e.ctrlKey && e.key === 'g')) {
+          e.preventDefault();
+          window.sistineCloseModals();
+          echoMessage('Quit (<span class="echo-hi">C-g</span>)');
+        }
+      });
+    }
+
+    document.querySelectorAll('.posframe-backdrop').forEach((bd) => {
+      bd.addEventListener('click', (e) => {
+        if (e.target === bd) window.sistineCloseModals();
+      });
+    });
+
+    // Global Emacs + Evil Normal State Keybindings
+    window.addEventListener('keydown', (e) => {
+      // Ctrl+K or Alt+X opens smex / ivy-posframe anywhere
+      if (((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') || (e.altKey && e.key.toLowerCase() === 'x')) {
+        e.preventDefault();
+        if (STATE.ivyOpen) window.sistineCloseModals();
+        else window.sistineOpenIvy('');
+        return;
+      }
+
+      if (e.key === 'Escape') {
+        const anyOpen = document.querySelector('.posframe-backdrop.open');
+        if (anyOpen) {
+          e.preventDefault();
+          window.sistineCloseModals();
+          echoMessage('Quit');
+          return;
+        }
+        if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+          document.activeElement.blur();
+        }
+        // Tribute to Sistine's .emacs: (define-key evil-normal-state-map (kbd "<escape>") (lambda () (interactive) (save-some-buffers t)))
+        echoMessage('(No changes need to be saved) — <span class="echo-ok">evil-normal-state</span>', '<escape>');
+        return;
+      }
+
+      if (document.querySelector('.posframe-backdrop.open')) return;
+      const tag = document.activeElement ? document.activeElement.tagName : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || (document.activeElement && document.activeElement.isContentEditable)) {
+        return;
+      }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      if (e.key === ':' || e.key === '/') {
+        e.preventDefault();
+        window.sistineOpenIvy('');
+      } else if (e.key === '?') {
+        e.preventDefault();
+        window.sistineOpenModal('helpModal');
+      } else if (e.key === 'r') {
+        e.preventDefault();
+        window.sistineRandomPost();
+      } else if (e.key === 'z') {
+        e.preventDefault();
+        window.sistineToggleSidebar();
+      } else if (e.key === 'j') {
+        if (PAGE_KIND === 'post') {
+          window.scrollBy({ top: 110, behavior: 'smooth' });
+        } else {
+          const rows = Array.from(document.querySelectorAll('.post-buffer-row')).filter(
+            (r) => r.style.display !== 'none'
+          );
+          if (rows.length) {
+            STATE.activeLine = Math.min(rows.length - 1, STATE.activeLine + 1);
+            updatePostRelativeLinums();
+            rows[STATE.activeLine].scrollIntoView({ block: 'nearest' });
+          }
+        }
+      } else if (e.key === 'k') {
+        if (PAGE_KIND === 'post') {
+          window.scrollBy({ top: -110, behavior: 'smooth' });
+        } else {
+          const rows = Array.from(document.querySelectorAll('.post-buffer-row')).filter(
+            (r) => r.style.display !== 'none'
+          );
+          if (rows.length) {
+            STATE.activeLine = Math.max(0, STATE.activeLine - 1);
+            updatePostRelativeLinums();
+            rows[STATE.activeLine].scrollIntoView({ block: 'nearest' });
+          }
+        }
+      } else if (e.key === 'Enter' || e.key === 'o') {
+        if (PAGE_KIND !== 'post') {
+          const rows = Array.from(document.querySelectorAll('.post-buffer-row')).filter(
+            (r) => r.style.display !== 'none'
+          );
+          const cur = rows[STATE.activeLine];
+          if (cur && cur.href) window.location.href = cur.href;
+        }
+      } else if (e.key === 'G') {
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+        echoMessage('End of buffer', 'G');
+      } else if (e.key === 'g') {
+        const now = Date.now();
+        if (now - STATE.lastGTime < 450) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          STATE.activeLine = 0;
+          updatePostRelativeLinums();
+          echoMessage('Beginning of buffer', 'gg');
+          STATE.lastGTime = 0;
+        } else {
+          STATE.lastGTime = now;
+          echoMessage('g-', 'g');
+        }
+      } else if (e.key === '[' && PAGE_KIND === 'post' && STATE.olderPost) {
+        window.location.href = resolvePostHref(STATE.olderPost.postUrl);
+      } else if (e.key === ']' && PAGE_KIND === 'post' && STATE.newerPost) {
+        window.location.href = resolvePostHref(STATE.newerPost.postUrl);
+      }
+    });
+  }
+
+  function initModelineClock() {
+    const el = document.getElementById('mlClock');
+    if (!el) return;
+    const update = () => {
+      const d = new Date();
+      el.textContent =
+        String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    };
+    update();
+    setInterval(update, 15000);
+  }
+
+  /* ------------------------------------------------------------------------
+     Boot
+     ------------------------------------------------------------------------ */
+  document.addEventListener('DOMContentLoaded', () => {
+    const curTheme = document.documentElement.getAttribute('data-color-mode') || 'dark';
+    const themeLbl = document.getElementById('themeLabelSpan');
+    if (themeLbl) themeLbl.textContent = curTheme === 'light' ? 'Paper' : 'Darker';
+
+    applyFrameModes();
+    initFormula3D();
+    initJudgeButton();
+    initListToolbarControls();
+    initPostArticleFeatures();
+    initModalsAndKeyboard();
+    initModelineClock();
+    loadBlogMetadata();
+  });
+})();

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block page_kind %}tag{% endblock %}
+{% block tab_tag_active %}active{% endblock %}
+{% block modeline_buffer %}*dired: ~/blog/tags*{% endblock %}
+{% block modeline_modes %}(Dired Orderless Smex Evil){% endblock %}
+
+{% block head %}
+<meta name="description" content="{{ blogBase['title'] }} — Tags &amp; Archive Search" />
+<title>Tags &amp; Archive — {{ blogBase['title'] }}</title>
+{% endblock %}
+
+{% block content %}
+<section class="org-preamble" style="padding-bottom:14px;">
+  <div class="org-meta-lines" style="margin-bottom:0;">
+    <div><span class="org-kw">#+BUFFER:</span> <span class="org-val-hi">*dired: ~/blog/tags*</span></div>
+    <div><span class="org-kw">#+HINT:</span> <span class="org-val">点击任意算法标签或输入关键词，实时检索全站题解与学习笔记</span> <span id="activeFilterBadge" style="color:var(--gd-green);margin-left:6px;"></span></div>
+  </div>
+</section>
+
+<div class="tag-cloud-wrap" id="tagChipCloud" aria-label="Tag Filter Chips"></div>
+
+<div class="buffer-toolbar">
+  <div class="isearch-box">
+    <span class="isearch-prompt">M-x grep:</span>
+    <input type="search" class="isearch-input" id="isearchInput" placeholder="输入题目号、算法关键词（如 ARC / Nachia / 换根 / 线段树 / OCaml）..." aria-label="Search archive" />
+    <button type="button" class="isearch-clear" id="isearchClear">Reset</button>
+  </div>
+  <div class="toolbar-actions">
+    <button type="button" class="mini-btn" id="btnCycleSort">Sort: Date</button>
+    <button type="button" class="mini-btn" onclick="window.sistineRandomPost()">&#127922; Random</button>
+  </div>
+</div>
+
+<nav class="post-buffer-list" id="postBufferList" aria-label="Filtered Posts"></nav>
+{% endblock %}
