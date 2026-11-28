@@ -545,8 +545,8 @@ let is_bst : ('a * 'b) tree -> bool = fun xs ->
       <button type="button" class="tab-action-btn hide-mobile" onclick="window.sistineToggleSidebar()" id="btnTopZen" title="Toggle sidebar window (C-x 1 / z)">
         <span>C-x 1</span>
       </button>
-      <button type="button" class="tab-action-btn" onclick="(function(){var c=document.documentElement.getAttribute('data-color-mode')==='dark'?'light':'dark';localStorage.setItem('sistine_theme_v2',c);window.sistineToggleTheme();})()" id="btnTopTheme" title="Switch Gruber Darker / Gruber Paper">
-        <span id="themeLabelSpan">Darker</span>
+      <button type="button" class="tab-action-btn" onclick="(function(){var c=document.documentElement.getAttribute('data-color-mode')==='dark'?'light':'dark';localStorage.setItem('sistine_theme_v2',c);window.sistineToggleTheme();})()" id="btnTopTheme" title="Switch Monokai / Paper">
+        <span id="themeLabelSpan">Monokai</span>
       </button>
       <a href="../rss.xml" target="_blank" rel="noopener" class="tab-action-btn hide-mobile" id="buttonRSS" title="RSS Feed">
         <span>RSS</span>
@@ -568,11 +568,11 @@ let is_bst : ('a * 'b) tree -> bool = fun xs ->
       <section class="sidebar-buffer-section profile-hero-box">
         <div class="buffer-section-header">
           <span class="buffer-section-title">*whoami.el*</span>
-          <span>gruber-darker</span>
+          <span>monokai</span>
         </div>
         <div class="profile-identity-row">
           <a href="../index.html" title="Home">
-            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="profile-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%23101010%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffdd33%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
+            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="profile-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%231e1f1c%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23e6db74%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
           </a>
           <div class="profile-title-wrap">
             <a href="../index.html" class="site-title-link">
@@ -584,7 +584,7 @@ let is_bst : ('a * 'b) tree -> bool = fun xs ->
         <div class="elisp-bio">
           <div>;; QQ3034019410——Atcoder:SistineFibel</div>
           <div>(<span class="el-kw">setq</span> major-interests '(<span class="el-sym">ICPC</span> <span class="el-sym">DP</span> <span class="el-sym">C++20</span> <span class="el-sym">OCaml</span>))</div>
-          <div>(<span class="el-kw">rc/require-theme</span> '<span class="el-str">gruber-darker</span>)</div>
+          <div>(<span class="el-kw">load-theme</span> '<span class="el-str">monokai</span> <span class="mk-bool">t</span>)</div>
         </div>
 
         <nav class="profile-links-row" aria-label="External & Quick Links">
@@ -687,238 +687,238 @@ let is_bst : ('a * 'b) tree -> bool = fun xs ->
       </div>
     </header>
 
-    <div class="markdown-body" id="postBody"><div class="highlight highlight-source-ocaml" data-emacs-mode="tuareg-mode • OCaml"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">let</span> <span class="gd-fn">l1</span> = [1; 2; 3; 4; 5]
-<span class="gd-kw">let</span> <span class="gd-fn">l2</span> = 1 :: 2 :: 3 :: 4 :: 5 :: []
-<span class="gd-kw">let</span> <span class="gd-fn">l3</span> = [1] @ [2; 3; 4] @ [5]
+    <div class="markdown-body" id="postBody"><div class="highlight highlight-source-ocaml" data-emacs-mode="tuareg-mode • OCaml"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-kw">let</span> <span class="mk-fn">l1</span> = [<span class="mk-num">1</span>; <span class="mk-num">2</span>; <span class="mk-num">3</span>; <span class="mk-num">4</span>; <span class="mk-num">5</span>]
+<span class="mk-kw">let</span> <span class="mk-fn">l2</span> = <span class="mk-num">1</span> :: <span class="mk-num">2</span> :: <span class="mk-num">3</span> :: <span class="mk-num">4</span> :: <span class="mk-num">5</span> :: []
+<span class="mk-kw">let</span> <span class="mk-fn">l3</span> = [<span class="mk-num">1</span>] @ [<span class="mk-num">2</span>; <span class="mk-num">3</span>; <span class="mk-num">4</span>] @ [<span class="mk-num">5</span>]
 
-<span class="gd-kw">let</span> <span class="gd-kw">rec</span> <span class="gd-fn">product</span> (xs : <span class="gd-ty">&#x27;a</span> <span class="gd-ty">list</span>) : <span class="gd-ty">int</span> = 
-  <span class="gd-kw">match</span> xs <span class="gd-kw">with</span>
-  | [] -&gt; 1
+<span class="mk-kw">let</span> <span class="mk-kw">rec</span> <span class="mk-fn">product</span> (xs : <span class="mk-ty">&#x27;a</span> <span class="mk-ty">list</span>) : <span class="mk-ty">int</span> = 
+  <span class="mk-kw">match</span> xs <span class="mk-kw">with</span>
+  | [] -&gt; <span class="mk-num">1</span>
   | h :: t -&gt; h * product t
 
-<span class="gd-kw">let</span> <span class="gd-kw">rec</span> <span class="gd-fn">concat</span> (xs : <span class="gd-ty">string</span> <span class="gd-ty">list</span>) : <span class="gd-ty">string</span> = 
-  <span class="gd-kw">match</span> xs <span class="gd-kw">with</span>
-  | [] -&gt; <span class="gd-str">&quot;&quot;</span>
+<span class="mk-kw">let</span> <span class="mk-kw">rec</span> <span class="mk-fn">concat</span> (xs : <span class="mk-ty">string</span> <span class="mk-ty">list</span>) : <span class="mk-ty">string</span> = 
+  <span class="mk-kw">match</span> xs <span class="mk-kw">with</span>
+  | [] -&gt; <span class="mk-str">&quot;&quot;</span>
   | h :: t -&gt; h ^ concat t
 
-<span class="gd-cmt">(* patten match *)</span>
+<span class="mk-cmt">(* patten match *)</span>
 
-<span class="gd-kw">let</span> <span class="gd-kw">rec</span> <span class="gd-fn">pat1</span> = <span class="gd-kw">function</span>
-| [] -&gt; <span class="gd-kw">false</span>
-| h :: _ -&gt; h = <span class="gd-str">&quot;bigred&quot;</span>
+<span class="mk-kw">let</span> <span class="mk-kw">rec</span> <span class="mk-fn">pat1</span> = <span class="mk-kw">function</span>
+| [] -&gt; <span class="mk-bool">false</span>
+| h :: _ -&gt; h = <span class="mk-str">&quot;bigred&quot;</span>
 
-<span class="gd-kw">let</span> <span class="gd-fn">pat2</span> = <span class="gd-kw">function</span>
-| _ :: _ :: [] | _ :: _ :: _ :: _ :: [] -&gt; <span class="gd-kw">true</span>
-| _ -&gt; <span class="gd-kw">false</span>
+<span class="mk-kw">let</span> <span class="mk-fn">pat2</span> = <span class="mk-kw">function</span>
+| _ :: _ :: [] | _ :: _ :: _ :: _ :: [] -&gt; <span class="mk-bool">true</span>
+| _ -&gt; <span class="mk-bool">false</span>
 
-<span class="gd-kw">let</span> <span class="gd-fn">pat3</span> = <span class="gd-kw">function</span>
+<span class="mk-kw">let</span> <span class="mk-fn">pat3</span> = <span class="mk-kw">function</span>
 | x :: y :: [] -&gt; x = y
-| _ -&gt; <span class="gd-kw">false</span>
+| _ -&gt; <span class="mk-bool">false</span>
 
-<span class="gd-cmt">(* library *)</span>
+<span class="mk-cmt">(* library *)</span>
 
-<span class="gd-kw">let</span> <span class="gd-fn">fiveth</span> (xs : <span class="gd-ty">int</span> <span class="gd-ty">list</span>) : <span class="gd-ty">int</span> = 
-  <span class="gd-kw">if</span> <span class="gd-ty">List</span>.length xs &gt;= 5 <span class="gd-kw">then</span> <span class="gd-ty">List</span>.nth xs 4 <span class="gd-kw">else</span> 0
+<span class="mk-kw">let</span> <span class="mk-fn">fiveth</span> (xs : <span class="mk-ty">int</span> <span class="mk-ty">list</span>) : <span class="mk-ty">int</span> = 
+  <span class="mk-kw">if</span> <span class="mk-ns">List</span>.<span class="mk-fn">length</span> xs &gt;= <span class="mk-num">5</span> <span class="mk-kw">then</span> <span class="mk-ns">List</span>.<span class="mk-fn">nth</span> xs <span class="mk-num">4</span> <span class="mk-kw">else</span> <span class="mk-num">0</span>
 
-<span class="gd-kw">let</span> <span class="gd-fn">downlist</span> (xs : <span class="gd-ty">int</span> <span class="gd-ty">list</span>) : <span class="gd-ty">int</span> <span class="gd-ty">list</span> = 
-  <span class="gd-ty">List</span>.sort <span class="gd-ty">Stdlib</span>.compare xs |&gt; <span class="gd-ty">List</span>.rev 
+<span class="mk-kw">let</span> <span class="mk-fn">downlist</span> (xs : <span class="mk-ty">int</span> <span class="mk-ty">list</span>) : <span class="mk-ty">int</span> <span class="mk-ty">list</span> = 
+  <span class="mk-ns">List</span>.<span class="mk-fn">sort</span> <span class="mk-ns">Stdlib</span>.<span class="mk-fn">compare</span> xs |&gt; <span class="mk-ns">List</span>.<span class="mk-fn">rev</span> 
 
-<span class="gd-cmt">(* library puzzle *)</span>
+<span class="mk-cmt">(* library puzzle *)</span>
 
-<span class="gd-kw">let</span> <span class="gd-fn">lastele</span> xs = 
-  <span class="gd-ty">List</span>.nth (<span class="gd-ty">List</span>.rev xs) 0 
+<span class="mk-kw">let</span> <span class="mk-fn">lastele</span> xs = 
+  <span class="mk-ns">List</span>.<span class="mk-fn">nth</span> (<span class="mk-ns">List</span>.<span class="mk-fn">rev</span> xs) <span class="mk-num">0</span> 
 
-<span class="gd-kw">let</span> <span class="gd-fn">haszero</span> (xs : <span class="gd-ty">int</span> <span class="gd-ty">list</span>) =
-  <span class="gd-ty">List</span>.exists (<span class="gd-kw">fun</span> x -&gt; x = 0) xs
+<span class="mk-kw">let</span> <span class="mk-fn">haszero</span> (xs : <span class="mk-ty">int</span> <span class="mk-ty">list</span>) =
+  <span class="mk-ns">List</span>.<span class="mk-fn">exists</span> (<span class="mk-kw">fun</span> x -&gt; x = <span class="mk-num">0</span>) xs
 
-<span class="gd-cmt">(* take drop *)</span>
+<span class="mk-cmt">(* take drop *)</span>
 
-<span class="gd-kw">let</span> <span class="gd-kw">rec</span> <span class="gd-fn">take</span> n xs : <span class="gd-ty">int</span> <span class="gd-ty">list</span> =
-  <span class="gd-kw">match</span> n <span class="gd-kw">with</span> 
-  | 0 -&gt; []
-  | _ -&gt; <span class="gd-kw">begin</span>
-      <span class="gd-kw">match</span> xs <span class="gd-kw">with</span> 
+<span class="mk-kw">let</span> <span class="mk-kw">rec</span> <span class="mk-fn">take</span> n xs : <span class="mk-ty">int</span> <span class="mk-ty">list</span> =
+  <span class="mk-kw">match</span> n <span class="mk-kw">with</span> 
+  | <span class="mk-num">0</span> -&gt; []
+  | _ -&gt; <span class="mk-kw">begin</span>
+      <span class="mk-kw">match</span> xs <span class="mk-kw">with</span> 
       | [] -&gt; []
-      | h :: t -&gt; h :: take (n - 1) t
-    <span class="gd-kw">end</span>
+      | h :: t -&gt; h :: take (n - <span class="mk-num">1</span>) t
+    <span class="mk-kw">end</span>
 
-<span class="gd-kw">let</span> <span class="gd-kw">rec</span> <span class="gd-fn">drop</span> n xs : <span class="gd-ty">int</span> <span class="gd-ty">list</span> =
-  <span class="gd-kw">match</span> n <span class="gd-kw">with</span> 
-  | 0 -&gt; xs
-  | _ -&gt; <span class="gd-kw">begin</span>
-      <span class="gd-kw">match</span> xs <span class="gd-kw">with</span> 
+<span class="mk-kw">let</span> <span class="mk-kw">rec</span> <span class="mk-fn">drop</span> n xs : <span class="mk-ty">int</span> <span class="mk-ty">list</span> =
+  <span class="mk-kw">match</span> n <span class="mk-kw">with</span> 
+  | <span class="mk-num">0</span> -&gt; xs
+  | _ -&gt; <span class="mk-kw">begin</span>
+      <span class="mk-kw">match</span> xs <span class="mk-kw">with</span> 
       | [] -&gt; []
-      | h :: t -&gt; drop (n - 1) t
-    <span class="gd-kw">end</span>
+      | h :: t -&gt; drop (n - <span class="mk-num">1</span>) t
+    <span class="mk-kw">end</span>
 
-<span class="gd-cmt">(* unimodal *)</span>
+<span class="mk-cmt">(* unimodal *)</span>
 
-<span class="gd-kw">let</span> <span class="gd-kw">rec</span> <span class="gd-fn">is_dec</span> (xs : <span class="gd-ty">int</span> <span class="gd-ty">list</span>) : <span class="gd-ty">bool</span> =
-  <span class="gd-kw">match</span> xs <span class="gd-kw">with</span>
-  | [] | [_] -&gt; <span class="gd-kw">true</span>
-  | h1 :: (h2 :: t1 <span class="gd-kw">as</span> t) -&gt; h1 &gt;= h2 &amp;&amp; is_dec t
+<span class="mk-kw">let</span> <span class="mk-kw">rec</span> <span class="mk-fn">is_dec</span> (xs : <span class="mk-ty">int</span> <span class="mk-ty">list</span>) : <span class="mk-ty">bool</span> =
+  <span class="mk-kw">match</span> xs <span class="mk-kw">with</span>
+  | [] | [_] -&gt; <span class="mk-bool">true</span>
+  | h1 :: (h2 :: t1 <span class="mk-kw">as</span> t) -&gt; h1 &gt;= h2 &amp;&amp; is_dec t
 
-<span class="gd-kw">let</span> <span class="gd-kw">rec</span> <span class="gd-fn">is_inc_dec</span> = <span class="gd-kw">function</span>
-  | [] | [_] -&gt; <span class="gd-kw">true</span>
-  | a :: (b :: t) <span class="gd-kw">as</span> t1 -&gt; 
-    <span class="gd-kw">if</span> a &lt;= b <span class="gd-kw">then</span> is_inc_dec t <span class="gd-kw">else</span> is_dec t1  
+<span class="mk-kw">let</span> <span class="mk-kw">rec</span> <span class="mk-fn">is_inc_dec</span> = <span class="mk-kw">function</span>
+  | [] | [_] -&gt; <span class="mk-bool">true</span>
+  | a :: (b :: t) <span class="mk-kw">as</span> t1 -&gt; 
+    <span class="mk-kw">if</span> a &lt;= b <span class="mk-kw">then</span> is_inc_dec t <span class="mk-kw">else</span> is_dec t1  
 
-<span class="gd-kw">let</span> <span class="gd-fn">is_unimodal</span> xs = is_inc_dec xs
+<span class="mk-kw">let</span> <span class="mk-fn">is_unimodal</span> xs = is_inc_dec xs
 
-<span class="gd-cmt">(* powerset *)</span>
+<span class="mk-cmt">(* powerset *)</span>
 
-<span class="gd-kw">let</span> <span class="gd-kw">rec</span> <span class="gd-fn">powerset</span> (xs : <span class="gd-ty">int</span> <span class="gd-ty">list</span>) : <span class="gd-ty">int</span> <span class="gd-ty">list</span> <span class="gd-ty">list</span> = 
-  <span class="gd-kw">let</span> <span class="gd-fn">ss</span> = <span class="gd-ty">List</span>.sort <span class="gd-ty">Stdlib</span>.compare xs <span class="gd-kw">in</span>
-  <span class="gd-kw">match</span> ss <span class="gd-kw">with</span>
+<span class="mk-kw">let</span> <span class="mk-kw">rec</span> <span class="mk-fn">powerset</span> (xs : <span class="mk-ty">int</span> <span class="mk-ty">list</span>) : <span class="mk-ty">int</span> <span class="mk-ty">list</span> <span class="mk-ty">list</span> = 
+  <span class="mk-kw">let</span> <span class="mk-fn">ss</span> = <span class="mk-ns">List</span>.<span class="mk-fn">sort</span> <span class="mk-ns">Stdlib</span>.<span class="mk-fn">compare</span> xs <span class="mk-kw">in</span>
+  <span class="mk-kw">match</span> ss <span class="mk-kw">with</span>
   | [] -&gt; [[]]
-  | h :: t -&gt; <span class="gd-kw">let</span> <span class="gd-fn">p</span> = powerset t <span class="gd-kw">in</span> 
-    <span class="gd-ty">List</span>.map (<span class="gd-ty">List</span>.cons h) p @ p 
+  | h :: t -&gt; <span class="mk-kw">let</span> <span class="mk-fn">p</span> = powerset t <span class="mk-kw">in</span> 
+    <span class="mk-ns">List</span>.<span class="mk-fn">map</span> (<span class="mk-ns">List</span>.<span class="mk-fn">cons</span> h) p @ p 
 
-<span class="gd-cmt">(* print int list rec *)</span>
-<span class="gd-kw">let</span> <span class="gd-kw">rec</span> <span class="gd-fn">print_int_list</span> (xs : <span class="gd-ty">int</span> <span class="gd-ty">list</span>) : <span class="gd-ty">unit</span> = 
-  <span class="gd-kw">match</span> xs <span class="gd-kw">with</span> 
+<span class="mk-cmt">(* print int list rec *)</span>
+<span class="mk-kw">let</span> <span class="mk-kw">rec</span> <span class="mk-fn">print_int_list</span> (xs : <span class="mk-ty">int</span> <span class="mk-ty">list</span>) : <span class="mk-ty">unit</span> = 
+  <span class="mk-kw">match</span> xs <span class="mk-kw">with</span> 
   | [] -&gt; ()
   | h :: t -&gt; print_endline @@ string_of_int h; print_int_list t
 
-<span class="gd-cmt">(* print int list iter *)</span>
+<span class="mk-cmt">(* print int list iter *)</span>
 
-<span class="gd-kw">let</span> <span class="gd-fn">print_int_list</span>&#x27; xs =
-  <span class="gd-ty">List</span>.iter (<span class="gd-kw">fun</span> x -&gt; print_endline @@ string_of_int x) xs
+<span class="mk-kw">let</span> <span class="mk-fn">print_int_list</span>&#x27; xs =
+  <span class="mk-ns">List</span>.<span class="mk-fn">iter</span> (<span class="mk-kw">fun</span> x -&gt; print_endline @@ string_of_int x) xs
 
-<span class="gd-cmt">(* student *)</span>
+<span class="mk-cmt">(* student *)</span>
 
-<span class="gd-kw">type</span> student = {first_name : <span class="gd-ty">string</span>; last_name : <span class="gd-ty">string</span>; gpa : <span class="gd-ty">float</span>}
+<span class="mk-kw">type</span> student = {first_name : <span class="mk-ty">string</span>; last_name : <span class="mk-ty">string</span>; gpa : <span class="mk-ty">float</span>}
 
-<span class="gd-kw">let</span> <span class="gd-fn">a1</span> : student = {first_name = <span class="gd-str">&quot;Line&quot;</span>; last_name = <span class="gd-str">&quot;BuBu&quot;</span>; gpa = 3.1}
+<span class="mk-kw">let</span> <span class="mk-fn">a1</span> : student = {first_name = <span class="mk-str">&quot;Line&quot;</span>; last_name = <span class="mk-str">&quot;BuBu&quot;</span>; gpa = <span class="mk-num">3.1</span>}
 
-<span class="gd-kw">let</span> <span class="gd-fn">student_name</span> stu = 
-  (stu.first_name, stu.last_name)
+<span class="mk-kw">let</span> <span class="mk-fn">student_name</span> stu = 
+  (stu.<span class="mk-fn">first_name</span>, stu.<span class="mk-fn">last_name</span>)
 
-<span class="gd-kw">let</span> <span class="gd-fn">student_create</span> f l g : student = 
+<span class="mk-kw">let</span> <span class="mk-fn">student_create</span> f l g : student = 
   {first_name = f; last_name = l; gpa = g}
 
-<span class="gd-cmt">(* pokerecord *)</span>
+<span class="mk-cmt">(* pokerecord *)</span>
 
-<span class="gd-kw">type</span> poketype = <span class="gd-ty">Normal</span> | <span class="gd-ty">Fire</span> | <span class="gd-ty">Water</span>
-<span class="gd-kw">type</span> pokemen = {name : <span class="gd-ty">string</span>; hp : <span class="gd-ty">int</span>; ptype : poketype}
+<span class="mk-kw">type</span> poketype = <span class="mk-ns">Normal</span> | <span class="mk-ns">Fire</span> | <span class="mk-ns">Water</span>
+<span class="mk-kw">type</span> pokemen = {name : <span class="mk-ty">string</span>; hp : <span class="mk-ty">int</span>; ptype : poketype}
 
-<span class="gd-kw">let</span> <span class="gd-fn">charizard</span> = {name = <span class="gd-str">&quot;charizard&quot;</span>; hp = 78; ptype = <span class="gd-ty">Fire</span>}
-<span class="gd-kw">let</span> <span class="gd-fn">squirtle</span> = {name = <span class="gd-str">&quot;squirtle&quot;</span>; hp = 44; ptype = <span class="gd-ty">Water</span>}
+<span class="mk-kw">let</span> <span class="mk-fn">charizard</span> = {name = <span class="mk-str">&quot;charizard&quot;</span>; hp = <span class="mk-num">78</span>; ptype = <span class="mk-ns">Fire</span>}
+<span class="mk-kw">let</span> <span class="mk-fn">squirtle</span> = {name = <span class="mk-str">&quot;squirtle&quot;</span>; hp = <span class="mk-num">44</span>; ptype = <span class="mk-ns">Water</span>}
 
-<span class="gd-cmt">(* safe hd and tl *)</span>
+<span class="mk-cmt">(* safe hd and tl *)</span>
 
-<span class="gd-kw">let</span> <span class="gd-fn">safe_hd</span> = <span class="gd-kw">function</span>
-  | [] -&gt; <span class="gd-ty">None</span>
-  | h :: _ -&gt; <span class="gd-ty">Some</span> h 
+<span class="mk-kw">let</span> <span class="mk-fn">safe_hd</span> = <span class="mk-kw">function</span>
+  | [] -&gt; <span class="mk-ns">None</span>
+  | h :: _ -&gt; <span class="mk-ns">Some</span> h 
 
-<span class="gd-kw">let</span> <span class="gd-kw">rec</span> <span class="gd-fn">safe_tl</span> = <span class="gd-kw">function</span>
-  | [] -&gt; <span class="gd-ty">None</span>
-  | _ :: t -&gt; <span class="gd-kw">match</span> t <span class="gd-kw">with</span> 
-    | [] -&gt; failwith <span class="gd-str">&quot;can&#x27;t be trigged&quot;</span> 
-    | h :: [] -&gt; <span class="gd-ty">Some</span> h
+<span class="mk-kw">let</span> <span class="mk-kw">rec</span> <span class="mk-fn">safe_tl</span> = <span class="mk-kw">function</span>
+  | [] -&gt; <span class="mk-ns">None</span>
+  | _ :: t -&gt; <span class="mk-kw">match</span> t <span class="mk-kw">with</span> 
+    | [] -&gt; failwith <span class="mk-str">&quot;can&#x27;t be trigged&quot;</span> 
+    | h :: [] -&gt; <span class="mk-ns">Some</span> h
     | _ -&gt; safe_tl t
 
-<span class="gd-cmt">(* pokefun *)</span>
+<span class="mk-cmt">(* pokefun *)</span>
 
-<span class="gd-kw">let</span> <span class="gd-kw">rec</span> <span class="gd-fn">max_hp</span> (xs : pokemen <span class="gd-ty">list</span>) : pokemen <span class="gd-ty">option</span> = 
-  <span class="gd-kw">match</span> xs <span class="gd-kw">with</span> 
-  | [] -&gt; <span class="gd-ty">None</span>
-  | h :: t -&gt; <span class="gd-kw">match</span> max_hp t <span class="gd-kw">with</span>
-    | <span class="gd-ty">None</span> -&gt; <span class="gd-ty">Some</span> h
-    | <span class="gd-ty">Some</span> h1 -&gt; <span class="gd-ty">Some</span> (<span class="gd-kw">if</span> h1.hp &gt;= h.hp <span class="gd-kw">then</span> h1 <span class="gd-kw">else</span> h)
+<span class="mk-kw">let</span> <span class="mk-kw">rec</span> <span class="mk-fn">max_hp</span> (xs : pokemen <span class="mk-ty">list</span>) : pokemen <span class="mk-ty">option</span> = 
+  <span class="mk-kw">match</span> xs <span class="mk-kw">with</span> 
+  | [] -&gt; <span class="mk-ns">None</span>
+  | h :: t -&gt; <span class="mk-kw">match</span> max_hp t <span class="mk-kw">with</span>
+    | <span class="mk-ns">None</span> -&gt; <span class="mk-ns">Some</span> h
+    | <span class="mk-ns">Some</span> h1 -&gt; <span class="mk-ns">Some</span> (<span class="mk-kw">if</span> h1.<span class="mk-fn">hp</span> &gt;= h.<span class="mk-fn">hp</span> <span class="mk-kw">then</span> h1 <span class="mk-kw">else</span> h)
 
-<span class="gd-cmt">(* date before *)</span>
+<span class="mk-cmt">(* date before *)</span>
 
-<span class="gd-kw">type</span> date = <span class="gd-ty">int</span> * <span class="gd-ty">int</span> * <span class="gd-ty">int</span>
-<span class="gd-kw">let</span> <span class="gd-fn">is_before</span> (x : date) (y : date) : <span class="gd-ty">bool</span> = 
-  <span class="gd-kw">let</span> (x1,x2,x3) = x <span class="gd-kw">in</span> 
-  <span class="gd-kw">let</span> (y1,y2,y3) = y <span class="gd-kw">in</span> 
+<span class="mk-kw">type</span> date = <span class="mk-ty">int</span> * <span class="mk-ty">int</span> * <span class="mk-ty">int</span>
+<span class="mk-kw">let</span> <span class="mk-fn">is_before</span> (x : date) (y : date) : <span class="mk-ty">bool</span> = 
+  <span class="mk-kw">let</span> (x1,x2,x3) = x <span class="mk-kw">in</span> 
+  <span class="mk-kw">let</span> (y1,y2,y3) = y <span class="mk-kw">in</span> 
   x1 &lt; y1 || (x1 = y1 &amp;&amp; x2 &lt; y2) || (x1 = y1 &amp;&amp; x2 = y2 &amp;&amp; x3 &lt; y3) 
 
 
-<span class="gd-cmt">(* earliest date *)</span>
+<span class="mk-cmt">(* earliest date *)</span>
 
-<span class="gd-kw">let</span> <span class="gd-kw">rec</span> <span class="gd-fn">earliest</span> (xs : date <span class="gd-ty">list</span>) : date <span class="gd-ty">option</span> = 
-  <span class="gd-kw">match</span> xs <span class="gd-kw">with</span> 
-  | [] -&gt; <span class="gd-ty">None</span>
-  | h :: t -&gt; <span class="gd-kw">match</span> earliest t <span class="gd-kw">with</span>
-    | <span class="gd-ty">None</span> -&gt; <span class="gd-ty">Some</span> h
-    | <span class="gd-ty">Some</span> h1 -&gt; <span class="gd-ty">Some</span> (<span class="gd-kw">if</span> is_before h1 h <span class="gd-kw">then</span> h1 <span class="gd-kw">else</span> h)
+<span class="mk-kw">let</span> <span class="mk-kw">rec</span> <span class="mk-fn">earliest</span> (xs : date <span class="mk-ty">list</span>) : date <span class="mk-ty">option</span> = 
+  <span class="mk-kw">match</span> xs <span class="mk-kw">with</span> 
+  | [] -&gt; <span class="mk-ns">None</span>
+  | h :: t -&gt; <span class="mk-kw">match</span> earliest t <span class="mk-kw">with</span>
+    | <span class="mk-ns">None</span> -&gt; <span class="mk-ns">Some</span> h
+    | <span class="mk-ns">Some</span> h1 -&gt; <span class="mk-ns">Some</span> (<span class="mk-kw">if</span> is_before h1 h <span class="mk-kw">then</span> h1 <span class="mk-kw">else</span> h)
 
-<span class="gd-cmt">(* assoc list *)</span>
+<span class="mk-cmt">(* assoc list *)</span>
 
-<span class="gd-kw">let</span> <span class="gd-fn">insert</span> k v lst = (k, v) :: lst
-<span class="gd-kw">let</span> <span class="gd-kw">rec</span> <span class="gd-fn">lookup</span> k = <span class="gd-kw">function</span>
-| [] -&gt; <span class="gd-ty">None</span>
-| (k&#x27;, v) :: t -&gt; <span class="gd-kw">if</span> k = k&#x27; <span class="gd-kw">then</span> <span class="gd-ty">Some</span> v <span class="gd-kw">else</span> lookup k t
+<span class="mk-kw">let</span> <span class="mk-fn">insert</span> k v lst = (k, v) :: lst
+<span class="mk-kw">let</span> <span class="mk-kw">rec</span> <span class="mk-fn">lookup</span> k = <span class="mk-kw">function</span>
+| [] -&gt; <span class="mk-ns">None</span>
+| (k&#x27;, v) :: t -&gt; <span class="mk-kw">if</span> k = k&#x27; <span class="mk-kw">then</span> <span class="mk-ns">Some</span> v <span class="mk-kw">else</span> lookup k t
 
-<span class="gd-kw">let</span> <span class="gd-fn">mp</span> = insert 1 <span class="gd-str">&quot;one&quot;</span> (insert 2 <span class="gd-str">&quot;two&quot;</span> (insert 3 <span class="gd-str">&quot;three&quot;</span> []))
-<span class="gd-kw">let</span> <span class="gd-fn">ck2</span> = lookup 2 mp
-<span class="gd-kw">let</span> <span class="gd-fn">ck4</span> = lookup 4 mp
+<span class="mk-kw">let</span> <span class="mk-fn">mp</span> = insert <span class="mk-num">1</span> <span class="mk-str">&quot;one&quot;</span> (insert <span class="mk-num">2</span> <span class="mk-str">&quot;two&quot;</span> (insert <span class="mk-num">3</span> <span class="mk-str">&quot;three&quot;</span> []))
+<span class="mk-kw">let</span> <span class="mk-fn">ck2</span> = lookup <span class="mk-num">2</span> mp
+<span class="mk-kw">let</span> <span class="mk-fn">ck4</span> = lookup <span class="mk-num">4</span> mp
 
-<span class="gd-cmt">(* cards *)</span>
+<span class="mk-cmt">(* cards *)</span>
 
-<span class="gd-kw">type</span> suit = <span class="gd-ty">Hearts</span> | <span class="gd-ty">Spades</span> | <span class="gd-ty">Clubs</span> | <span class="gd-ty">Diamonds</span>
-<span class="gd-kw">type</span> rank = <span class="gd-ty">Number</span> <span class="gd-kw">of</span> <span class="gd-ty">int</span> | <span class="gd-ty">Ace</span> | <span class="gd-ty">Jack</span> | <span class="gd-ty">Queen</span> | <span class="gd-ty">King</span> 
-<span class="gd-kw">type</span> card = {suit : suit; rank : rank}
+<span class="mk-kw">type</span> suit = <span class="mk-ns">Hearts</span> | <span class="mk-ns">Spades</span> | <span class="mk-ns">Clubs</span> | <span class="mk-ns">Diamonds</span>
+<span class="mk-kw">type</span> rank = <span class="mk-ns">Number</span> <span class="mk-kw">of</span> <span class="mk-ty">int</span> | <span class="mk-ns">Ace</span> | <span class="mk-ns">Jack</span> | <span class="mk-ns">Queen</span> | <span class="mk-ns">King</span> 
+<span class="mk-kw">type</span> card = {suit : suit; rank : rank}
 
-<span class="gd-cmt">(* quadrant *)</span>
+<span class="mk-cmt">(* quadrant *)</span>
 
-<span class="gd-kw">type</span> quad = <span class="gd-ty">I</span> | <span class="gd-ty">II</span> | <span class="gd-ty">III</span> | <span class="gd-ty">IV</span> 
-<span class="gd-kw">type</span> sign = <span class="gd-ty">Neg</span> | <span class="gd-ty">Zero</span> | <span class="gd-ty">Pos</span> 
+<span class="mk-kw">type</span> quad = <span class="mk-ns">I</span> | <span class="mk-ns">II</span> | <span class="mk-ns">III</span> | <span class="mk-ns">IV</span> 
+<span class="mk-kw">type</span> sign = <span class="mk-ns">Neg</span> | <span class="mk-ns">Zero</span> | <span class="mk-ns">Pos</span> 
 
-<span class="gd-kw">let</span> <span class="gd-fn">sign</span> (x : <span class="gd-ty">int</span>) : sign = 
-  <span class="gd-kw">if</span> x = 0 <span class="gd-kw">then</span> <span class="gd-ty">Zero</span> <span class="gd-kw">else</span> <span class="gd-kw">if</span> x &gt; 0 <span class="gd-kw">then</span> <span class="gd-ty">Pos</span> <span class="gd-kw">else</span> <span class="gd-ty">Neg</span>
+<span class="mk-kw">let</span> <span class="mk-fn">sign</span> (x : <span class="mk-ty">int</span>) : sign = 
+  <span class="mk-kw">if</span> x = <span class="mk-num">0</span> <span class="mk-kw">then</span> <span class="mk-ns">Zero</span> <span class="mk-kw">else</span> <span class="mk-kw">if</span> x &gt; <span class="mk-num">0</span> <span class="mk-kw">then</span> <span class="mk-ns">Pos</span> <span class="mk-kw">else</span> <span class="mk-ns">Neg</span>
 
-<span class="gd-kw">let</span> <span class="gd-fn">quadrant</span> (point : <span class="gd-ty">int</span> * <span class="gd-ty">int</span>) : quad <span class="gd-ty">option</span> = 
-  <span class="gd-kw">let</span> (x, y) = point <span class="gd-kw">in</span> 
-  <span class="gd-kw">match</span> sign x, sign y <span class="gd-kw">with</span>
-  | <span class="gd-ty">Pos</span>, <span class="gd-ty">Pos</span> -&gt; <span class="gd-ty">Some</span> <span class="gd-ty">I</span> 
-  | <span class="gd-ty">Neg</span>, <span class="gd-ty">Pos</span> -&gt; <span class="gd-ty">Some</span> <span class="gd-ty">II</span> 
-  | <span class="gd-ty">Neg</span>, <span class="gd-ty">Neg</span> -&gt; <span class="gd-ty">Some</span> <span class="gd-ty">III</span> 
-  | <span class="gd-ty">Pos</span>, <span class="gd-ty">Neg</span> -&gt; <span class="gd-ty">Some</span> <span class="gd-ty">IV</span> 
-  | _ -&gt; <span class="gd-ty">None</span> 
+<span class="mk-kw">let</span> <span class="mk-fn">quadrant</span> (point : <span class="mk-ty">int</span> * <span class="mk-ty">int</span>) : quad <span class="mk-ty">option</span> = 
+  <span class="mk-kw">let</span> (x, y) = point <span class="mk-kw">in</span> 
+  <span class="mk-kw">match</span> sign x, sign y <span class="mk-kw">with</span>
+  | <span class="mk-ns">Pos</span>, <span class="mk-ns">Pos</span> -&gt; <span class="mk-ns">Some</span> <span class="mk-ns">I</span> 
+  | <span class="mk-ns">Neg</span>, <span class="mk-ns">Pos</span> -&gt; <span class="mk-ns">Some</span> <span class="mk-ns">II</span> 
+  | <span class="mk-ns">Neg</span>, <span class="mk-ns">Neg</span> -&gt; <span class="mk-ns">Some</span> <span class="mk-ns">III</span> 
+  | <span class="mk-ns">Pos</span>, <span class="mk-ns">Neg</span> -&gt; <span class="mk-ns">Some</span> <span class="mk-ns">IV</span> 
+  | _ -&gt; <span class="mk-ns">None</span> 
 
-<span class="gd-kw">let</span> <span class="gd-fn">quadrant_when</span> (point : <span class="gd-ty">int</span> * <span class="gd-ty">int</span>) : quad <span class="gd-ty">option</span> = 
-  <span class="gd-kw">let</span> (x, y) = point <span class="gd-kw">in</span>
-  <span class="gd-kw">match</span> x, y  <span class="gd-kw">with</span> 
-  | x, y <span class="gd-kw">when</span> x &gt; 0 &amp;&amp; y &gt; 0 -&gt; <span class="gd-ty">Some</span> <span class="gd-ty">I</span>
-  | x, y <span class="gd-kw">when</span> x &lt; 0 &amp;&amp; y &gt; 0 -&gt; <span class="gd-ty">Some</span> <span class="gd-ty">II</span> 
-  | x, y <span class="gd-kw">when</span> x &lt; 0 &amp;&amp; y &lt; 0 -&gt; <span class="gd-ty">Some</span> <span class="gd-ty">III</span> 
-  | x, y <span class="gd-kw">when</span> x &gt; 0 &amp;&amp; y &lt; 0 -&gt; <span class="gd-ty">Some</span> <span class="gd-ty">IV</span> 
-  | _ -&gt; <span class="gd-ty">None</span> 
+<span class="mk-kw">let</span> <span class="mk-fn">quadrant_when</span> (point : <span class="mk-ty">int</span> * <span class="mk-ty">int</span>) : quad <span class="mk-ty">option</span> = 
+  <span class="mk-kw">let</span> (x, y) = point <span class="mk-kw">in</span>
+  <span class="mk-kw">match</span> x, y  <span class="mk-kw">with</span> 
+  | x, y <span class="mk-kw">when</span> x &gt; <span class="mk-num">0</span> &amp;&amp; y &gt; <span class="mk-num">0</span> -&gt; <span class="mk-ns">Some</span> <span class="mk-ns">I</span>
+  | x, y <span class="mk-kw">when</span> x &lt; <span class="mk-num">0</span> &amp;&amp; y &gt; <span class="mk-num">0</span> -&gt; <span class="mk-ns">Some</span> <span class="mk-ns">II</span> 
+  | x, y <span class="mk-kw">when</span> x &lt; <span class="mk-num">0</span> &amp;&amp; y &lt; <span class="mk-num">0</span> -&gt; <span class="mk-ns">Some</span> <span class="mk-ns">III</span> 
+  | x, y <span class="mk-kw">when</span> x &gt; <span class="mk-num">0</span> &amp;&amp; y &lt; <span class="mk-num">0</span> -&gt; <span class="mk-ns">Some</span> <span class="mk-ns">IV</span> 
+  | _ -&gt; <span class="mk-ns">None</span> 
 
-<span class="gd-cmt">(* depth *)</span>
+<span class="mk-cmt">(* depth *)</span>
 
-<span class="gd-kw">type</span> <span class="gd-ty">&#x27;a</span> tree = <span class="gd-ty">Nil</span> | <span class="gd-ty">Node</span> <span class="gd-kw">of</span> <span class="gd-ty">&#x27;a</span> * <span class="gd-ty">&#x27;a</span> tree * <span class="gd-ty">&#x27;a</span> tree
+<span class="mk-kw">type</span> <span class="mk-ty">&#x27;a</span> tree = <span class="mk-ns">Nil</span> | <span class="mk-ns">Node</span> <span class="mk-kw">of</span> <span class="mk-ty">&#x27;a</span> * <span class="mk-ty">&#x27;a</span> tree * <span class="mk-ty">&#x27;a</span> tree
 
-<span class="gd-kw">let</span> <span class="gd-kw">rec</span> <span class="gd-fn">depth</span> (tree : <span class="gd-ty">&#x27;a</span> tree) : <span class="gd-ty">int</span> = 
-<span class="gd-kw">match</span> tree <span class="gd-kw">with</span> 
-| <span class="gd-ty">Nil</span> -&gt; 0
-| <span class="gd-ty">Node</span> (_, l, r) -&gt; max (1 + depth l) (1 + depth r)
+<span class="mk-kw">let</span> <span class="mk-kw">rec</span> <span class="mk-fn">depth</span> (tree : <span class="mk-ty">&#x27;a</span> tree) : <span class="mk-ty">int</span> = 
+<span class="mk-kw">match</span> tree <span class="mk-kw">with</span> 
+| <span class="mk-ns">Nil</span> -&gt; <span class="mk-num">0</span>
+| <span class="mk-ns">Node</span> (_, l, r) -&gt; max (<span class="mk-num">1</span> + depth l) (<span class="mk-num">1</span> + depth r)
 
-<span class="gd-cmt">(* shape *)</span>
-<span class="gd-kw">let</span> <span class="gd-kw">rec</span> <span class="gd-fn">shape</span> (a : <span class="gd-ty">&#x27;a</span> tree) (b : <span class="gd-ty">&#x27;a</span> tree) : <span class="gd-ty">bool</span> = 
-<span class="gd-kw">match</span> a, b <span class="gd-kw">with</span>
-| <span class="gd-ty">Nil</span>, <span class="gd-ty">Nil</span> -&gt; <span class="gd-kw">true</span>
-| <span class="gd-ty">Node</span> (_, l1, r1) , <span class="gd-ty">Node</span> (_, l2, r2) -&gt; shape l1 l2 &amp;&amp; shape r1 r2
-| _ -&gt; <span class="gd-kw">false</span>
+<span class="mk-cmt">(* shape *)</span>
+<span class="mk-kw">let</span> <span class="mk-kw">rec</span> <span class="mk-fn">shape</span> (a : <span class="mk-ty">&#x27;a</span> tree) (b : <span class="mk-ty">&#x27;a</span> tree) : <span class="mk-ty">bool</span> = 
+<span class="mk-kw">match</span> a, b <span class="mk-kw">with</span>
+| <span class="mk-ns">Nil</span>, <span class="mk-ns">Nil</span> -&gt; <span class="mk-bool">true</span>
+| <span class="mk-ns">Node</span> (_, l1, r1) , <span class="mk-ns">Node</span> (_, l2, r2) -&gt; shape l1 l2 &amp;&amp; shape r1 r2
+| _ -&gt; <span class="mk-bool">false</span>
 
-<span class="gd-cmt">(* list max exn *)</span>
-<span class="gd-kw">let</span> <span class="gd-kw">rec</span> <span class="gd-fn">list_max</span> = <span class="gd-kw">function</span>
-| [] -&gt; failwith <span class="gd-str">&quot;empty&quot;</span>
+<span class="mk-cmt">(* list max exn *)</span>
+<span class="mk-kw">let</span> <span class="mk-kw">rec</span> <span class="mk-fn">list_max</span> = <span class="mk-kw">function</span>
+| [] -&gt; failwith <span class="mk-str">&quot;empty&quot;</span>
 | h :: [] -&gt; h
 | h :: t -&gt; max h @@ list_max t
 
-<span class="gd-cmt">(* list max exn string *)</span>
-<span class="gd-kw">let</span> <span class="gd-fn">list_max_string</span> (xs : <span class="gd-ty">int</span> <span class="gd-ty">list</span>) : <span class="gd-ty">string</span> = 
-<span class="gd-kw">match</span> xs <span class="gd-kw">with</span> 
-| [] -&gt; <span class="gd-str">&quot;empty&quot;</span>
+<span class="mk-cmt">(* list max exn string *)</span>
+<span class="mk-kw">let</span> <span class="mk-fn">list_max_string</span> (xs : <span class="mk-ty">int</span> <span class="mk-ty">list</span>) : <span class="mk-ty">string</span> = 
+<span class="mk-kw">match</span> xs <span class="mk-kw">with</span> 
+| [] -&gt; <span class="mk-str">&quot;empty&quot;</span>
 | _ -&gt; string_of_int @@ list_max xs
 
-<span class="gd-cmt">(* is_bst *)</span>
-<span class="gd-kw">let</span> <span class="gd-fn">is_bst</span> : (<span class="gd-ty">&#x27;a</span> * <span class="gd-ty">&#x27;b</span>) tree -&gt; <span class="gd-ty">bool</span> = <span class="gd-kw">fun</span> xs -&gt; 
-  failwith <span class="gd-str">&quot;TODO&quot;</span></pre></div>
+<span class="mk-cmt">(* is_bst *)</span>
+<span class="mk-kw">let</span> <span class="mk-fn">is_bst</span> : (<span class="mk-ty">&#x27;a</span> * <span class="mk-ty">&#x27;b</span>) tree -&gt; <span class="mk-ty">bool</span> = <span class="mk-kw">fun</span> xs -&gt; 
+  failwith <span class="mk-str">&quot;TODO&quot;</span></pre></div>
 </div>
 
     <div class="post-after-meta">
@@ -952,7 +952,7 @@ let is_bst : ('a * 'b) tree -> bool = fun xs ->
       <footer class="emacs-buffer-footer" id="footer">
         <div class="footer-left">
   <span>;; Copyright &copy; <span id="copyrightYear"></span> <a href="../index.html">SISTINE=Blog</a></span>
-  <span> • Theme: gruber-darker (GNU Emacs)</span>
+  <span> • Theme: monokai (GNU Emacs)</span>
 </div>
 <div class="footer-right"><span id="runday"></span><span>Powered by <a href="https://github.com/Meekdai/Gmeek" target="_blank" rel="noopener">Gmeek</a></span>
 </div>
@@ -1050,18 +1050,18 @@ let is_bst : ('a * 'b) tree -> bool = fun xs ->
                 <span class="code-mode-label">acm-c++-mode • formula.c</span>
                 <span>C99 Projection</span>
               </div>
-              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="gd-cmt">// Pure perspective projection without matrices:</span>
-<span class="gd-ty">Vec2</span> <span class="gd-fn">project</span>(<span class="gd-ty">Vec3</span> p) {
-    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
+              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="mk-cmt">// Pure perspective projection without matrices:</span>
+<span class="mk-ty">Vec2</span> <span class="mk-fn">project</span>(<span class="mk-ty">Vec3</span> p) {
+    <span class="mk-kw">return</span> (<span class="mk-ty">Vec2</span>){
         .x = p.x / p.z,
         .y = p.y / p.z,
     };
 }
 
-<span class="gd-ty">Vec2</span> <span class="gd-fn">screen</span>(<span class="gd-ty">Vec2</span> p, <span class="gd-ty">float</span> w, <span class="gd-ty">float</span> h) {
-    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
-        .x = (p.x + 1.0f) * 0.5f * w,
-        .y = (1.0f - (p.y + 1.0f) * 0.5f) * h,
+<span class="mk-ty">Vec2</span> <span class="mk-fn">screen</span>(<span class="mk-ty">Vec2</span> p, <span class="mk-ty">float</span> w, <span class="mk-ty">float</span> h) {
+    <span class="mk-kw">return</span> (<span class="mk-ty">Vec2</span>){
+        .x = (p.x + <span class="mk-num">1.0f</span>) * <span class="mk-num">0.5f</span> * w,
+        .y = (<span class="mk-num">1.0f</span> - (p.y + <span class="mk-num">1.0f</span>) * <span class="mk-num">0.5f</span>) * h,
     };
 }</pre>
             </div>
@@ -1076,40 +1076,39 @@ let is_bst : ('a * 'b) tree -> bool = fun xs ->
     <div class="ivy-posframe wide-modal">
       <div class="ivy-header" style="justify-content:space-between;">
         <div>
-          <span class="ivy-prompt">*~/.emacs*</span>
-          <span style="color:var(--gd-quartz);font-size:12px;"> — SistineFibel-2006/CODE/.emacs (emacs-lisp-mode)</span>
+          <span class="ivy-prompt">*~/.emacs.d*</span>
+          <span style="color:var(--gd-quartz);font-size:12px;"> — Sistine's Emacs Configuration (emacs-lisp-mode)</span>
         </div>
         <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
       </div>
       <div class="modal-buffer-body">
         <div class="code-buffer-frame" style="margin:0;">
           <div class="code-buffer-bar">
-            <span class="code-mode-label">emacs-lisp-mode • ~/.emacs</span>
+            <span class="code-mode-label">emacs-lisp-mode • ~/.emacs.d/init.el</span>
             <a href="https://github.com/SistineFibel-2006/CODE/blob/main/.emacs" target="_blank" rel="noopener">View on GitHub &rarr;</a>
           </div>
-          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="gd-cmt">;; Sistine's Emacs Setup (Gruber Darker + Relative Line Numbers)</span>
-(menu-bar-mode 0)
-(tool-bar-mode 0)
-(scroll-bar-mode 0)
-(column-number-mode 1)
+          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="mk-cmt">;; Sistine's Emacs Setup (Monokai + Relative Line Numbers + ACM C++)</span>
+(menu-bar-mode <span class="mk-num">0</span>)
+(tool-bar-mode <span class="mk-num">0</span>)
+(scroll-bar-mode <span class="mk-num">0</span>)
+(column-number-mode <span class="mk-num">1</span>)
 (global-display-line-numbers-mode)
-(add-to-list 'default-frame-alist '(font . <span class="gd-str">"Fira Code Retina"</span>))
+(add-to-list 'default-frame-alist '(font . <span class="mk-str">"Fira Code Retina"</span>))
 
-(<span class="gd-kw">rc/require-theme</span> 'gruber-darker)
-(<span class="gd-kw">with-eval-after-load</span> 'org (global-org-modern-mode))
-(ivy-posframe-mode 1)
+(<span class="mk-kw">load-theme</span> 'monokai <span class="mk-bool">t</span>)
+(<span class="mk-kw">with-eval-after-load</span> 'org (global-org-modern-mode))
+(ivy-posframe-mode <span class="mk-num">1</span>)
 
-<span class="gd-cmt">;; Relative line numbers &amp; major modes</span>
+<span class="mk-cmt">;; Relative line numbers &amp; major modes</span>
 '(display-line-numbers-type 'relative)
-(<span class="gd-kw">require</span> 'simpc-mode)
-(add-to-list 'auto-mode-alist '(<span class="gd-str">"\\.[hc]\\(pp\\)?\\'"</span> . simpc-mode))
-(<span class="gd-kw">rc/require</span> 'smex)
-(global-set-key (kbd <span class="gd-str">"M-x"</span>) 'smex)
-(<span class="gd-kw">rc/require</span> 'typst-ts-mode)
+(<span class="mk-kw">require</span> 'c++-ts-mode)
+(<span class="mk-kw">rc/require</span> 'smex)
+(global-set-key (kbd <span class="mk-str">"M-x"</span>) 'smex)
+(<span class="mk-kw">rc/require</span> 'typst-ts-mode)
 
-<span class="gd-cmt">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
-(define-key evil-normal-state-map (kbd <span class="gd-str">"&lt;escape&gt;"</span>)
-  (<span class="gd-kw">lambda</span> () (<span class="gd-kw">interactive</span>) (save-some-buffers t)))</pre>
+<span class="mk-cmt">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
+(define-key evil-normal-state-map (kbd <span class="mk-str">"&lt;escape&gt;"</span>)
+  (<span class="mk-kw">lambda</span> () (<span class="mk-kw">interactive</span>) (save-some-buffers <span class="mk-bool">t</span>)))</pre>
         </div>
       </div>
     </div>

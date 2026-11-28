@@ -443,8 +443,8 @@ TODO
       <button type="button" class="tab-action-btn hide-mobile" onclick="window.sistineToggleSidebar()" id="btnTopZen" title="Toggle sidebar window (C-x 1 / z)">
         <span>C-x 1</span>
       </button>
-      <button type="button" class="tab-action-btn" onclick="(function(){var c=document.documentElement.getAttribute('data-color-mode')==='dark'?'light':'dark';localStorage.setItem('sistine_theme_v2',c);window.sistineToggleTheme();})()" id="btnTopTheme" title="Switch Gruber Darker / Gruber Paper">
-        <span id="themeLabelSpan">Darker</span>
+      <button type="button" class="tab-action-btn" onclick="(function(){var c=document.documentElement.getAttribute('data-color-mode')==='dark'?'light':'dark';localStorage.setItem('sistine_theme_v2',c);window.sistineToggleTheme();})()" id="btnTopTheme" title="Switch Monokai / Paper">
+        <span id="themeLabelSpan">Monokai</span>
       </button>
       <a href="../rss.xml" target="_blank" rel="noopener" class="tab-action-btn hide-mobile" id="buttonRSS" title="RSS Feed">
         <span>RSS</span>
@@ -466,11 +466,11 @@ TODO
       <section class="sidebar-buffer-section profile-hero-box">
         <div class="buffer-section-header">
           <span class="buffer-section-title">*whoami.el*</span>
-          <span>gruber-darker</span>
+          <span>monokai</span>
         </div>
         <div class="profile-identity-row">
           <a href="../index.html" title="Home">
-            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="profile-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%23101010%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffdd33%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
+            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="profile-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%231e1f1c%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23e6db74%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
           </a>
           <div class="profile-title-wrap">
             <a href="../index.html" class="site-title-link">
@@ -482,7 +482,7 @@ TODO
         <div class="elisp-bio">
           <div>;; QQ3034019410——Atcoder:SistineFibel</div>
           <div>(<span class="el-kw">setq</span> major-interests '(<span class="el-sym">ICPC</span> <span class="el-sym">DP</span> <span class="el-sym">C++20</span> <span class="el-sym">OCaml</span>))</div>
-          <div>(<span class="el-kw">rc/require-theme</span> '<span class="el-str">gruber-darker</span>)</div>
+          <div>(<span class="el-kw">load-theme</span> '<span class="el-str">monokai</span> <span class="mk-bool">t</span>)</div>
         </div>
 
         <nav class="profile-links-row" aria-label="External & Quick Links">
@@ -642,38 +642,38 @@ TODO
 <li>先找出所有的完全图：标记哪些子集可以作为一个团</li>
 <li>用 SOS DP 来求 \(F(V)\)</li>
 </ol>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-ty">void</span> <span class="gd-fn">Mainsol</span>() {
-	INT(N, M);
-	v&lt;v&lt;I&gt;&gt; e(N);
-	<span class="gd-kw">rep</span>(M) {
-		INT(a, b); -- a; -- b;
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-ty">void</span> <span class="mk-ty">Mainsol</span>() {
+	<span class="mk-pp">INT</span>(N, M);
+	<span class="mk-ty">v</span>&lt;<span class="mk-ty">v</span>&lt;<span class="mk-ty">I</span>&gt;&gt; e(N);
+	<span class="mk-kw">rep</span>(M) {
+		<span class="mk-pp">INT</span>(a, b); -- a; -- b;
 		e[a].pb(b); e[b].pb(a);
 	}
-	v&lt;I&gt; f(1 &lt;&lt; N, <span class="gd-cst">INF</span>); f[0] = 1;
+	<span class="mk-ty">v</span>&lt;<span class="mk-ty">I</span>&gt; f(<span class="mk-num">1</span> &lt;&lt; N, <span class="mk-num">INF</span>); f[<span class="mk-num">0</span>] = <span class="mk-num">1</span>;
 
-	<span class="gd-kw">rep</span>(i, N) <span class="gd-kw">rep</span>(j, 1 &lt;&lt; N) { <span class="gd-cmt">// 计算所有的团</span>
-		<span class="gd-kw">if</span>(f[j] != 1) <span class="gd-kw">continue</span>;
-		<span class="gd-ty">bool</span> is_tuan = 1;
-		<span class="gd-kw">rep</span>(k, N) <span class="gd-kw">if</span>(j &amp; (1 &lt;&lt; k)) {
-			<span class="gd-ty">bool</span> connect = 0;
-			<span class="gd-kw">each</span>(v, e[i]) <span class="gd-kw">if</span>(v == k) {connect = 1; <span class="gd-kw">break</span>;}
-			<span class="gd-kw">if</span>(!connect) {is_tuan = 0; <span class="gd-kw">break</span>;}
+	<span class="mk-kw">rep</span>(i, N) <span class="mk-kw">rep</span>(j, <span class="mk-num">1</span> &lt;&lt; N) { <span class="mk-cmt">// 计算所有的团</span>
+		<span class="mk-kw">if</span>(f[j] != <span class="mk-num">1</span>) <span class="mk-kw">continue</span>;
+		<span class="mk-ty">bool</span> is_tuan = <span class="mk-num">1</span>;
+		<span class="mk-kw">rep</span>(k, N) <span class="mk-kw">if</span>(j &amp; (<span class="mk-num">1</span> &lt;&lt; k)) {
+			<span class="mk-ty">bool</span> connect = <span class="mk-num">0</span>;
+			<span class="mk-kw">each</span>(<span class="mk-ty">v</span>, e[i]) <span class="mk-kw">if</span>(<span class="mk-ty">v</span> == k) {connect = <span class="mk-num">1</span>; <span class="mk-kw">break</span>;}
+			<span class="mk-kw">if</span>(!connect) {is_tuan = <span class="mk-num">0</span>; <span class="mk-kw">break</span>;}
 		}
-		<span class="gd-kw">if</span>(is_tuan) f[j | (1 &lt;&lt; i)] = 1;
+		<span class="mk-kw">if</span>(is_tuan) f[j | (<span class="mk-num">1</span> &lt;&lt; i)] = <span class="mk-num">1</span>;
 	}
 
-	<span class="gd-kw">rep</span>(i, 1, 1 &lt;&lt; N)
-		<span class="gd-kw">for</span>(<span class="gd-ty">int</span> j = (i - 1) &amp; i; j; j = (j - 1) &amp; i) <span class="gd-cmt">// 初始化 j 为 i的真子集 中最大的集合，循环结束是 j 转移为比 j 小的 i 的子集</span>
-			chmin(f[i], f[i ^ j] + f[j]);
+	<span class="mk-kw">rep</span>(i, <span class="mk-num">1</span>, <span class="mk-num">1</span> &lt;&lt; N)
+		<span class="mk-kw">for</span>(<span class="mk-ty">int</span> j = (i - <span class="mk-num">1</span>) &amp; i; j; j = (j - <span class="mk-num">1</span>) &amp; i) <span class="mk-cmt">// 初始化 j 为 i的真子集 中最大的集合，循环结束是 j 转移为比 j 小的 i 的子集</span>
+			<span class="mk-fn">chmin</span>(f[i], f[i ^ j] + f[j]);
 
-	out(f[(1 &lt;&lt; N) - 1]);
+	<span class="mk-pp">out</span>(f[(<span class="mk-num">1</span> &lt;&lt; N) - <span class="mk-num">1</span>]);
 }</pre></div>
 <p>请记住这个 SOS DP 的这个经典结构，也就是找其真子集的过程：</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">rep</span>(i, 1, 1 &lt;&lt; N)
-		<span class="gd-kw">for</span>(<span class="gd-ty">int</span> j = (i - 1) &amp; i; j; j = (j - 1) &amp; i)</pre></div>
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-kw">rep</span>(i, <span class="mk-num">1</span>, <span class="mk-num">1</span> &lt;&lt; N)
+		<span class="mk-kw">for</span>(<span class="mk-ty">int</span> j = (i - <span class="mk-num">1</span>) &amp; i; j; j = (j - <span class="mk-num">1</span>) &amp; i)</pre></div>
 <p>当然还有一种等价的更简洁写法：</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">rep</span>(i, 1, 1 &lt;&lt; N) <span class="gd-kw">for</span>(<span class="gd-ty">int</span> j = i; -- j &amp;= i; )</pre></div>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-pp">#define</span> <span class="gd-fn">rep</span>(i, a, b) <span class="gd-kw">for</span>(<span class="gd-ty">int</span> i = (a); i &lt; (b); i ++)</pre></div>
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-kw">rep</span>(i, <span class="mk-num">1</span>, <span class="mk-num">1</span> &lt;&lt; N) <span class="mk-kw">for</span>(<span class="mk-ty">int</span> j = i; -- j &amp;= i; )</pre></div>
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-pp">#define</span> <span class="mk-fn">rep</span>(i, a, b) <span class="mk-kw">for</span>(<span class="mk-ty">int</span> i = (a); i &lt; (b); i ++)</pre></div>
 <h5><a href="https://atcoder.jp/contests/dp/tasks/dp_u">AtCoder EDPC U - Grouping</a></h5>
 <div class="markdown-alert markdown-alert-note"><p class="markdown-alert-title">Note</p>
 <p>\(N\) 个兔子，编号 \(1, 2, \dots, N\)</p>
@@ -695,19 +695,19 @@ TODO
 <li>先更新出每一个 \(0 \le bit  \le (1 \lt \lt N)\) 的初始 \(val(bit)\)，这一部分复杂度是 \((O(2^N \cdot N^2))\)</li>
 <li>然后我们用 SOS DP 来考虑更新这个转移方程，复杂度是 \(O(3 ^ N)\)，论证就不说辣！</li>
 </ol>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-ty">void</span> <span class="gd-fn">Mainsol</span>() {
-	INT(N);
-	VV(<span class="gd-ty">ll</span>, A, N, N);
-	v&lt;<span class="gd-ty">ll</span>&gt; f(1 &lt;&lt; N), val(1 &lt;&lt; N, 0);
-	<span class="gd-kw">rep</span>(bit, 1 &lt;&lt; N) <span class="gd-kw">rep</span>(i, N) <span class="gd-kw">rep</span>(j, i + 1, N) <span class="gd-kw">if</span>(bit &amp; (1 &lt;&lt; i)) <span class="gd-kw">if</span>(bit &amp; (1 &lt;&lt; j))
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-ty">void</span> <span class="mk-ty">Mainsol</span>() {
+	<span class="mk-pp">INT</span>(N);
+	<span class="mk-pp">VV</span>(<span class="mk-ty">ll</span>, A, N, N);
+	<span class="mk-ty">v</span>&lt;<span class="mk-ty">ll</span>&gt; f(<span class="mk-num">1</span> &lt;&lt; N), val(<span class="mk-num">1</span> &lt;&lt; N, <span class="mk-num">0</span>);
+	<span class="mk-kw">rep</span>(bit, <span class="mk-num">1</span> &lt;&lt; N) <span class="mk-kw">rep</span>(i, N) <span class="mk-kw">rep</span>(j, i + <span class="mk-num">1</span>, N) <span class="mk-kw">if</span>(bit &amp; (<span class="mk-num">1</span> &lt;&lt; i)) <span class="mk-kw">if</span>(bit &amp; (<span class="mk-num">1</span> &lt;&lt; j))
 		val[bit] += A[i][j];
-	<span class="gd-kw">rep</span>(i, 1, 1 &lt;&lt; N) {
+	<span class="mk-kw">rep</span>(i, <span class="mk-num">1</span>, <span class="mk-num">1</span> &lt;&lt; N) {
 		f[i] = val[i];
-		<span class="gd-kw">for</span>(<span class="gd-ty">ll</span> j = i; -- j &amp;= i; ) {
-			chmax(f[i], f[i ^ j] + val[j]);
+		<span class="mk-kw">for</span>(<span class="mk-ty">ll</span> j = i; -- j &amp;= i; ) {
+			<span class="mk-fn">chmax</span>(f[i], f[i ^ j] + val[j]);
 		}
 	}
-	out(f[(1 &lt;&lt; N) - 1]);
+	<span class="mk-pp">out</span>(f[(<span class="mk-num">1</span> &lt;&lt; N) - <span class="mk-num">1</span>]);
 }</pre></div>
 <h4>拓展阅读与例题</h4>
 <h5>EAZY</h5>
@@ -750,7 +750,7 @@ TODO
       <footer class="emacs-buffer-footer" id="footer">
         <div class="footer-left">
   <span>;; Copyright &copy; <span id="copyrightYear"></span> <a href="../index.html">SISTINE=Blog</a></span>
-  <span> • Theme: gruber-darker (GNU Emacs)</span>
+  <span> • Theme: monokai (GNU Emacs)</span>
 </div>
 <div class="footer-right"><span id="runday"></span><span>Powered by <a href="https://github.com/Meekdai/Gmeek" target="_blank" rel="noopener">Gmeek</a></span>
 </div>
@@ -848,18 +848,18 @@ TODO
                 <span class="code-mode-label">acm-c++-mode • formula.c</span>
                 <span>C99 Projection</span>
               </div>
-              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="gd-cmt">// Pure perspective projection without matrices:</span>
-<span class="gd-ty">Vec2</span> <span class="gd-fn">project</span>(<span class="gd-ty">Vec3</span> p) {
-    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
+              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="mk-cmt">// Pure perspective projection without matrices:</span>
+<span class="mk-ty">Vec2</span> <span class="mk-fn">project</span>(<span class="mk-ty">Vec3</span> p) {
+    <span class="mk-kw">return</span> (<span class="mk-ty">Vec2</span>){
         .x = p.x / p.z,
         .y = p.y / p.z,
     };
 }
 
-<span class="gd-ty">Vec2</span> <span class="gd-fn">screen</span>(<span class="gd-ty">Vec2</span> p, <span class="gd-ty">float</span> w, <span class="gd-ty">float</span> h) {
-    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
-        .x = (p.x + 1.0f) * 0.5f * w,
-        .y = (1.0f - (p.y + 1.0f) * 0.5f) * h,
+<span class="mk-ty">Vec2</span> <span class="mk-fn">screen</span>(<span class="mk-ty">Vec2</span> p, <span class="mk-ty">float</span> w, <span class="mk-ty">float</span> h) {
+    <span class="mk-kw">return</span> (<span class="mk-ty">Vec2</span>){
+        .x = (p.x + <span class="mk-num">1.0f</span>) * <span class="mk-num">0.5f</span> * w,
+        .y = (<span class="mk-num">1.0f</span> - (p.y + <span class="mk-num">1.0f</span>) * <span class="mk-num">0.5f</span>) * h,
     };
 }</pre>
             </div>
@@ -874,40 +874,39 @@ TODO
     <div class="ivy-posframe wide-modal">
       <div class="ivy-header" style="justify-content:space-between;">
         <div>
-          <span class="ivy-prompt">*~/.emacs*</span>
-          <span style="color:var(--gd-quartz);font-size:12px;"> — SistineFibel-2006/CODE/.emacs (emacs-lisp-mode)</span>
+          <span class="ivy-prompt">*~/.emacs.d*</span>
+          <span style="color:var(--gd-quartz);font-size:12px;"> — Sistine's Emacs Configuration (emacs-lisp-mode)</span>
         </div>
         <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
       </div>
       <div class="modal-buffer-body">
         <div class="code-buffer-frame" style="margin:0;">
           <div class="code-buffer-bar">
-            <span class="code-mode-label">emacs-lisp-mode • ~/.emacs</span>
+            <span class="code-mode-label">emacs-lisp-mode • ~/.emacs.d/init.el</span>
             <a href="https://github.com/SistineFibel-2006/CODE/blob/main/.emacs" target="_blank" rel="noopener">View on GitHub &rarr;</a>
           </div>
-          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="gd-cmt">;; Sistine's Emacs Setup (Gruber Darker + Relative Line Numbers)</span>
-(menu-bar-mode 0)
-(tool-bar-mode 0)
-(scroll-bar-mode 0)
-(column-number-mode 1)
+          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="mk-cmt">;; Sistine's Emacs Setup (Monokai + Relative Line Numbers + ACM C++)</span>
+(menu-bar-mode <span class="mk-num">0</span>)
+(tool-bar-mode <span class="mk-num">0</span>)
+(scroll-bar-mode <span class="mk-num">0</span>)
+(column-number-mode <span class="mk-num">1</span>)
 (global-display-line-numbers-mode)
-(add-to-list 'default-frame-alist '(font . <span class="gd-str">"Fira Code Retina"</span>))
+(add-to-list 'default-frame-alist '(font . <span class="mk-str">"Fira Code Retina"</span>))
 
-(<span class="gd-kw">rc/require-theme</span> 'gruber-darker)
-(<span class="gd-kw">with-eval-after-load</span> 'org (global-org-modern-mode))
-(ivy-posframe-mode 1)
+(<span class="mk-kw">load-theme</span> 'monokai <span class="mk-bool">t</span>)
+(<span class="mk-kw">with-eval-after-load</span> 'org (global-org-modern-mode))
+(ivy-posframe-mode <span class="mk-num">1</span>)
 
-<span class="gd-cmt">;; Relative line numbers &amp; major modes</span>
+<span class="mk-cmt">;; Relative line numbers &amp; major modes</span>
 '(display-line-numbers-type 'relative)
-(<span class="gd-kw">require</span> 'simpc-mode)
-(add-to-list 'auto-mode-alist '(<span class="gd-str">"\\.[hc]\\(pp\\)?\\'"</span> . simpc-mode))
-(<span class="gd-kw">rc/require</span> 'smex)
-(global-set-key (kbd <span class="gd-str">"M-x"</span>) 'smex)
-(<span class="gd-kw">rc/require</span> 'typst-ts-mode)
+(<span class="mk-kw">require</span> 'c++-ts-mode)
+(<span class="mk-kw">rc/require</span> 'smex)
+(global-set-key (kbd <span class="mk-str">"M-x"</span>) 'smex)
+(<span class="mk-kw">rc/require</span> 'typst-ts-mode)
 
-<span class="gd-cmt">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
-(define-key evil-normal-state-map (kbd <span class="gd-str">"&lt;escape&gt;"</span>)
-  (<span class="gd-kw">lambda</span> () (<span class="gd-kw">interactive</span>) (save-some-buffers t)))</pre>
+<span class="mk-cmt">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
+(define-key evil-normal-state-map (kbd <span class="mk-str">"&lt;escape&gt;"</span>)
+  (<span class="mk-kw">lambda</span> () (<span class="mk-kw">interactive</span>) (save-some-buffers <span class="mk-bool">t</span>)))</pre>
         </div>
       </div>
     </div>

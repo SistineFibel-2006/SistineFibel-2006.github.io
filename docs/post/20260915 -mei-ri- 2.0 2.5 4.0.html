@@ -183,8 +183,8 @@ https://yukicoder.me/problems/no/3198
       <button type="button" class="tab-action-btn hide-mobile" onclick="window.sistineToggleSidebar()" id="btnTopZen" title="Toggle sidebar window (C-x 1 / z)">
         <span>C-x 1</span>
       </button>
-      <button type="button" class="tab-action-btn" onclick="(function(){var c=document.documentElement.getAttribute('data-color-mode')==='dark'?'light':'dark';localStorage.setItem('sistine_theme_v2',c);window.sistineToggleTheme();})()" id="btnTopTheme" title="Switch Gruber Darker / Gruber Paper">
-        <span id="themeLabelSpan">Darker</span>
+      <button type="button" class="tab-action-btn" onclick="(function(){var c=document.documentElement.getAttribute('data-color-mode')==='dark'?'light':'dark';localStorage.setItem('sistine_theme_v2',c);window.sistineToggleTheme();})()" id="btnTopTheme" title="Switch Monokai / Paper">
+        <span id="themeLabelSpan">Monokai</span>
       </button>
       <a href="../rss.xml" target="_blank" rel="noopener" class="tab-action-btn hide-mobile" id="buttonRSS" title="RSS Feed">
         <span>RSS</span>
@@ -206,11 +206,11 @@ https://yukicoder.me/problems/no/3198
       <section class="sidebar-buffer-section profile-hero-box">
         <div class="buffer-section-header">
           <span class="buffer-section-title">*whoami.el*</span>
-          <span>gruber-darker</span>
+          <span>monokai</span>
         </div>
         <div class="profile-identity-row">
           <a href="../index.html" title="Home">
-            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="profile-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%23101010%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffdd33%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
+            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="profile-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%231e1f1c%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23e6db74%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
           </a>
           <div class="profile-title-wrap">
             <a href="../index.html" class="site-title-link">
@@ -222,7 +222,7 @@ https://yukicoder.me/problems/no/3198
         <div class="elisp-bio">
           <div>;; QQ3034019410——Atcoder:SistineFibel</div>
           <div>(<span class="el-kw">setq</span> major-interests '(<span class="el-sym">ICPC</span> <span class="el-sym">DP</span> <span class="el-sym">C++20</span> <span class="el-sym">OCaml</span>))</div>
-          <div>(<span class="el-kw">rc/require-theme</span> '<span class="el-str">gruber-darker</span>)</div>
+          <div>(<span class="el-kw">load-theme</span> '<span class="el-str">monokai</span> <span class="mk-bool">t</span>)</div>
         </div>
 
         <nav class="profile-links-row" aria-label="External & Quick Links">
@@ -336,19 +336,19 @@ https://yukicoder.me/problems/no/3198
 </div>
 <p>这是 两星？</p>
 <p>直接排序后二分，存一个答案，然后再输出就行</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">namespace</span> <span class="gd-ty">XK</span> {
-  <span class="gd-ty">void</span> <span class="gd-fn">solve</span>() {
-  	<span class="gd-ty">int</span> N, D; in(N, D);
-  	<span class="gd-ty">V</span>&lt;<span class="gd-ty">int</span>&gt; A(N); in(A);
-  	<span class="gd-kw">auto</span> B = A;
-  	<span class="gd-ty">map</span>&lt;<span class="gd-ty">int</span>, <span class="gd-ty">int</span>&gt; mp;
-  	sort(all(A));
-  	<span class="gd-kw">rep</span>(i, N) {
-  		<span class="gd-kw">auto</span> it = upper_bound(all(A), A[i] - D) - A.begin();
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-kw">namespace</span> <span class="mk-ns">XK</span> {
+  <span class="mk-ty">void</span> <span class="mk-fn">solve</span>() {
+  	<span class="mk-ty">int</span> N, D; <span class="mk-pp">in</span>(N, D);
+  	<span class="mk-ty">V</span>&lt;<span class="mk-ty">int</span>&gt; A(N); <span class="mk-pp">in</span>(A);
+  	<span class="mk-kw">auto</span> B = A;
+  	<span class="mk-ty">map</span>&lt;<span class="mk-ty">int</span>, <span class="mk-ty">int</span>&gt; mp;
+  	<span class="mk-fn">sort</span>(<span class="mk-pp">all</span>(A));
+  	<span class="mk-kw">rep</span>(i, N) {
+  		<span class="mk-kw">auto</span> it = <span class="mk-fn">upper_bound</span>(<span class="mk-pp">all</span>(A), A[i] - D) - A.<span class="mk-fn">begin</span>();
   		mp[A[i]] = it;
   	}
-  	<span class="gd-kw">rep</span>(i, N) {
-  		out(mp[B[i]]);
+  	<span class="mk-kw">rep</span>(i, N) {
+  		<span class="mk-pp">out</span>(mp[B[i]]);
   	}
   }
 };</pre></div>
@@ -365,36 +365,36 @@ https://yukicoder.me/problems/no/3198
 </div>
 <p>这是 2.5 ？</p>
 <p>直接线段树就行了。。 顺便送一个 简单的 zkw 线段树</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">namespace</span> <span class="gd-ty">XK</span> {
-	<span class="gd-kw">struct</span> <span class="gd-ty">Segtree</span> {
-		<span class="gd-ty">int</span> <span class="gd-fn">f</span>(<span class="gd-ty">int</span> a, <span class="gd-ty">int</span> b) {<span class="gd-kw">return</span> max(a, b);}
-		<span class="gd-ty">V</span>&lt;<span class="gd-ty">int</span>&gt; s; <span class="gd-ty">int</span> n;
-		Segtree(<span class="gd-ty">int</span> _n) : n(_n), s(2 * _n, - <span class="gd-cst">LINF</span>) {}
-		<span class="gd-ty">void</span> <span class="gd-fn">upd</span>(<span class="gd-ty">int</span> pos, <span class="gd-ty">int</span> val) {
-			<span class="gd-kw">for</span>(s[pos += n] = val; pos /= 2; ) 
-				s[pos] = f(s[pos * 2], s[pos * 2 + 1]);
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-kw">namespace</span> <span class="mk-ns">XK</span> {
+	<span class="mk-kw">struct</span> <span class="mk-ty">Segtree</span> {
+		<span class="mk-ty">int</span> <span class="mk-fn">f</span>(<span class="mk-ty">int</span> a, <span class="mk-ty">int</span> b) {<span class="mk-kw">return</span> <span class="mk-fn">max</span>(a, b);}
+		<span class="mk-ty">V</span>&lt;<span class="mk-ty">int</span>&gt; s; <span class="mk-ty">int</span> n;
+		<span class="mk-ty">Segtree</span>(<span class="mk-ty">int</span> _n) : n(_n), <span class="mk-fn">s</span>(<span class="mk-num">2</span> * _n, - <span class="mk-num">LINF</span>) {}
+		<span class="mk-ty">void</span> <span class="mk-fn">upd</span>(<span class="mk-ty">int</span> pos, <span class="mk-ty">int</span> val) {
+			<span class="mk-kw">for</span>(s[pos += n] = val; pos /= <span class="mk-num">2</span>; ) 
+				s[pos] = f(s[pos * <span class="mk-num">2</span>], s[pos * <span class="mk-num">2</span> + <span class="mk-num">1</span>]);
 		}
-		<span class="gd-ty">int</span> <span class="gd-fn">qu</span>(<span class="gd-ty">int</span> b, <span class="gd-ty">int</span> e) {
-			<span class="gd-ty">int</span> ra = 0, rb = 0;
-			<span class="gd-kw">for</span>(b += n, e += n; b &lt; e; b /= 2, e /= 2) {
-				<span class="gd-kw">if</span>(b % 2) ra = f(ra, s[b ++]);
-				<span class="gd-kw">if</span>(e % 2) rb = f(s[-- e], rb);
+		<span class="mk-ty">int</span> <span class="mk-fn">qu</span>(<span class="mk-ty">int</span> b, <span class="mk-ty">int</span> e) {
+			<span class="mk-ty">int</span> ra = <span class="mk-num">0</span>, rb = <span class="mk-num">0</span>;
+			<span class="mk-kw">for</span>(b += n, e += n; b &lt; e; b /= <span class="mk-num">2</span>, e /= <span class="mk-num">2</span>) {
+				<span class="mk-kw">if</span>(b % <span class="mk-num">2</span>) ra = f(ra, s[b ++]);
+				<span class="mk-kw">if</span>(e % <span class="mk-num">2</span>) rb = f(s[-- e], rb);
 			}
-			<span class="gd-kw">return</span> f(ra, rb);
+			<span class="mk-kw">return</span> f(ra, rb);
 		}
 	};
-  <span class="gd-ty">void</span> <span class="gd-fn">solve</span>() {
-  	<span class="gd-ty">int</span> Q; in(Q);
-  	Segtree ST(Q);
-  	<span class="gd-ty">int</span> po = 0;
-  	<span class="gd-kw">rep</span>(_, Q) {
-  		<span class="gd-ty">int</span> op; in(op);
-  		<span class="gd-kw">if</span>(op == 1) {
-  			<span class="gd-ty">int</span> x; in(x);
-  			ST.upd(po ++, x);
-  		} <span class="gd-kw">else</span> {
-  			<span class="gd-ty">int</span> k; in(k);
-  			out(ST.qu(po - k, po));
+  <span class="mk-ty">void</span> <span class="mk-fn">solve</span>() {
+  	<span class="mk-ty">int</span> Q; <span class="mk-pp">in</span>(Q);
+  	<span class="mk-ty">Segtree</span> ST(Q);
+  	<span class="mk-ty">int</span> po = <span class="mk-num">0</span>;
+  	<span class="mk-kw">rep</span>(_, Q) {
+  		<span class="mk-ty">int</span> op; <span class="mk-pp">in</span>(op);
+  		<span class="mk-kw">if</span>(op == <span class="mk-num">1</span>) {
+  			<span class="mk-ty">int</span> x; <span class="mk-pp">in</span>(x);
+  			ST.<span class="mk-fn">upd</span>(po ++, x);
+  		} <span class="mk-kw">else</span> {
+  			<span class="mk-ty">int</span> k; <span class="mk-pp">in</span>(k);
+  			<span class="mk-pp">out</span>(ST.<span class="mk-fn">qu</span>(po - k, po));
   		}
   	}
   }
@@ -422,24 +422,24 @@ https://yukicoder.me/problems/no/3198
 <p>那么至少需要有 \(d\) 个 \(1\) 跨过这条边，所以 \(C_{i+1}\ge d\)</p>
 <p>而多余交换成对出现： \(01\to10\to01\)</p>
 <p>所以还需要 \((C_{i+1}-d)\bmod2=0\) 全部满足即可。</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">namespace</span> <span class="gd-ty">XK</span> {
-  <span class="gd-ty">void</span> <span class="gd-fn">solve</span>() {
-  	<span class="gd-ty">int</span> N; in(N);
-  	<span class="gd-ty">V</span>&lt;<span class="gd-ty">int</span>&gt; B(N), C(N + 1); in(B);
-  	<span class="gd-kw">rep</span>(i, N) C[i + 1] = B[i] - C[i];
-  	<span class="gd-kw">if</span>(C[N]) <span class="gd-kw">return</span> out(<span class="gd-str">&quot;No&quot;</span>);
-  	<span class="gd-kw">rep</span>(i, N) <span class="gd-kw">if</span>(C[i] &lt; 0) <span class="gd-kw">return</span> out(<span class="gd-str">&quot;No&quot;</span>);
-  	<span class="gd-ty">int</span> sx = 0, sy = 0;
-  	<span class="gd-kw">rep</span>(i, N) sx += i &amp; 1, sy += (B[i] + i) &amp; 1;
-  	<span class="gd-kw">if</span>(sx != sy) <span class="gd-kw">return</span> out(<span class="gd-str">&quot;No&quot;</span>);
-  	<span class="gd-ty">int</span> px = 0, py = 0;
-  	<span class="gd-kw">rep</span>(i, N - 1) {
-  		px += i &amp; 1, py += (B[i] + i) &amp; 1;
-  		<span class="gd-ty">int</span> need = abs(px - py);
-  		<span class="gd-kw">if</span>(C[i + 1] &lt; need) <span class="gd-kw">return</span> out(<span class="gd-str">&quot;No&quot;</span>);
-  		<span class="gd-kw">if</span>((C[i + 1] - need) &amp; 1) <span class="gd-kw">return</span> out(<span class="gd-str">&quot;No&quot;</span>);
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-kw">namespace</span> <span class="mk-ns">XK</span> {
+  <span class="mk-ty">void</span> <span class="mk-fn">solve</span>() {
+  	<span class="mk-ty">int</span> N; <span class="mk-pp">in</span>(N);
+  	<span class="mk-ty">V</span>&lt;<span class="mk-ty">int</span>&gt; B(N), C(N + <span class="mk-num">1</span>); <span class="mk-pp">in</span>(B);
+  	<span class="mk-kw">rep</span>(i, N) C[i + <span class="mk-num">1</span>] = B[i] - C[i];
+  	<span class="mk-kw">if</span>(C[N]) <span class="mk-kw">return</span> <span class="mk-pp">out</span>(<span class="mk-str">&quot;No&quot;</span>);
+  	<span class="mk-kw">rep</span>(i, N) <span class="mk-kw">if</span>(C[i] &lt; <span class="mk-num">0</span>) <span class="mk-kw">return</span> <span class="mk-pp">out</span>(<span class="mk-str">&quot;No&quot;</span>);
+  	<span class="mk-ty">int</span> sx = <span class="mk-num">0</span>, sy = <span class="mk-num">0</span>;
+  	<span class="mk-kw">rep</span>(i, N) sx += i &amp; <span class="mk-num">1</span>, sy += (B[i] + i) &amp; <span class="mk-num">1</span>;
+  	<span class="mk-kw">if</span>(sx != sy) <span class="mk-kw">return</span> <span class="mk-pp">out</span>(<span class="mk-str">&quot;No&quot;</span>);
+  	<span class="mk-ty">int</span> px = <span class="mk-num">0</span>, py = <span class="mk-num">0</span>;
+  	<span class="mk-kw">rep</span>(i, N - <span class="mk-num">1</span>) {
+  		px += i &amp; <span class="mk-num">1</span>, py += (B[i] + i) &amp; <span class="mk-num">1</span>;
+  		<span class="mk-ty">int</span> need = <span class="mk-fn">abs</span>(px - py);
+  		<span class="mk-kw">if</span>(C[i + <span class="mk-num">1</span>] &lt; need) <span class="mk-kw">return</span> <span class="mk-pp">out</span>(<span class="mk-str">&quot;No&quot;</span>);
+  		<span class="mk-kw">if</span>((C[i + <span class="mk-num">1</span>] - need) &amp; <span class="mk-num">1</span>) <span class="mk-kw">return</span> <span class="mk-pp">out</span>(<span class="mk-str">&quot;No&quot;</span>);
   	}
-  	out(<span class="gd-str">&quot;Yes&quot;</span>);
+  	<span class="mk-pp">out</span>(<span class="mk-str">&quot;Yes&quot;</span>);
   }
 };</pre></div>
 </div>
@@ -475,7 +475,7 @@ https://yukicoder.me/problems/no/3198
       <footer class="emacs-buffer-footer" id="footer">
         <div class="footer-left">
   <span>;; Copyright &copy; <span id="copyrightYear"></span> <a href="../index.html">SISTINE=Blog</a></span>
-  <span> • Theme: gruber-darker (GNU Emacs)</span>
+  <span> • Theme: monokai (GNU Emacs)</span>
 </div>
 <div class="footer-right"><span id="runday"></span><span>Powered by <a href="https://github.com/Meekdai/Gmeek" target="_blank" rel="noopener">Gmeek</a></span>
 </div>
@@ -573,18 +573,18 @@ https://yukicoder.me/problems/no/3198
                 <span class="code-mode-label">acm-c++-mode • formula.c</span>
                 <span>C99 Projection</span>
               </div>
-              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="gd-cmt">// Pure perspective projection without matrices:</span>
-<span class="gd-ty">Vec2</span> <span class="gd-fn">project</span>(<span class="gd-ty">Vec3</span> p) {
-    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
+              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="mk-cmt">// Pure perspective projection without matrices:</span>
+<span class="mk-ty">Vec2</span> <span class="mk-fn">project</span>(<span class="mk-ty">Vec3</span> p) {
+    <span class="mk-kw">return</span> (<span class="mk-ty">Vec2</span>){
         .x = p.x / p.z,
         .y = p.y / p.z,
     };
 }
 
-<span class="gd-ty">Vec2</span> <span class="gd-fn">screen</span>(<span class="gd-ty">Vec2</span> p, <span class="gd-ty">float</span> w, <span class="gd-ty">float</span> h) {
-    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
-        .x = (p.x + 1.0f) * 0.5f * w,
-        .y = (1.0f - (p.y + 1.0f) * 0.5f) * h,
+<span class="mk-ty">Vec2</span> <span class="mk-fn">screen</span>(<span class="mk-ty">Vec2</span> p, <span class="mk-ty">float</span> w, <span class="mk-ty">float</span> h) {
+    <span class="mk-kw">return</span> (<span class="mk-ty">Vec2</span>){
+        .x = (p.x + <span class="mk-num">1.0f</span>) * <span class="mk-num">0.5f</span> * w,
+        .y = (<span class="mk-num">1.0f</span> - (p.y + <span class="mk-num">1.0f</span>) * <span class="mk-num">0.5f</span>) * h,
     };
 }</pre>
             </div>
@@ -599,40 +599,39 @@ https://yukicoder.me/problems/no/3198
     <div class="ivy-posframe wide-modal">
       <div class="ivy-header" style="justify-content:space-between;">
         <div>
-          <span class="ivy-prompt">*~/.emacs*</span>
-          <span style="color:var(--gd-quartz);font-size:12px;"> — SistineFibel-2006/CODE/.emacs (emacs-lisp-mode)</span>
+          <span class="ivy-prompt">*~/.emacs.d*</span>
+          <span style="color:var(--gd-quartz);font-size:12px;"> — Sistine's Emacs Configuration (emacs-lisp-mode)</span>
         </div>
         <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
       </div>
       <div class="modal-buffer-body">
         <div class="code-buffer-frame" style="margin:0;">
           <div class="code-buffer-bar">
-            <span class="code-mode-label">emacs-lisp-mode • ~/.emacs</span>
+            <span class="code-mode-label">emacs-lisp-mode • ~/.emacs.d/init.el</span>
             <a href="https://github.com/SistineFibel-2006/CODE/blob/main/.emacs" target="_blank" rel="noopener">View on GitHub &rarr;</a>
           </div>
-          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="gd-cmt">;; Sistine's Emacs Setup (Gruber Darker + Relative Line Numbers)</span>
-(menu-bar-mode 0)
-(tool-bar-mode 0)
-(scroll-bar-mode 0)
-(column-number-mode 1)
+          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="mk-cmt">;; Sistine's Emacs Setup (Monokai + Relative Line Numbers + ACM C++)</span>
+(menu-bar-mode <span class="mk-num">0</span>)
+(tool-bar-mode <span class="mk-num">0</span>)
+(scroll-bar-mode <span class="mk-num">0</span>)
+(column-number-mode <span class="mk-num">1</span>)
 (global-display-line-numbers-mode)
-(add-to-list 'default-frame-alist '(font . <span class="gd-str">"Fira Code Retina"</span>))
+(add-to-list 'default-frame-alist '(font . <span class="mk-str">"Fira Code Retina"</span>))
 
-(<span class="gd-kw">rc/require-theme</span> 'gruber-darker)
-(<span class="gd-kw">with-eval-after-load</span> 'org (global-org-modern-mode))
-(ivy-posframe-mode 1)
+(<span class="mk-kw">load-theme</span> 'monokai <span class="mk-bool">t</span>)
+(<span class="mk-kw">with-eval-after-load</span> 'org (global-org-modern-mode))
+(ivy-posframe-mode <span class="mk-num">1</span>)
 
-<span class="gd-cmt">;; Relative line numbers &amp; major modes</span>
+<span class="mk-cmt">;; Relative line numbers &amp; major modes</span>
 '(display-line-numbers-type 'relative)
-(<span class="gd-kw">require</span> 'simpc-mode)
-(add-to-list 'auto-mode-alist '(<span class="gd-str">"\\.[hc]\\(pp\\)?\\'"</span> . simpc-mode))
-(<span class="gd-kw">rc/require</span> 'smex)
-(global-set-key (kbd <span class="gd-str">"M-x"</span>) 'smex)
-(<span class="gd-kw">rc/require</span> 'typst-ts-mode)
+(<span class="mk-kw">require</span> 'c++-ts-mode)
+(<span class="mk-kw">rc/require</span> 'smex)
+(global-set-key (kbd <span class="mk-str">"M-x"</span>) 'smex)
+(<span class="mk-kw">rc/require</span> 'typst-ts-mode)
 
-<span class="gd-cmt">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
-(define-key evil-normal-state-map (kbd <span class="gd-str">"&lt;escape&gt;"</span>)
-  (<span class="gd-kw">lambda</span> () (<span class="gd-kw">interactive</span>) (save-some-buffers t)))</pre>
+<span class="mk-cmt">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
+(define-key evil-normal-state-map (kbd <span class="mk-str">"&lt;escape&gt;"</span>)
+  (<span class="mk-kw">lambda</span> () (<span class="mk-kw">interactive</span>) (save-some-buffers <span class="mk-bool">t</span>)))</pre>
         </div>
       </div>
     </div>

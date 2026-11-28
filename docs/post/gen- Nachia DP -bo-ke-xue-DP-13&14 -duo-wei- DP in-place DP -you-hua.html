@@ -95,8 +95,8 @@
       <button type="button" class="tab-action-btn hide-mobile" onclick="window.sistineToggleSidebar()" id="btnTopZen" title="Toggle sidebar window (C-x 1 / z)">
         <span>C-x 1</span>
       </button>
-      <button type="button" class="tab-action-btn" onclick="(function(){var c=document.documentElement.getAttribute('data-color-mode')==='dark'?'light':'dark';localStorage.setItem('sistine_theme_v2',c);window.sistineToggleTheme();})()" id="btnTopTheme" title="Switch Gruber Darker / Gruber Paper">
-        <span id="themeLabelSpan">Darker</span>
+      <button type="button" class="tab-action-btn" onclick="(function(){var c=document.documentElement.getAttribute('data-color-mode')==='dark'?'light':'dark';localStorage.setItem('sistine_theme_v2',c);window.sistineToggleTheme();})()" id="btnTopTheme" title="Switch Monokai / Paper">
+        <span id="themeLabelSpan">Monokai</span>
       </button>
       <a href="../rss.xml" target="_blank" rel="noopener" class="tab-action-btn hide-mobile" id="buttonRSS" title="RSS Feed">
         <span>RSS</span>
@@ -118,11 +118,11 @@
       <section class="sidebar-buffer-section profile-hero-box">
         <div class="buffer-section-header">
           <span class="buffer-section-title">*whoami.el*</span>
-          <span>gruber-darker</span>
+          <span>monokai</span>
         </div>
         <div class="profile-identity-row">
           <a href="../index.html" title="Home">
-            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="profile-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%23101010%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffdd33%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
+            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="profile-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%231e1f1c%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23e6db74%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
           </a>
           <div class="profile-title-wrap">
             <a href="../index.html" class="site-title-link">
@@ -134,7 +134,7 @@
         <div class="elisp-bio">
           <div>;; QQ3034019410——Atcoder:SistineFibel</div>
           <div>(<span class="el-kw">setq</span> major-interests '(<span class="el-sym">ICPC</span> <span class="el-sym">DP</span> <span class="el-sym">C++20</span> <span class="el-sym">OCaml</span>))</div>
-          <div>(<span class="el-kw">rc/require-theme</span> '<span class="el-str">gruber-darker</span>)</div>
+          <div>(<span class="el-kw">load-theme</span> '<span class="el-str">monokai</span> <span class="mk-bool">t</span>)</div>
         </div>
 
         <nav class="profile-links-row" aria-label="External & Quick Links">
@@ -282,47 +282,47 @@ dp_j := max_{0 \lt k \lt j} \set{(dp_k + a_j)[h_k \lt h_j]}
 <p>于是可以把艾弗森括号提前，\(a_j\) 提出来得到： \(dp_j := a_j + max_{0 \lt k \lt j, h_k \lt h_j} dp_k\)</p>
 <p>这便是一个含偏序约束的 RMQ 问题，可以用 \(h\) 为基准的 Segtree 动态修改查询！</p>
 <p>于是可以写出代码：</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">struct</span> <span class="gd-ty">SegmentTree</span>{ <span class="gd-cmt">// zkw Segtree</span>
-    <span class="gd-ty">ll</span> size = 1;
-    <span class="gd-ty">vector</span>&lt;<span class="gd-ty">ll</span>&gt; data;
-    SegmentTree(<span class="gd-ty">ll</span> n){
-        <span class="gd-kw">while</span>(size &lt; n) size *= 2;
-        data.assign(size * 2, -<span class="gd-cst">LINF</span>);
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-kw">struct</span> <span class="mk-ty">SegmentTree</span>{ <span class="mk-cmt">// zkw Segtree</span>
+    <span class="mk-ty">ll</span> size = <span class="mk-num">1</span>;
+    <span class="mk-ty">vector</span>&lt;<span class="mk-ty">ll</span>&gt; data;
+    <span class="mk-ty">SegmentTree</span>(<span class="mk-ty">ll</span> n){
+        <span class="mk-kw">while</span>(<span class="mk-fn">size</span> &lt; n) size *= <span class="mk-num">2</span>;
+        data.<span class="mk-fn">assign</span>(size * <span class="mk-num">2</span>, -<span class="mk-num">LINF</span>);
     }
-    <span class="gd-ty">void</span> <span class="gd-fn">update</span>(<span class="gd-ty">ll</span> at){
-        <span class="gd-kw">while</span>(at /= 2) data[at] = max(data[at * 2], data[at * 2 + 1]);
+    <span class="mk-ty">void</span> <span class="mk-fn">update</span>(<span class="mk-ty">ll</span> at){
+        <span class="mk-kw">while</span>(at /= <span class="mk-num">2</span>) data[at] = <span class="mk-fn">max</span>(data[at * <span class="mk-num">2</span>], data[at * <span class="mk-num">2</span> + <span class="mk-num">1</span>]);
     }
-    <span class="gd-ty">void</span> <span class="gd-ty">set</span>(<span class="gd-ty">ll</span> at, <span class="gd-ty">ll</span> val){
+    <span class="mk-ty">void</span> <span class="mk-ty">set</span>(<span class="mk-ty">ll</span> at, <span class="mk-ty">ll</span> val){
         at += size;
-        chmax(data[at], val);
+        <span class="mk-fn">chmax</span>(data[at], val);
         update(at);
     }
-    <span class="gd-ty">ll</span> <span class="gd-fn">get</span>(<span class="gd-ty">ll</span> l, <span class="gd-ty">ll</span> r){
-        <span class="gd-ty">ll</span> ans = -<span class="gd-cst">LINF</span>;
+    <span class="mk-ty">ll</span> <span class="mk-fn">get</span>(<span class="mk-ty">ll</span> l, <span class="mk-ty">ll</span> r){
+        <span class="mk-ty">ll</span> ans = -<span class="mk-num">LINF</span>;
         l += size; r += size;
-        <span class="gd-kw">for</span>(; l &lt; r; l /= 2, r /= 2){
-            <span class="gd-kw">if</span>(l &amp; 1) chmax(ans, data[l++]);
-            <span class="gd-kw">if</span>(r &amp; 1) chmax(ans, data[--r]);
+        <span class="mk-kw">for</span>(; l &lt; r; l /= <span class="mk-num">2</span>, r /= <span class="mk-num">2</span>){
+            <span class="mk-kw">if</span>(l &amp; <span class="mk-num">1</span>) <span class="mk-fn">chmax</span>(ans, data[l++]);
+            <span class="mk-kw">if</span>(r &amp; <span class="mk-num">1</span>) <span class="mk-fn">chmax</span>(ans, data[--r]);
         }
-        <span class="gd-kw">return</span> ans;
+        <span class="mk-kw">return</span> ans;
     }
 };
 
-<span class="gd-kw">auto</span> Mainsol = [](){
-  INT(N);
-  VEC(I, h, N);
-  VEC(<span class="gd-ty">ll</span>, a, N);
-  SegmentTree H(N + 10);
-  <span class="gd-ty">ll</span> ans = a[0];
-  H.<span class="gd-ty">set</span>(h[0], ans);
-  <span class="gd-kw">rep</span>(i, 1, N) {
-  	<span class="gd-ty">ll</span> prev = H.get(0, h[i]);
-  	<span class="gd-kw">if</span>(prev &lt;= 0) prev = 0;
+<span class="mk-kw">auto</span> <span class="mk-ty">Mainsol</span> = [](){
+  <span class="mk-pp">INT</span>(N);
+  <span class="mk-pp">VEC</span>(<span class="mk-ty">I</span>, h, N);
+  <span class="mk-pp">VEC</span>(<span class="mk-ty">ll</span>, a, N);
+  <span class="mk-ty">SegmentTree</span> H(N + <span class="mk-num">10</span>);
+  <span class="mk-ty">ll</span> ans = a[<span class="mk-num">0</span>];
+  H.<span class="mk-ty">set</span>(h[<span class="mk-num">0</span>], ans);
+  <span class="mk-kw">rep</span>(i, <span class="mk-num">1</span>, N) {
+  	<span class="mk-ty">ll</span> prev = H.<span class="mk-fn">get</span>(<span class="mk-num">0</span>, h[i]);
+  	<span class="mk-kw">if</span>(prev &lt;= <span class="mk-num">0</span>) prev = <span class="mk-num">0</span>;
   	ans = prev + a[i];
-  	H.<span class="gd-ty">set</span>(h[i], ans); 
+  	H.<span class="mk-ty">set</span>(h[i], ans); 
   }
-  out(H.get(0, N + 1)); <span class="gd-cmt">// 这里注意，并不是最后的 ans 就是最优的，因为</span>
-    <span class="gd-cmt">// 因为最大值不一定 一定包含 A_{n-1} ，所以需要查询 H \in [1, N] 里面的最值</span>
+  <span class="mk-pp">out</span>(H.<span class="mk-fn">get</span>(<span class="mk-num">0</span>, N + <span class="mk-num">1</span>)); <span class="mk-cmt">// 这里注意，并不是最后的 ans 就是最优的，因为</span>
+    <span class="mk-cmt">// 因为最大值不一定 一定包含 A_{n-1} ，所以需要查询 H \in [1, N] 里面的最值</span>
 };</pre></div>
 <h4>扩展阅读与例题</h4>
 <p><a href="https://tsutaj.hatenablog.com/entry/2017/12/09/000000">动态规划中的空间复杂度削减技巧 - hogecoder --- 動的計画法における空間計算量削減テク - hogecoder</a> “竞赛编程!!”竞赛编程 Advent Calendar 2017 第 9 天的文章</p>
@@ -332,68 +332,68 @@ dp_j := max_{0 \lt k \lt j} \set{(dp_k + a_j)[h_k \lt h_j]}
 <h5>MID</h5>
 <p><a href="https://atcoder.jp/contests/tdpc/tasks/tdpc_target">K - ターゲット</a></p>
 <p>化简式子之后变为 LIS 问题</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">auto</span> Mainsol = [](){
-  INT(N);
-  v&lt;<span class="gd-ty">pll</span>&gt; a(N);
-  v&lt;<span class="gd-ty">ll</span>&gt; val(N);
-  <span class="gd-kw">rep</span>(i, N) {
-  	LL(x, r);
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-kw">auto</span> <span class="mk-ty">Mainsol</span> = [](){
+  <span class="mk-pp">INT</span>(N);
+  <span class="mk-ty">v</span>&lt;<span class="mk-ty">pll</span>&gt; a(N);
+  <span class="mk-ty">v</span>&lt;<span class="mk-ty">ll</span>&gt; val(N);
+  <span class="mk-kw">rep</span>(i, N) {
+  	<span class="mk-pp">LL</span>(x, r);
   	a[i] = {x - r, x + r};
 		val[i] = x + r;
   }
-  uniq(val);
-  <span class="gd-ty">ll</span> M = sz(val);
+  <span class="mk-fn">uniq</span>(val);
+  <span class="mk-ty">ll</span> M = sz(val);
 
-  sor(a, [](<span class="gd-kw">auto</span> A, <span class="gd-kw">auto</span> B){
-  	<span class="gd-kw">if</span>(A.fst != B.fst) <span class="gd-kw">return</span> A.fst &lt; B.fst;
-  	<span class="gd-kw">else</span> <span class="gd-kw">return</span> A.snd &lt; B.snd;
+  <span class="mk-fn">sor</span>(a, [](<span class="mk-kw">auto</span> A, <span class="mk-kw">auto</span> B){
+  	<span class="mk-kw">if</span>(A.fst != B.fst) <span class="mk-kw">return</span> A.<span class="mk-fn">fst</span> &lt; B.fst;
+  	<span class="mk-kw">else</span> <span class="mk-kw">return</span> A.<span class="mk-fn">snd</span> &lt; B.snd;
   });
-  SegmentTree H(M + 10);
-  <span class="gd-ty">ll</span> ans = 0;
+  <span class="mk-ty">SegmentTree</span> H(M + <span class="mk-num">10</span>);
+  <span class="mk-ty">ll</span> ans = <span class="mk-num">0</span>;
 
-  <span class="gd-kw">rep</span>(i, N) {
-  	<span class="gd-ty">ll</span> r = a[i].snd;
-		<span class="gd-ty">ll</span> idx = lower_bound(all(val), r) - begin(val);
-		<span class="gd-ty">ll</span> prev = H.get(idx + 1, M + 2);
-		chmax(prev, 0);
-		H.<span class="gd-ty">set</span>(idx, prev + 1);
-		chmax(ans, prev + 1);
+  <span class="mk-kw">rep</span>(i, N) {
+  	<span class="mk-ty">ll</span> r = a[i].snd;
+		<span class="mk-ty">ll</span> idx = <span class="mk-fn">lower_bound</span>(<span class="mk-pp">all</span>(val), r) - <span class="mk-fn">begin</span>(val);
+		<span class="mk-ty">ll</span> prev = H.<span class="mk-fn">get</span>(idx + <span class="mk-num">1</span>, M + <span class="mk-num">2</span>);
+		<span class="mk-fn">chmax</span>(prev, <span class="mk-num">0</span>);
+		H.<span class="mk-ty">set</span>(idx, prev + <span class="mk-num">1</span>);
+		<span class="mk-fn">chmax</span>(ans, prev + <span class="mk-num">1</span>);
   }
-  out(H.get(0, M + 1));
+  <span class="mk-pp">out</span>(H.<span class="mk-fn">get</span>(<span class="mk-num">0</span>, M + <span class="mk-num">1</span>));
 };</pre></div>
 <h5>Hard</h5>
 <p><a href="https://atcoder.jp/contests/arc073/tasks/arc073_d">AtCoder ARC073 F - Many Moves</a></p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">auto</span> Mainsol = [](){
-  LL(N, Q, A, B);
-  v&lt;<span class="gd-ty">ll</span>&gt; x(Q + 1);
-  x[0] = A;
-  <span class="gd-kw">rep</span>(i, 1, Q + 1) {
-  	in(x[i]);
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-kw">auto</span> <span class="mk-ty">Mainsol</span> = [](){
+  <span class="mk-pp">LL</span>(N, Q, A, B);
+  <span class="mk-ty">v</span>&lt;<span class="mk-ty">ll</span>&gt; x(Q + <span class="mk-num">1</span>);
+  x[<span class="mk-num">0</span>] = A;
+  <span class="mk-kw">rep</span>(i, <span class="mk-num">1</span>, Q + <span class="mk-num">1</span>) {
+  	<span class="mk-pp">in</span>(x[i]);
   }
 
-  SegmentTree stt(N + 1), stv1(N + 1), stv2(N + 1);
-  stt.<span class="gd-ty">set</span>(B, 0);
-  stv1.<span class="gd-ty">set</span>(B, 0 - B);
-  stv2.<span class="gd-ty">set</span>(B, B);
+  <span class="mk-ty">SegmentTree</span> stt(N + <span class="mk-num">1</span>), stv1(N + <span class="mk-num">1</span>), stv2(N + <span class="mk-num">1</span>);
+  stt.<span class="mk-ty">set</span>(B, <span class="mk-num">0</span>);
+  stv1.<span class="mk-ty">set</span>(B, <span class="mk-num">0</span> - B);
+  stv2.<span class="mk-ty">set</span>(B, B);
 
-  <span class="gd-ty">ll</span> add = 0;
+  <span class="mk-ty">ll</span> add = <span class="mk-num">0</span>;
 
-  <span class="gd-kw">rep</span>(i, 1, Q + 1) {
-  	<span class="gd-ty">ll</span> nowx = x[i], prex = x[i - 1];
-		<span class="gd-ty">ll</span> min1 = stv1.get(1, nowx + 1);
-		<span class="gd-ty">ll</span> res1 = (min1 == <span class="gd-cst">LINF</span>) ? <span class="gd-cst">LINF</span> : min1 + add + nowx;
-		<span class="gd-ty">ll</span> min2 = stv2.get(nowx + 1, N + 1);
-		<span class="gd-ty">ll</span> res2 = (min2 == <span class="gd-cst">LINF</span>) ? <span class="gd-cst">LINF</span> : min2 + add - nowx;
-		<span class="gd-ty">ll</span> <span class="gd-ty">V</span> = min(res1, res2);
-		add += abs(nowx - prex);
-		<span class="gd-kw">if</span>(<span class="gd-ty">V</span> &lt; <span class="gd-cst">LINF</span>) {
-			<span class="gd-ty">ll</span> nxt = <span class="gd-ty">V</span> - add;
-			stt.<span class="gd-ty">set</span>(prex, nxt);
-			stv1.<span class="gd-ty">set</span>(prex, nxt - prex);
-			stv2.<span class="gd-ty">set</span>(prex, nxt + prex);
+  <span class="mk-kw">rep</span>(i, <span class="mk-num">1</span>, Q + <span class="mk-num">1</span>) {
+  	<span class="mk-ty">ll</span> nowx = x[i], prex = x[i - <span class="mk-num">1</span>];
+		<span class="mk-ty">ll</span> min1 = stv1.<span class="mk-fn">get</span>(<span class="mk-num">1</span>, nowx + <span class="mk-num">1</span>);
+		<span class="mk-ty">ll</span> res1 = (min1 == <span class="mk-num">LINF</span>) ? <span class="mk-num">LINF</span> : min1 + add + nowx;
+		<span class="mk-ty">ll</span> min2 = stv2.<span class="mk-fn">get</span>(nowx + <span class="mk-num">1</span>, N + <span class="mk-num">1</span>);
+		<span class="mk-ty">ll</span> res2 = (min2 == <span class="mk-num">LINF</span>) ? <span class="mk-num">LINF</span> : min2 + add - nowx;
+		<span class="mk-ty">ll</span> <span class="mk-ty">V</span> = <span class="mk-fn">min</span>(res1, res2);
+		add += <span class="mk-fn">abs</span>(nowx - prex);
+		<span class="mk-kw">if</span>(<span class="mk-ty">V</span> &lt; <span class="mk-num">LINF</span>) {
+			<span class="mk-ty">ll</span> nxt = <span class="mk-ty">V</span> - add;
+			stt.<span class="mk-ty">set</span>(prex, nxt);
+			stv1.<span class="mk-ty">set</span>(prex, nxt - prex);
+			stv2.<span class="mk-ty">set</span>(prex, nxt + prex);
 		}
   }
-  out(stt.get(1, N + 1) + add);
+  <span class="mk-pp">out</span>(stt.<span class="mk-fn">get</span>(<span class="mk-num">1</span>, N + <span class="mk-num">1</span>) + add);
 
 };</pre></div>
 </div>
@@ -429,7 +429,7 @@ dp_j := max_{0 \lt k \lt j} \set{(dp_k + a_j)[h_k \lt h_j]}
       <footer class="emacs-buffer-footer" id="footer">
         <div class="footer-left">
   <span>;; Copyright &copy; <span id="copyrightYear"></span> <a href="../index.html">SISTINE=Blog</a></span>
-  <span> • Theme: gruber-darker (GNU Emacs)</span>
+  <span> • Theme: monokai (GNU Emacs)</span>
 </div>
 <div class="footer-right"><span id="runday"></span><span>Powered by <a href="https://github.com/Meekdai/Gmeek" target="_blank" rel="noopener">Gmeek</a></span>
 </div>
@@ -527,18 +527,18 @@ dp_j := max_{0 \lt k \lt j} \set{(dp_k + a_j)[h_k \lt h_j]}
                 <span class="code-mode-label">acm-c++-mode • formula.c</span>
                 <span>C99 Projection</span>
               </div>
-              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="gd-cmt">// Pure perspective projection without matrices:</span>
-<span class="gd-ty">Vec2</span> <span class="gd-fn">project</span>(<span class="gd-ty">Vec3</span> p) {
-    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
+              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="mk-cmt">// Pure perspective projection without matrices:</span>
+<span class="mk-ty">Vec2</span> <span class="mk-fn">project</span>(<span class="mk-ty">Vec3</span> p) {
+    <span class="mk-kw">return</span> (<span class="mk-ty">Vec2</span>){
         .x = p.x / p.z,
         .y = p.y / p.z,
     };
 }
 
-<span class="gd-ty">Vec2</span> <span class="gd-fn">screen</span>(<span class="gd-ty">Vec2</span> p, <span class="gd-ty">float</span> w, <span class="gd-ty">float</span> h) {
-    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
-        .x = (p.x + 1.0f) * 0.5f * w,
-        .y = (1.0f - (p.y + 1.0f) * 0.5f) * h,
+<span class="mk-ty">Vec2</span> <span class="mk-fn">screen</span>(<span class="mk-ty">Vec2</span> p, <span class="mk-ty">float</span> w, <span class="mk-ty">float</span> h) {
+    <span class="mk-kw">return</span> (<span class="mk-ty">Vec2</span>){
+        .x = (p.x + <span class="mk-num">1.0f</span>) * <span class="mk-num">0.5f</span> * w,
+        .y = (<span class="mk-num">1.0f</span> - (p.y + <span class="mk-num">1.0f</span>) * <span class="mk-num">0.5f</span>) * h,
     };
 }</pre>
             </div>
@@ -553,40 +553,39 @@ dp_j := max_{0 \lt k \lt j} \set{(dp_k + a_j)[h_k \lt h_j]}
     <div class="ivy-posframe wide-modal">
       <div class="ivy-header" style="justify-content:space-between;">
         <div>
-          <span class="ivy-prompt">*~/.emacs*</span>
-          <span style="color:var(--gd-quartz);font-size:12px;"> — SistineFibel-2006/CODE/.emacs (emacs-lisp-mode)</span>
+          <span class="ivy-prompt">*~/.emacs.d*</span>
+          <span style="color:var(--gd-quartz);font-size:12px;"> — Sistine's Emacs Configuration (emacs-lisp-mode)</span>
         </div>
         <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
       </div>
       <div class="modal-buffer-body">
         <div class="code-buffer-frame" style="margin:0;">
           <div class="code-buffer-bar">
-            <span class="code-mode-label">emacs-lisp-mode • ~/.emacs</span>
+            <span class="code-mode-label">emacs-lisp-mode • ~/.emacs.d/init.el</span>
             <a href="https://github.com/SistineFibel-2006/CODE/blob/main/.emacs" target="_blank" rel="noopener">View on GitHub &rarr;</a>
           </div>
-          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="gd-cmt">;; Sistine's Emacs Setup (Gruber Darker + Relative Line Numbers)</span>
-(menu-bar-mode 0)
-(tool-bar-mode 0)
-(scroll-bar-mode 0)
-(column-number-mode 1)
+          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="mk-cmt">;; Sistine's Emacs Setup (Monokai + Relative Line Numbers + ACM C++)</span>
+(menu-bar-mode <span class="mk-num">0</span>)
+(tool-bar-mode <span class="mk-num">0</span>)
+(scroll-bar-mode <span class="mk-num">0</span>)
+(column-number-mode <span class="mk-num">1</span>)
 (global-display-line-numbers-mode)
-(add-to-list 'default-frame-alist '(font . <span class="gd-str">"Fira Code Retina"</span>))
+(add-to-list 'default-frame-alist '(font . <span class="mk-str">"Fira Code Retina"</span>))
 
-(<span class="gd-kw">rc/require-theme</span> 'gruber-darker)
-(<span class="gd-kw">with-eval-after-load</span> 'org (global-org-modern-mode))
-(ivy-posframe-mode 1)
+(<span class="mk-kw">load-theme</span> 'monokai <span class="mk-bool">t</span>)
+(<span class="mk-kw">with-eval-after-load</span> 'org (global-org-modern-mode))
+(ivy-posframe-mode <span class="mk-num">1</span>)
 
-<span class="gd-cmt">;; Relative line numbers &amp; major modes</span>
+<span class="mk-cmt">;; Relative line numbers &amp; major modes</span>
 '(display-line-numbers-type 'relative)
-(<span class="gd-kw">require</span> 'simpc-mode)
-(add-to-list 'auto-mode-alist '(<span class="gd-str">"\\.[hc]\\(pp\\)?\\'"</span> . simpc-mode))
-(<span class="gd-kw">rc/require</span> 'smex)
-(global-set-key (kbd <span class="gd-str">"M-x"</span>) 'smex)
-(<span class="gd-kw">rc/require</span> 'typst-ts-mode)
+(<span class="mk-kw">require</span> 'c++-ts-mode)
+(<span class="mk-kw">rc/require</span> 'smex)
+(global-set-key (kbd <span class="mk-str">"M-x"</span>) 'smex)
+(<span class="mk-kw">rc/require</span> 'typst-ts-mode)
 
-<span class="gd-cmt">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
-(define-key evil-normal-state-map (kbd <span class="gd-str">"&lt;escape&gt;"</span>)
-  (<span class="gd-kw">lambda</span> () (<span class="gd-kw">interactive</span>) (save-some-buffers t)))</pre>
+<span class="mk-cmt">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
+(define-key evil-normal-state-map (kbd <span class="mk-str">"&lt;escape&gt;"</span>)
+  (<span class="mk-kw">lambda</span> () (<span class="mk-kw">interactive</span>) (save-some-buffers <span class="mk-bool">t</span>)))</pre>
         </div>
       </div>
     </div>

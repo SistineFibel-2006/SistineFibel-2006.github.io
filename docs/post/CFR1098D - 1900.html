@@ -387,8 +387,8 @@ void Mainsol() {
       <button type="button" class="tab-action-btn hide-mobile" onclick="window.sistineToggleSidebar()" id="btnTopZen" title="Toggle sidebar window (C-x 1 / z)">
         <span>C-x 1</span>
       </button>
-      <button type="button" class="tab-action-btn" onclick="(function(){var c=document.documentElement.getAttribute('data-color-mode')==='dark'?'light':'dark';localStorage.setItem('sistine_theme_v2',c);window.sistineToggleTheme();})()" id="btnTopTheme" title="Switch Gruber Darker / Gruber Paper">
-        <span id="themeLabelSpan">Darker</span>
+      <button type="button" class="tab-action-btn" onclick="(function(){var c=document.documentElement.getAttribute('data-color-mode')==='dark'?'light':'dark';localStorage.setItem('sistine_theme_v2',c);window.sistineToggleTheme();})()" id="btnTopTheme" title="Switch Monokai / Paper">
+        <span id="themeLabelSpan">Monokai</span>
       </button>
       <a href="../rss.xml" target="_blank" rel="noopener" class="tab-action-btn hide-mobile" id="buttonRSS" title="RSS Feed">
         <span>RSS</span>
@@ -410,11 +410,11 @@ void Mainsol() {
       <section class="sidebar-buffer-section profile-hero-box">
         <div class="buffer-section-header">
           <span class="buffer-section-title">*whoami.el*</span>
-          <span>gruber-darker</span>
+          <span>monokai</span>
         </div>
         <div class="profile-identity-row">
           <a href="../index.html" title="Home">
-            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="profile-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%23101010%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffdd33%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
+            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="profile-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%231e1f1c%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23e6db74%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
           </a>
           <div class="profile-title-wrap">
             <a href="../index.html" class="site-title-link">
@@ -426,7 +426,7 @@ void Mainsol() {
         <div class="elisp-bio">
           <div>;; QQ3034019410——Atcoder:SistineFibel</div>
           <div>(<span class="el-kw">setq</span> major-interests '(<span class="el-sym">ICPC</span> <span class="el-sym">DP</span> <span class="el-sym">C++20</span> <span class="el-sym">OCaml</span>))</div>
-          <div>(<span class="el-kw">rc/require-theme</span> '<span class="el-str">gruber-darker</span>)</div>
+          <div>(<span class="el-kw">load-theme</span> '<span class="el-str">monokai</span> <span class="mk-bool">t</span>)</div>
         </div>
 
         <nav class="profile-links-row" aria-label="External & Quick Links">
@@ -553,110 +553,110 @@ void Mainsol() {
 <p>复杂度是 \(O(N \cdot \log N)\)，瓶颈在于离散化！</p>
 <h4>代码片段</h4>
 <p>该代码无法通过， <code class="notranslate">TL</code>；后者可以通过！</p>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-ty">void</span> <span class="gd-fn">Mainsol</span>() {
-	INT(N);
-	v&lt;I&gt; Xmax(N + 1, -1), Xmin(N + 1, <span class="gd-cst">INF</span>);
-	<span class="gd-ty">set</span>&lt;<span class="gd-ty">int</span>&gt; st;
-	v&lt;I&gt; po;
-	v&lt;I&gt; hasy(N + 2, 0);
-	<span class="gd-kw">rep</span>(N) {
-		INT(x, y);
-		chmax(Xmax[x], y);
-		chmin(Xmin[x], y);
-		hasy[y + 1] = 1;
-		st.is(x);
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-ty">void</span> <span class="mk-ty">Mainsol</span>() {
+	<span class="mk-pp">INT</span>(N);
+	<span class="mk-ty">v</span>&lt;<span class="mk-ty">I</span>&gt; <span class="mk-ty">Xmax</span>(N + <span class="mk-num">1</span>, -<span class="mk-num">1</span>), <span class="mk-ty">Xmin</span>(N + <span class="mk-num">1</span>, <span class="mk-num">INF</span>);
+	<span class="mk-ty">set</span>&lt;<span class="mk-ty">int</span>&gt; st;
+	<span class="mk-ty">v</span>&lt;<span class="mk-ty">I</span>&gt; po;
+	<span class="mk-ty">v</span>&lt;<span class="mk-ty">I</span>&gt; hasy(N + <span class="mk-num">2</span>, <span class="mk-num">0</span>);
+	<span class="mk-kw">rep</span>(N) {
+		<span class="mk-pp">INT</span>(x, y);
+		<span class="mk-fn">chmax</span>(<span class="mk-ty">Xmax</span>[x], y);
+		<span class="mk-fn">chmin</span>(<span class="mk-ty">Xmin</span>[x], y);
+		hasy[y + <span class="mk-num">1</span>] = <span class="mk-num">1</span>;
+		st.<span class="mk-fn">is</span>(x);
 	}
 
-	<span class="gd-kw">rep</span>(i, 1, sz(hasy)) hasy[i] += hasy[i - 1];
-	<span class="gd-kw">each</span>(x, st) {
-		po.pb(x);
+	<span class="mk-kw">rep</span>(i, <span class="mk-num">1</span>, sz(hasy)) hasy[i] += hasy[i - <span class="mk-num">1</span>];
+	<span class="mk-kw">each</span>(x, st) {
+		po.<span class="mk-fn">pb</span>(x);
 	}
-	v&lt;I&gt; Lmax(N + 1, -1), Lmin(N + 1, <span class="gd-cst">INF</span>), Rmax(N + 1, -1), Rmin(N + 1, <span class="gd-cst">INF</span>);
-	I lsti = 0;
-	<span class="gd-kw">each</span>(i, po) {
-		Lmax[i] = Xmax[i];
-		Lmin[i] = Xmin[i];
-		<span class="gd-kw">if</span>(lsti) {
-			chmax(Lmax[i], Lmax[lsti]);
-			chmin(Lmin[i], Lmin[lsti]);
+	<span class="mk-ty">v</span>&lt;<span class="mk-ty">I</span>&gt; <span class="mk-ty">Lmax</span>(N + <span class="mk-num">1</span>, -<span class="mk-num">1</span>), <span class="mk-ty">Lmin</span>(N + <span class="mk-num">1</span>, <span class="mk-num">INF</span>), <span class="mk-ty">Rmax</span>(N + <span class="mk-num">1</span>, -<span class="mk-num">1</span>), <span class="mk-ty">Rmin</span>(N + <span class="mk-num">1</span>, <span class="mk-num">INF</span>);
+	<span class="mk-ty">I</span> lsti = <span class="mk-num">0</span>;
+	<span class="mk-kw">each</span>(i, po) {
+		<span class="mk-ty">Lmax</span>[i] = <span class="mk-ty">Xmax</span>[i];
+		<span class="mk-ty">Lmin</span>[i] = <span class="mk-ty">Xmin</span>[i];
+		<span class="mk-kw">if</span>(lsti) {
+			<span class="mk-fn">chmax</span>(<span class="mk-ty">Lmax</span>[i], <span class="mk-ty">Lmax</span>[lsti]);
+			<span class="mk-fn">chmin</span>(<span class="mk-ty">Lmin</span>[i], <span class="mk-ty">Lmin</span>[lsti]);
 		}
 		lsti = i;
 	}
-	<span class="gd-kw">auto</span> poo = po;
-	rev(po);
-	lsti = 0;
-	<span class="gd-kw">each</span>(i, po) {
-		Rmax[i] = Xmax[i];
-		Rmin[i] = Xmin[i];
-		<span class="gd-kw">if</span>(lsti) {
-			chmax(Rmax[i], Rmax[lsti]);
-			chmin(Rmin[i], Rmin[lsti]);
+	<span class="mk-kw">auto</span> poo = po;
+	<span class="mk-fn">rev</span>(po);
+	lsti = <span class="mk-num">0</span>;
+	<span class="mk-kw">each</span>(i, po) {
+		<span class="mk-ty">Rmax</span>[i] = <span class="mk-ty">Xmax</span>[i];
+		<span class="mk-ty">Rmin</span>[i] = <span class="mk-ty">Xmin</span>[i];
+		<span class="mk-kw">if</span>(lsti) {
+			<span class="mk-fn">chmax</span>(<span class="mk-ty">Rmax</span>[i], <span class="mk-ty">Rmax</span>[lsti]);
+			<span class="mk-fn">chmin</span>(<span class="mk-ty">Rmin</span>[i], <span class="mk-ty">Rmin</span>[lsti]);
 		}
 		lsti = i;
 	}
- 	swap(po, poo);
-	<span class="gd-ty">ll</span> ans = 0;
-	<span class="gd-kw">rep</span>(j, sz(po) - 1) {
-		<span class="gd-ty">int</span> i = po[j], ii = po[j + 1];
-		I hi = min(Lmax[i], Rmax[ii]);
-		I lo = max(Lmin[i], Rmin[ii]);
-		<span class="gd-ty">ll</span> tt = hasy[hi] - hasy[lo];
+ 	<span class="mk-fn">swap</span>(po, poo);
+	<span class="mk-ty">ll</span> ans = <span class="mk-num">0</span>;
+	<span class="mk-kw">rep</span>(j, sz(po) - <span class="mk-num">1</span>) {
+		<span class="mk-ty">int</span> i = po[j], ii = po[j + <span class="mk-num">1</span>];
+		<span class="mk-ty">I</span> hi = <span class="mk-fn">min</span>(<span class="mk-ty">Lmax</span>[i], <span class="mk-ty">Rmax</span>[ii]);
+		<span class="mk-ty">I</span> lo = <span class="mk-fn">max</span>(<span class="mk-ty">Lmin</span>[i], <span class="mk-ty">Rmin</span>[ii]);
+		<span class="mk-ty">ll</span> tt = hasy[hi] - hasy[lo];
 		dbg(j, i, ii, hi, lo, tt);
-		<span class="gd-kw">if</span>(hi &lt;= lo) <span class="gd-kw">continue</span>;
+		<span class="mk-kw">if</span>(hi &lt;= lo) <span class="mk-kw">continue</span>;
 		ans += tt;
 	}
-	out(ans);
+	<span class="mk-pp">out</span>(ans);
 }</pre></div>
-<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-ty">void</span> <span class="gd-fn">Mainsol</span>() {
-	INT(N);
-	v&lt;I&gt; Xmax(N + 1, -1), Xmin(N + 1, <span class="gd-cst">INF</span>);
-	v&lt;I&gt; po;
-	v&lt;I&gt; ppp;
-	v&lt;I&gt; hasy(N + 2, 0);
-	<span class="gd-kw">rep</span>(N) {
-		INT(x, y);
-		chmax(Xmax[x], y);
-		chmin(Xmin[x], y);
-		hasy[y + 1] = 1;
-		po.push_back(x);
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-ty">void</span> <span class="mk-ty">Mainsol</span>() {
+	<span class="mk-pp">INT</span>(N);
+	<span class="mk-ty">v</span>&lt;<span class="mk-ty">I</span>&gt; <span class="mk-ty">Xmax</span>(N + <span class="mk-num">1</span>, -<span class="mk-num">1</span>), <span class="mk-ty">Xmin</span>(N + <span class="mk-num">1</span>, <span class="mk-num">INF</span>);
+	<span class="mk-ty">v</span>&lt;<span class="mk-ty">I</span>&gt; po;
+	<span class="mk-ty">v</span>&lt;<span class="mk-ty">I</span>&gt; ppp;
+	<span class="mk-ty">v</span>&lt;<span class="mk-ty">I</span>&gt; hasy(N + <span class="mk-num">2</span>, <span class="mk-num">0</span>);
+	<span class="mk-kw">rep</span>(N) {
+		<span class="mk-pp">INT</span>(x, y);
+		<span class="mk-fn">chmax</span>(<span class="mk-ty">Xmax</span>[x], y);
+		<span class="mk-fn">chmin</span>(<span class="mk-ty">Xmin</span>[x], y);
+		hasy[y + <span class="mk-num">1</span>] = <span class="mk-num">1</span>;
+		po.<span class="mk-fn">push_back</span>(x);
 	}
-	<span class="gd-kw">rep</span>(i, 1, sz(hasy)) hasy[i] += hasy[i - 1];
-	uniq(po);
-	v&lt;I&gt; Lmax(N + 1, -1), Lmin(N + 1, <span class="gd-cst">INF</span>), Rmax(N + 1, -1), Rmin(N + 1, <span class="gd-cst">INF</span>);
-	I lsti = 0;
-	<span class="gd-kw">each</span>(i, po) {
-		Lmax[i] = Xmax[i];
-		Lmin[i] = Xmin[i];
-		<span class="gd-kw">if</span>(lsti) {
-			chmax(Lmax[i], Lmax[lsti]);
-			chmin(Lmin[i], Lmin[lsti]);
+	<span class="mk-kw">rep</span>(i, <span class="mk-num">1</span>, sz(hasy)) hasy[i] += hasy[i - <span class="mk-num">1</span>];
+	<span class="mk-fn">uniq</span>(po);
+	<span class="mk-ty">v</span>&lt;<span class="mk-ty">I</span>&gt; <span class="mk-ty">Lmax</span>(N + <span class="mk-num">1</span>, -<span class="mk-num">1</span>), <span class="mk-ty">Lmin</span>(N + <span class="mk-num">1</span>, <span class="mk-num">INF</span>), <span class="mk-ty">Rmax</span>(N + <span class="mk-num">1</span>, -<span class="mk-num">1</span>), <span class="mk-ty">Rmin</span>(N + <span class="mk-num">1</span>, <span class="mk-num">INF</span>);
+	<span class="mk-ty">I</span> lsti = <span class="mk-num">0</span>;
+	<span class="mk-kw">each</span>(i, po) {
+		<span class="mk-ty">Lmax</span>[i] = <span class="mk-ty">Xmax</span>[i];
+		<span class="mk-ty">Lmin</span>[i] = <span class="mk-ty">Xmin</span>[i];
+		<span class="mk-kw">if</span>(lsti) {
+			<span class="mk-fn">chmax</span>(<span class="mk-ty">Lmax</span>[i], <span class="mk-ty">Lmax</span>[lsti]);
+			<span class="mk-fn">chmin</span>(<span class="mk-ty">Lmin</span>[i], <span class="mk-ty">Lmin</span>[lsti]);
 		}
 		lsti = i;
 	}
-	<span class="gd-kw">auto</span> poo = po;
-	rev(po);
-	lsti = 0;
-	<span class="gd-kw">each</span>(i, po) {
-		Rmax[i] = Xmax[i];
-		Rmin[i] = Xmin[i];
-		<span class="gd-kw">if</span>(lsti) {
-			chmax(Rmax[i], Rmax[lsti]);
-			chmin(Rmin[i], Rmin[lsti]);
+	<span class="mk-kw">auto</span> poo = po;
+	<span class="mk-fn">rev</span>(po);
+	lsti = <span class="mk-num">0</span>;
+	<span class="mk-kw">each</span>(i, po) {
+		<span class="mk-ty">Rmax</span>[i] = <span class="mk-ty">Xmax</span>[i];
+		<span class="mk-ty">Rmin</span>[i] = <span class="mk-ty">Xmin</span>[i];
+		<span class="mk-kw">if</span>(lsti) {
+			<span class="mk-fn">chmax</span>(<span class="mk-ty">Rmax</span>[i], <span class="mk-ty">Rmax</span>[lsti]);
+			<span class="mk-fn">chmin</span>(<span class="mk-ty">Rmin</span>[i], <span class="mk-ty">Rmin</span>[lsti]);
 		}
 		lsti = i;
 	}
- 	swap(po, poo);
-	<span class="gd-ty">ll</span> ans = 0;
-	<span class="gd-kw">rep</span>(j, sz(po) - 1) {
-		<span class="gd-ty">int</span> i = po[j], ii = po[j + 1];
-		I hi = min(Lmax[i], Rmax[ii]);
-		I lo = max(Lmin[i], Rmin[ii]);
-		<span class="gd-ty">ll</span> tt = hasy[hi] - hasy[lo];
+ 	<span class="mk-fn">swap</span>(po, poo);
+	<span class="mk-ty">ll</span> ans = <span class="mk-num">0</span>;
+	<span class="mk-kw">rep</span>(j, sz(po) - <span class="mk-num">1</span>) {
+		<span class="mk-ty">int</span> i = po[j], ii = po[j + <span class="mk-num">1</span>];
+		<span class="mk-ty">I</span> hi = <span class="mk-fn">min</span>(<span class="mk-ty">Lmax</span>[i], <span class="mk-ty">Rmax</span>[ii]);
+		<span class="mk-ty">I</span> lo = <span class="mk-fn">max</span>(<span class="mk-ty">Lmin</span>[i], <span class="mk-ty">Rmin</span>[ii]);
+		<span class="mk-ty">ll</span> tt = hasy[hi] - hasy[lo];
 		dbg(j, i, ii, hi, lo, tt);
-		<span class="gd-kw">if</span>(hi &lt;= lo) <span class="gd-kw">continue</span>;
+		<span class="mk-kw">if</span>(hi &lt;= lo) <span class="mk-kw">continue</span>;
 		ans += tt;
 	}
-	out(ans);
+	<span class="mk-pp">out</span>(ans);
 }</pre></div>
 </div>
 
@@ -691,7 +691,7 @@ void Mainsol() {
       <footer class="emacs-buffer-footer" id="footer">
         <div class="footer-left">
   <span>;; Copyright &copy; <span id="copyrightYear"></span> <a href="../index.html">SISTINE=Blog</a></span>
-  <span> • Theme: gruber-darker (GNU Emacs)</span>
+  <span> • Theme: monokai (GNU Emacs)</span>
 </div>
 <div class="footer-right"><span id="runday"></span><span>Powered by <a href="https://github.com/Meekdai/Gmeek" target="_blank" rel="noopener">Gmeek</a></span>
 </div>
@@ -789,18 +789,18 @@ void Mainsol() {
                 <span class="code-mode-label">acm-c++-mode • formula.c</span>
                 <span>C99 Projection</span>
               </div>
-              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="gd-cmt">// Pure perspective projection without matrices:</span>
-<span class="gd-ty">Vec2</span> <span class="gd-fn">project</span>(<span class="gd-ty">Vec3</span> p) {
-    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
+              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="mk-cmt">// Pure perspective projection without matrices:</span>
+<span class="mk-ty">Vec2</span> <span class="mk-fn">project</span>(<span class="mk-ty">Vec3</span> p) {
+    <span class="mk-kw">return</span> (<span class="mk-ty">Vec2</span>){
         .x = p.x / p.z,
         .y = p.y / p.z,
     };
 }
 
-<span class="gd-ty">Vec2</span> <span class="gd-fn">screen</span>(<span class="gd-ty">Vec2</span> p, <span class="gd-ty">float</span> w, <span class="gd-ty">float</span> h) {
-    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
-        .x = (p.x + 1.0f) * 0.5f * w,
-        .y = (1.0f - (p.y + 1.0f) * 0.5f) * h,
+<span class="mk-ty">Vec2</span> <span class="mk-fn">screen</span>(<span class="mk-ty">Vec2</span> p, <span class="mk-ty">float</span> w, <span class="mk-ty">float</span> h) {
+    <span class="mk-kw">return</span> (<span class="mk-ty">Vec2</span>){
+        .x = (p.x + <span class="mk-num">1.0f</span>) * <span class="mk-num">0.5f</span> * w,
+        .y = (<span class="mk-num">1.0f</span> - (p.y + <span class="mk-num">1.0f</span>) * <span class="mk-num">0.5f</span>) * h,
     };
 }</pre>
             </div>
@@ -815,40 +815,39 @@ void Mainsol() {
     <div class="ivy-posframe wide-modal">
       <div class="ivy-header" style="justify-content:space-between;">
         <div>
-          <span class="ivy-prompt">*~/.emacs*</span>
-          <span style="color:var(--gd-quartz);font-size:12px;"> — SistineFibel-2006/CODE/.emacs (emacs-lisp-mode)</span>
+          <span class="ivy-prompt">*~/.emacs.d*</span>
+          <span style="color:var(--gd-quartz);font-size:12px;"> — Sistine's Emacs Configuration (emacs-lisp-mode)</span>
         </div>
         <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
       </div>
       <div class="modal-buffer-body">
         <div class="code-buffer-frame" style="margin:0;">
           <div class="code-buffer-bar">
-            <span class="code-mode-label">emacs-lisp-mode • ~/.emacs</span>
+            <span class="code-mode-label">emacs-lisp-mode • ~/.emacs.d/init.el</span>
             <a href="https://github.com/SistineFibel-2006/CODE/blob/main/.emacs" target="_blank" rel="noopener">View on GitHub &rarr;</a>
           </div>
-          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="gd-cmt">;; Sistine's Emacs Setup (Gruber Darker + Relative Line Numbers)</span>
-(menu-bar-mode 0)
-(tool-bar-mode 0)
-(scroll-bar-mode 0)
-(column-number-mode 1)
+          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="mk-cmt">;; Sistine's Emacs Setup (Monokai + Relative Line Numbers + ACM C++)</span>
+(menu-bar-mode <span class="mk-num">0</span>)
+(tool-bar-mode <span class="mk-num">0</span>)
+(scroll-bar-mode <span class="mk-num">0</span>)
+(column-number-mode <span class="mk-num">1</span>)
 (global-display-line-numbers-mode)
-(add-to-list 'default-frame-alist '(font . <span class="gd-str">"Fira Code Retina"</span>))
+(add-to-list 'default-frame-alist '(font . <span class="mk-str">"Fira Code Retina"</span>))
 
-(<span class="gd-kw">rc/require-theme</span> 'gruber-darker)
-(<span class="gd-kw">with-eval-after-load</span> 'org (global-org-modern-mode))
-(ivy-posframe-mode 1)
+(<span class="mk-kw">load-theme</span> 'monokai <span class="mk-bool">t</span>)
+(<span class="mk-kw">with-eval-after-load</span> 'org (global-org-modern-mode))
+(ivy-posframe-mode <span class="mk-num">1</span>)
 
-<span class="gd-cmt">;; Relative line numbers &amp; major modes</span>
+<span class="mk-cmt">;; Relative line numbers &amp; major modes</span>
 '(display-line-numbers-type 'relative)
-(<span class="gd-kw">require</span> 'simpc-mode)
-(add-to-list 'auto-mode-alist '(<span class="gd-str">"\\.[hc]\\(pp\\)?\\'"</span> . simpc-mode))
-(<span class="gd-kw">rc/require</span> 'smex)
-(global-set-key (kbd <span class="gd-str">"M-x"</span>) 'smex)
-(<span class="gd-kw">rc/require</span> 'typst-ts-mode)
+(<span class="mk-kw">require</span> 'c++-ts-mode)
+(<span class="mk-kw">rc/require</span> 'smex)
+(global-set-key (kbd <span class="mk-str">"M-x"</span>) 'smex)
+(<span class="mk-kw">rc/require</span> 'typst-ts-mode)
 
-<span class="gd-cmt">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
-(define-key evil-normal-state-map (kbd <span class="gd-str">"&lt;escape&gt;"</span>)
-  (<span class="gd-kw">lambda</span> () (<span class="gd-kw">interactive</span>) (save-some-buffers t)))</pre>
+<span class="mk-cmt">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
+(define-key evil-normal-state-map (kbd <span class="mk-str">"&lt;escape&gt;"</span>)
+  (<span class="mk-kw">lambda</span> () (<span class="mk-kw">interactive</span>) (save-some-buffers <span class="mk-bool">t</span>)))</pre>
         </div>
       </div>
     </div>

@@ -1,93 +1,111 @@
 /* ==========================================================================
-   SISTINE=Blog — Gruber Darker × Sistine's .emacs Theme
+   SISTINE=Blog — Emacs Monokai Theme (matched 1:1 from ~/.emacs.d)
    Fonts: Cantarell + Fira Code + Noto Sans SC
    ========================================================================== */
 
 :root,
 [data-color-mode="dark"],
 [data-color-mode="auto"] {
-  --gd-bg-deep: #101010;
-  --gd-bg: #181818;
-  --gd-bg-soft: #1d1d1d;
-  --gd-bg-panel: #202020;
-  --gd-bg1: #282828;
-  --gd-bg2: #453d41;
-  --gd-bg3: #484848;
-  --gd-bg4: #52494e;
-  --gd-border: #332e30;
-  --gd-border-strong: #453d41;
+  --gd-bg-deep: #1e1f1c;
+  --gd-bg: #272822;
+  --gd-bg-soft: #21221d;
+  --gd-bg-panel: #2d2e27;
+  --gd-bg1: #383a32;
+  --gd-bg2: #49483e;
+  --gd-bg3: #49483e;
+  --gd-bg4: #75715e;
+  --gd-border: #3b3c35;
+  --gd-border-strong: #49483e;
 
-  --gd-fg: #e4e4ef;
-  --gd-fg-bright: #f4f4ff;
-  --gd-white: #ffffff;
-  --gd-muted: #95a99f;
-  --gd-dim: #6e666b;
+  --gd-fg: #f8f8f2;
+  --gd-fg-bright: #ffffff;
+  --gd-white: #f8f8f2;
+  --gd-muted: #9c9884;
+  --gd-dim: #75715e;
 
-  --gd-green: #73c936;
-  --gd-green-dim: rgba(115, 201, 54, 0.14);
-  --gd-yellow: #ffdd33;
-  --gd-yellow-dim: rgba(255, 221, 51, 0.14);
-  --gd-brown: #cc8c3c;
-  --gd-brown-dim: rgba(204, 140, 60, 0.14);
-  --gd-quartz: #95a99f;
-  --gd-niagara: #96a6c8;
-  --gd-niagara-dim: rgba(150, 166, 200, 0.14);
-  --gd-niagara-dark: #303540;
-  --gd-red: #f43841;
-  --gd-red-bright: #ff4f58;
-  --gd-red-dim: rgba(244, 56, 65, 0.15);
+  --gd-green: #a6e22e;
+  --gd-green-dim: rgba(166, 226, 46, 0.14);
+  --gd-mint: #5fe1a8;
+  --gd-mint-dim: rgba(95, 225, 168, 0.14);
+  --gd-yellow: #e6db74;
+  --gd-yellow-dim: rgba(230, 219, 116, 0.15);
+  --gd-cyan: #66d9ef;
+  --gd-cyan-dim: rgba(102, 217, 239, 0.14);
+  --gd-pink: #f92672;
+  --gd-pink-dim: rgba(249, 38, 114, 0.15);
+  --gd-purple: #ae81ff;
+  --gd-purple-dim: rgba(174, 129, 255, 0.15);
 
-  --heat-0: #141414;
-  --heat-1: #213617;
-  --heat-2: #355c20;
-  --heat-3: #52912b;
-  --heat-4: #73c936;
-  --heat-peak: #ffdd33;
+  --gd-brown: #75715e;
+  --gd-brown-dim: rgba(117, 113, 94, 0.18);
+  --gd-quartz: #9c9884;
+  --gd-niagara: #66d9ef;
+  --gd-niagara-dim: rgba(102, 217, 239, 0.14);
+  --gd-niagara-dark: #253338;
+  --gd-red: #f92672;
+  --gd-red-bright: #ff4b8b;
+  --gd-red-dim: rgba(249, 38, 114, 0.15);
+
+  --heat-0: #22231e;
+  --heat-1: #294534;
+  --heat-2: #38754e;
+  --heat-3: #5fe1a8;
+  --heat-4: #a6e22e;
+  --heat-peak: #e6db74;
 
   --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.72);
   color-scheme: dark;
 }
 
 [data-color-mode="light"] {
-  --gd-bg-deep: #ebe7dc;
-  --gd-bg: #f5f2e8;
-  --gd-bg-soft: #efeadd;
-  --gd-bg-panel: #eae4d5;
-  --gd-bg1: #dfd8c6;
-  --gd-bg2: #bfb6a2;
-  --gd-bg3: #d4ccb8;
-  --gd-bg4: #8a8272;
-  --gd-border: #d3cbb8;
-  --gd-border-strong: #b7ae99;
+  --gd-bg-deep: #ebe8de;
+  --gd-bg: #faf8f2;
+  --gd-bg-soft: #f2efe6;
+  --gd-bg-panel: #ece8dc;
+  --gd-bg1: #e1dccd;
+  --gd-bg2: #c4beac;
+  --gd-bg3: #d8d2c0;
+  --gd-bg4: #8a8575;
+  --gd-border: #d8d2c2;
+  --gd-border-strong: #beb7a4;
 
-  --gd-fg: #1f1f1c;
-  --gd-fg-bright: #10100e;
-  --gd-white: #141412;
-  --gd-muted: #58635d;
-  --gd-dim: #7b7466;
+  --gd-fg: #272822;
+  --gd-fg-bright: #11120f;
+  --gd-white: #1b1c18;
+  --gd-muted: #646152;
+  --gd-dim: #7c7868;
 
-  --gd-green: #2d7d14;
-  --gd-green-dim: rgba(45, 125, 20, 0.12);
-  --gd-yellow: #9e6c00;
-  --gd-yellow-dim: rgba(158, 108, 0, 0.13);
-  --gd-brown: #9a5514;
-  --gd-brown-dim: rgba(154, 85, 20, 0.12);
-  --gd-quartz: #4a6157;
-  --gd-niagara: #2f4f7f;
-  --gd-niagara-dim: rgba(47, 79, 127, 0.12);
-  --gd-niagara-dark: #dce3ee;
-  --gd-red: #c42830;
-  --gd-red-bright: #b81d25;
-  --gd-red-dim: rgba(196, 40, 48, 0.12);
+  --gd-green: #4e8a06;
+  --gd-green-dim: rgba(78, 138, 6, 0.12);
+  --gd-mint: #0d8562;
+  --gd-mint-dim: rgba(13, 133, 98, 0.12);
+  --gd-yellow: #8f6800;
+  --gd-yellow-dim: rgba(143, 104, 0, 0.13);
+  --gd-cyan: #007799;
+  --gd-cyan-dim: rgba(0, 119, 153, 0.12);
+  --gd-pink: #d01558;
+  --gd-pink-dim: rgba(208, 21, 88, 0.12);
+  --gd-purple: #6f42c1;
+  --gd-purple-dim: rgba(111, 66, 193, 0.12);
 
-  --heat-0: #e5dfd0;
-  --heat-1: #bfdbaa;
-  --heat-2: #86be62;
-  --heat-3: #4f9928;
-  --heat-4: #2d7d14;
-  --heat-peak: #b87b00;
+  --gd-brown: #75715e;
+  --gd-brown-dim: rgba(117, 113, 94, 0.12);
+  --gd-quartz: #5c594c;
+  --gd-niagara: #007799;
+  --gd-niagara-dim: rgba(0, 119, 153, 0.12);
+  --gd-niagara-dark: #dce8ec;
+  --gd-red: #d01558;
+  --gd-red-bright: #b80f4b;
+  --gd-red-dim: rgba(208, 21, 88, 0.12);
 
-  --shadow-modal: 0 20px 48px rgba(24, 24, 20, 0.2);
+  --heat-0: #e5e1d4;
+  --heat-1: #b8dfc6;
+  --heat-2: #6ec494;
+  --heat-3: #369e68;
+  --heat-4: #4e8a06;
+  --heat-peak: #b07d00;
+
+  --shadow-modal: 0 20px 48px rgba(24, 24, 20, 0.18);
   color-scheme: light;
 }
 
@@ -929,7 +947,7 @@ body.linum-off .post-buffer-row {
 }
 
 .post-buffer-row.active-line .linum-cell {
-  color: var(--gd-yellow);
+  color: var(--gd-fg-bright);
   font-weight: 700;
 }
 
@@ -959,8 +977,8 @@ body.linum-off .post-buffer-row {
 }
 
 .kw-pin {
-  color: var(--gd-yellow);
-  background: var(--gd-yellow-dim);
+  color: var(--gd-pink);
+  background: var(--gd-pink-dim);
 }
 
 .kw-dp {
@@ -969,21 +987,23 @@ body.linum-off .post-buffer-row {
 }
 
 .kw-ds {
-  color: var(--gd-niagara);
-  background: var(--gd-niagara-dim);
+  color: var(--gd-mint);
+  background: var(--gd-mint-dim);
 }
 
 .kw-game {
   color: var(--gd-yellow);
+  background: var(--gd-yellow-dim);
 }
 
 .kw-fp {
-  color: var(--gd-brown);
-  background: var(--gd-brown-dim);
+  color: var(--gd-purple);
+  background: var(--gd-purple-dim);
 }
 
 .kw-note {
-  color: var(--gd-quartz);
+  color: var(--gd-cyan);
+  background: var(--gd-cyan-dim);
 }
 
 .post-row-title {
@@ -1521,7 +1541,7 @@ body.linum-off .post-buffer-row {
 .code-linum-gutter {
   padding: 12px 10px 12px 12px;
   text-align: right;
-  background: rgba(24, 24, 24, 0.55);
+  background: var(--gd-bg);
   border-right: 1px solid var(--gd-border);
   color: var(--gd-bg4);
   user-select: none;
@@ -1533,7 +1553,7 @@ body.linum-off .post-buffer-row {
 }
 
 .code-linum-gutter span.active {
-  color: var(--gd-yellow);
+  color: var(--gd-fg-bright);
   font-weight: 700;
 }
 
@@ -1543,36 +1563,57 @@ body.linum-off .post-buffer-row {
   overflow-x: auto;
   font-family: 'Fira Code', monospace;
   font-size: 13.5px;
-  line-height: 1.6;
+  line-height: 1.62;
   color: var(--gd-fg);
-  background: transparent;
+  background: var(--gd-bg);
 }
 
+/* Exact 1:1 ~/.emacs.d Monokai + c++-ts-mode / clangd Syntax Faces */
+.mk-kw,
 .gd-kw {
-  color: var(--gd-yellow);
-  font-weight: 700;
+  color: var(--gd-pink);
 }
 
-.gd-ty,
-.gd-pp,
-.gd-cst {
-  color: var(--gd-quartz);
+.mk-ty,
+.gd-ty {
+  color: var(--gd-mint);
 }
 
+.mk-fn,
 .gd-fn {
-  color: var(--gd-niagara);
-}
-
-.gd-str {
   color: var(--gd-green);
 }
 
-.gd-cmt {
-  color: var(--gd-brown);
+.mk-pp,
+.gd-pp {
+  color: var(--gd-cyan);
 }
 
+.mk-str,
+.gd-str {
+  color: var(--gd-yellow);
+}
+
+.mk-num,
+.mk-ns,
+.gd-cst {
+  color: var(--gd-purple);
+}
+
+.mk-bool {
+  color: var(--gd-purple);
+  font-style: italic;
+}
+
+.mk-cmt,
+.gd-cmt {
+  color: var(--gd-bg4);
+  font-style: italic;
+}
+
+.mk-warn,
 .gd-warn {
-  color: var(--gd-red-bright);
+  color: var(--gd-pink);
   font-weight: 700;
 }
 
