@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cantarell:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../tsoding-emacs.css" />
+  <link rel="stylesheet" href="../gruber-emacs.css" />
   <script>
     (function () {
       var saved = localStorage.getItem("sistine_theme_v2") || "dark";
@@ -40,7 +40,7 @@
 
 
   
-<style>.markdown-alert{padding:0.5rem 1rem;margin-bottom:1rem;border-left:.25em solid var(--borderColor-default,var(--color-border-default));}.markdown-alert .markdown-alert-title {display:flex;font-weight:var(--base-text-weight-medium,500);align-items:center;line-height:1;}.markdown-alert>:first-child {margin-top:0;}.markdown-alert>:last-child {margin-bottom:0;}</style><style>.markdown-alert.markdown-alert-note {border-left-color:var(--borderColor-accent-emphasis, var(--color-accent-emphasis));background-color:var(--color-accent-subtle);}.markdown-alert.markdown-alert-note .markdown-alert-title {color: var(--fgColor-accent,var(--color-accent-fg));}</style>
+
 
 </head>
 <body>
@@ -100,19 +100,19 @@
 
   <!-- Main Emacs Split Window Frame -->
   <div class="emacs-frame">
-    <!-- Left Window: Tsoding Hero + 3D Formula + Judge Button + Dired Tags -->
+    <!-- Left Window: Profile + 3D Projection + OJ Verdict + Dired Tags -->
     <aside class="emacs-sidebar" aria-label="Sidebar Buffers">
-      <!-- Section 1: Tsoding Hero Identity (*whoami*) -->
-      <section class="sidebar-buffer-section tsoding-hero-box">
+      <!-- Section 1: Author Identity (*whoami.el*) -->
+      <section class="sidebar-buffer-section profile-hero-box">
         <div class="buffer-section-header">
           <span class="buffer-section-title">*whoami.el*</span>
           <span>gruber-darker</span>
         </div>
-        <div class="tsoding-identity-row">
+        <div class="profile-identity-row">
           <a href="../index.html" title="Home">
-            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="tsoding-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%23101010%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffdd33%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
+            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="profile-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%23101010%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffdd33%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
           </a>
-          <div class="tsoding-title-wrap">
+          <div class="profile-title-wrap">
             <a href="../index.html" class="site-title-link">
               <span>SISTINE=Blog</span><span class="emacs-cursor" aria-hidden="true"></span>
             </a>
@@ -125,18 +125,18 @@
           <div>(<span class="el-kw">rc/require-theme</span> '<span class="el-str">gruber-darker</span>)</div>
         </div>
 
-        <nav class="tsoding-links-row" aria-label="External & Quick Links">
-          <a class="tsoding-link" href="https://atcoder.jp/users/SistineFibel" target="_blank" rel="noopener">atcoder</a>
-          <a class="tsoding-link" href="https://github.com/SistineFibel-2006" target="_blank" rel="noopener">github</a>
-          <a class="tsoding-link" href="https://github.com/SistineFibel-2006/CODE" target="_blank" rel="noopener">code</a>
-          <a class="tsoding-link" href="../tag.html">archive</a>
-          <button type="button" class="tsoding-link" onclick="window.sistineRandomPost()">random</button>
+        <nav class="profile-links-row" aria-label="External & Quick Links">
+          <a class="profile-link" href="https://atcoder.jp/users/SistineFibel" target="_blank" rel="noopener">atcoder</a>
+          <a class="profile-link" href="https://github.com/SistineFibel-2006" target="_blank" rel="noopener">github</a>
+          <a class="profile-link" href="https://github.com/SistineFibel-2006/CODE" target="_blank" rel="noopener">code</a>
+          <a class="profile-link" href="../tag.html">archive</a>
+          <button type="button" class="profile-link" onclick="window.sistineRandomPost()">random</button>
           
           
         </nav>
       </section>
 
-      <!-- Section 2: Tsoding formula (x' = x/z) 3D Wireframe Canvas -->
+      <!-- Section 2: 3D Perspective Projection Canvas (x' = x/z) -->
       <section class="sidebar-buffer-section">
         <div class="buffer-section-header">
           <span class="buffer-section-title">*formula.c*</span>
@@ -159,21 +159,21 @@
         </div>
       </section>
 
-      <!-- Section 3: Tsoding /button/ × CP Verdict Easter Egg -->
+      <!-- Section 3: Competitive Programming OJ Verdict Simulator -->
       <section class="sidebar-buffer-section">
         <div class="buffer-section-header">
-          <span class="buffer-section-title">*judge-button*</span>
-          <span>tsoding/button</span>
+          <span class="buffer-section-title">*oj-judge*</span>
+          <span>verdict-sim</span>
         </div>
         <div class="judge-box">
           <div class="judge-top-row">
             <button type="button" class="judge-submit-btn" id="judgeSubmitBtn">
-              <span>&#9654; Submit / Click Me!</span>
+              <span>&#9654; Submit Solution</span>
             </button>
-            <span class="judge-counter-badge" id="judgeCounterBadge" title="Submission clicks">#0</span>
+            <span class="judge-counter-badge" id="judgeCounterBadge" title="Submission count">#0</span>
           </div>
           <div class="judge-verdict-line" id="judgeVerdictLine">
-            ;; Ready: 点击提交代码或触发 Tsoding / 算法竞赛随机吐槽事件
+            ;; Ready: 点击提交代码，抽取 OJ 评测状态与算法竞赛彩蛋
           </div>
         </div>
       </section>
@@ -225,58 +225,54 @@
       </div>
     </header>
 
-    <div class="markdown-body" id="postBody"><h1>跟 Nachia DP 博客学DP-16 数位 DP</h1>
-<hr>
-<hr>
-<p>需要对于给定的 $N$ 位以下的全体非负整数 $x$ 进行计算、计数等问题时候，使用这样的状态转移和设计会比较好，所以被称作 <strong>数位DP</strong>。</p>
+    <div class="markdown-body" id="postBody"><hr />
+<p>需要对于给定的 \(N\) 位以下的全体非负整数 \(x\) 进行计算、计数等问题时候，使用这样的状态转移和设计会比较好，所以被称作 <strong>数位DP</strong>。</p>
 <p>常见的有两种：</p>
 <ol>
-<li>
-$dp[n][c]:=$ （将 $x$ 的高位第 $n$ 位确定下来，针对这部分与特定值关系或其他由状态 $c$ 能表示的子问题的解）</li>
-<li>
-$dp[n][c]:=$ （将 $x$ 的低位第 $n$ 位确定下来，针对这部分与特定值关系或其他由状态 $c$ 能表示的子问题的解）</li>
+<li>\(dp[n][c]:=\) （将 \(x\) 的高位第 \(n\) 位确定下来，针对这部分与特定值关系或其他由状态 \(c\) 能表示的子问题的解）</li>
+<li>\(dp[n][c]:=\) （将 \(x\) 的低位第 \(n\) 位确定下来，针对这部分与特定值关系或其他由状态 \(c\) 能表示的子问题的解）</li>
 </ol>
 <p>后者在某些领域也被称为 <strong>竹DP</strong>，前者是通常的数位 DP，下文我称其为 逆向数位 DP。</p>
-<hr>
+<hr />
 <h2>例题</h2>
-<hr>
+<hr />
 <h3>例 1: No.741 AscNumber 不下降数字 2.0$</h3>
 <p><a href="https://yukicoder.me/problems/no/741" rel="nofollow">https://yukicoder.me/problems/no/741</a></p>
 <p><strong>EASY</strong>：逆向数位 DP 模板。</p>
 <p>讲解见： <a href="https://sistinefibel-2006.github.io/post/20260831%20-mei-ri-%202.0%202.5%204.0.html" rel="nofollow">https://sistinefibel-2006.github.io/post/20260831%20-mei-ri-%202.0%202.5%204.0.html</a></p>
-<hr>
+<hr />
 <h3>例 2：<a href="https://atcoder.jp/contests/dp/tasks/dp_s" rel="nofollow">https://atcoder.jp/contests/dp/tasks/dp_s</a></h3>
 <p><a href="https://atcoder.jp/contests/dp/tasks/dp_s" rel="nofollow">https://atcoder.jp/contests/dp/tasks/dp_s</a></p>
-<div class="markdown-alert markdown-alert-note"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-info mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p>
-<p>给定大正整数 $K \le 10^{10000}$，找到所有比他小的正整数的数量，取模 $10^9+7$，满足：</p>
+<div class="markdown-alert markdown-alert-note"><p class="markdown-alert-title">Note</p>
+<p>给定大正整数 \(K \le 10^{10000}\)，找到所有比他小的正整数的数量，取模 \(10^9+7\)，满足：</p>
 <ul>
-<li>十进制表示下各个数位之和是 $D \in [1,100]$ 的倍数</li>
+<li>十进制表示下各个数位之和是 \(D \in [1,100]\) 的倍数</li>
 </ul>
 </div>
 <p>如果朴素的思考，肯定会想要套用上面的模板，于是设：</p>
-<p>$dp[n][c]:=$ 从左到右枚举到第 $n$ 位，前 $n$ 位总和是 $c$ 的数的数量</p>
+<p>\(dp[n][c]:=\) 从左到右枚举到第 \(n\) 位，前 \(n\) 位总和是 \(c\) 的数的数量</p>
 <p>但是仔细想一想就会发现，这个设计有一些问题。少考虑了两件事情：</p>
 <ul>
-<li>第二维度过大且冗余，完全可以设计成 $c \mod{D}$ 的结果，这样第二维最大是 $D$
-</li>
-<li>没有存储当前数是否合法，换句话说，我们要多设计一个维度表示，如果到下一位枚举的时候，是否还有没有可能性超过 $K$ 的限制？</li>
+<li>第二维度过大且冗余，完全可以设计成 \(c \mod{D}\) 的结果，这样第二维最大是 \(D\)</li>
+<li>没有存储当前数是否合法，换句话说，我们要多设计一个维度表示，如果到下一位枚举的时候，是否还有没有可能性超过 \(K\) 的限制？</li>
 </ul>
-<p>于是有最终的 DP 设计：$dp[n][c][0/1]:=$ 从左到右枚举到第 $n$ 位，前 $n$ 位之和取模 $D$ 为 $c$，之后还有没有可能超过 $K$ 的数字总数。</p>
+<p>于是有最终的 DP 设计：\(dp[n][c][0/1]:=\) 从左到右枚举到第 \(n\) 位，前 \(n\) 位之和取模 \(D\) 为 \(c\)，之后还有没有可能超过 \(K\) 的数字总数。</p>
 <p>现在考虑转移设计：</p>
-<p>考虑什么情况下有可能超过 $K$？</p>
+<p>考虑什么情况下有可能超过 \(K\)？</p>
 <ul>
-<li>如果我们设当前是第 $x$ 位，那么其要满足，从 $dp[x - 1][...][0]$ 转移过来，也就是前一位得有可能超过，且前一位得满足 $K_{x-1} =$ 枚举的下一位。</li>
+<li>如果我们设当前是第 \(x\) 位，那么其要满足，从 \(dp[x - 1][...][0]\) 转移过来，也就是前一位得有可能超过，且前一位得满足 \(K_{x-1} =\) 枚举的下一位。</li>
 </ul>
 <p>反之则不可能大于。</p>
-<p>于是我们有转移方程<br>
-$$<br>
-j \in [0, 9] : dp[x][c + j \mod{D}][1] = dp[x - 1][c + j \mod{D}][1] + dp[x - 1][c + j \mod{D}][0] \cdot [j &lt; K_{x - 1}]<br>
-$$</p>
-<p>$$
+<p>于是我们有转移方程</p>
+<div class="math-display-block">\[
+j \in [0, 9] : dp[x][c + j \mod{D}][1] = dp[x - 1][c + j \mod{D}][1] + dp[x - 1][c + j \mod{D}][0] \cdot [j &lt; K_{x - 1}]
+\]</div>
+<div class="math-display-block">\[
 j \in[0, 9] : dp[x][c + j \mod{D}][0] = dp[x - 1][c + j \mod{D}][0] \cdot [j = K_{x - 1}]
-$$</p>
+\]</div>
 <p>这样就行了么？</p>
-<p>还得把 0 减去，所以 $ans - 1$ 就可以了</p></div>
+<p>还得把 0 减去，所以 \(ans - 1\) 就可以了</p>
+</div>
 
     <div class="post-after-meta">
       <span></span>
@@ -309,7 +305,7 @@ $$</p>
       <footer class="emacs-buffer-footer" id="footer">
         <div class="footer-left">
   <span>;; Copyright &copy; <span id="copyrightYear"></span> <a href="../index.html">SISTINE=Blog</a></span>
-  <span> • Theme: <a href="https://github.com/rexim/gruber-darker-theme" target="_blank" rel="noopener">gruber-darker</a> &times; <a href="https://tsoding.github.io/" target="_blank" rel="noopener">tsoding</a></span>
+  <span> • Theme: gruber-darker (GNU Emacs)</span>
 </div>
 <div class="footer-right"><span id="runday"></span><span>Powered by <a href="https://github.com/Meekdai/Gmeek" target="_blank" rel="noopener">Gmeek</a></span>
 </div>
@@ -340,7 +336,7 @@ $$</p>
         <span class="ml-pos" id="mlScrollPct">Top</span>
       </div>
       <div class="ml-right">
-        <span class="ml-modes">(Org-Modern SimpC MathJax Imenu)</span>
+        <span class="ml-modes">(Org-Modern ACM-C++ MathJax Imenu)</span>
         <button type="button" class="ml-btn" onclick="window.sistineToggleLinum()" title="Cycle relative / absolute / off line numbers">[linum]</button>
         <button type="button" class="ml-btn" onclick="window.sistineToggleCRT()" title="Toggle retro CRT scanlines">[crt]</button>
         <button type="button" class="ml-btn" onclick="window.sistineOpenModal('helpModal')" title="Keyboard shortcuts">[?]</button>
@@ -371,13 +367,13 @@ $$</p>
     </div>
   </div>
 
-  <!-- Modal 2: Tsoding *formula.c* Interactive 3D Wireframe Playground -->
-  <div class="posframe-backdrop" id="formulaModal" role="dialog" aria-modal="true" aria-label="Tsoding 3D Formula Playground">
+  <!-- Modal 2: *formula.c* Interactive 3D Wireframe Playground -->
+  <div class="posframe-backdrop" id="formulaModal" role="dialog" aria-modal="true" aria-label="3D Perspective Projection Playground">
     <div class="ivy-posframe wide-modal">
       <div class="ivy-header" style="justify-content:space-between;">
         <div>
           <span class="ivy-prompt">*formula.c*</span>
-          <span style="color:var(--gd-quartz);font-size:12px;"> — One Formula That Demystifies 3D Graphics (x' = x/z, y' = y/z)</span>
+          <span style="color:var(--gd-quartz);font-size:12px;"> — 3D Perspective Projection Playground (x' = x/z, y' = y/z)</span>
         </div>
         <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
       </div>
@@ -404,21 +400,21 @@ $$</p>
             </div>
             <div class="code-buffer-frame" style="margin:10px 0 0 0;">
               <div class="code-buffer-bar">
-                <span class="code-mode-label">simpc-mode • formula.c</span>
-                <span>Tsoding Style</span>
+                <span class="code-mode-label">acm-c++-mode • formula.c</span>
+                <span>C99 Projection</span>
               </div>
-              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="pl-c">// No WebGL, no matrices needed:</span>
-Vec2 <span class="pl-en">project</span>(Vec3 p) {
-    <span class="pl-k">return</span> (Vec2){
+              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="gd-cmt">// Pure perspective projection without matrices:</span>
+<span class="gd-ty">Vec2</span> <span class="gd-fn">project</span>(<span class="gd-ty">Vec3</span> p) {
+    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
         .x = p.x / p.z,
         .y = p.y / p.z,
     };
 }
 
-Vec2 <span class="pl-en">screen</span>(Vec2 p, <span class="pl-k">float</span> w, <span class="pl-k">float</span> h) {
-    <span class="pl-k">return</span> (Vec2){
-        .x = (p.x + <span class="pl-c1">1.0f</span>) * <span class="pl-c1">0.5f</span> * w,
-        .y = (<span class="pl-c1">1.0f</span> - (p.y + <span class="pl-c1">1.0f</span>) * <span class="pl-c1">0.5f</span>) * h,
+<span class="gd-ty">Vec2</span> <span class="gd-fn">screen</span>(<span class="gd-ty">Vec2</span> p, <span class="gd-ty">float</span> w, <span class="gd-ty">float</span> h) {
+    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
+        .x = (p.x + 1.0f) * 0.5f * w,
+        .y = (1.0f - (p.y + 1.0f) * 0.5f) * h,
     };
 }</pre>
             </div>
@@ -428,7 +424,7 @@ Vec2 <span class="pl-en">screen</span>(Vec2 p, <span class="pl-k">float</span> w
     </div>
   </div>
 
-  <!-- Modal 3: Sistine's Actual ~/.emacs Configuration Buffer -->
+  <!-- Modal 3: ~/.emacs Configuration Buffer -->
   <div class="posframe-backdrop" id="emacsConfigModal" role="dialog" aria-modal="true" aria-label="Sistine .emacs Configuration">
     <div class="ivy-posframe wide-modal">
       <div class="ivy-header" style="justify-content:space-between;">
@@ -444,29 +440,29 @@ Vec2 <span class="pl-en">screen</span>(Vec2 p, <span class="pl-k">float</span> w
             <span class="code-mode-label">emacs-lisp-mode • ~/.emacs</span>
             <a href="https://github.com/SistineFibel-2006/CODE/blob/main/.emacs" target="_blank" rel="noopener">View on GitHub &rarr;</a>
           </div>
-          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="pl-c">;; Sistine's Emacs Setup (Tsoding rc.el + Gruber Darker + Relative Line Numbers)</span>
-(menu-bar-mode <span class="pl-c1">0</span>)
-(tool-bar-mode <span class="pl-c1">0</span>)
-(scroll-bar-mode <span class="pl-c1">0</span>)
-(column-number-mode <span class="pl-c1">1</span>)
+          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="gd-cmt">;; Sistine's Emacs Setup (Gruber Darker + Relative Line Numbers)</span>
+(menu-bar-mode 0)
+(tool-bar-mode 0)
+(scroll-bar-mode 0)
+(column-number-mode 1)
 (global-display-line-numbers-mode)
-(add-to-list 'default-frame-alist '(font . <span class="pl-s">"Fira Code Retina"</span>))
+(add-to-list 'default-frame-alist '(font . <span class="gd-str">"Fira Code Retina"</span>))
 
-(<span class="pl-k">rc/require-theme</span> 'gruber-darker)
-(<span class="pl-k">with-eval-after-load</span> 'org (global-org-modern-mode))
-(ivy-posframe-mode <span class="pl-c1">1</span>)
+(<span class="gd-kw">rc/require-theme</span> 'gruber-darker)
+(<span class="gd-kw">with-eval-after-load</span> 'org (global-org-modern-mode))
+(ivy-posframe-mode 1)
 
-<span class="pl-c">;; Relative line numbers &amp; languages</span>
+<span class="gd-cmt">;; Relative line numbers &amp; major modes</span>
 '(display-line-numbers-type 'relative)
-(<span class="pl-k">require</span> 'simpc-mode)
-(add-to-list 'auto-mode-alist '(<span class="pl-s">"\\.[hc]\\(pp\\)?\\'"</span> . simpc-mode))
-(<span class="pl-k">rc/require</span> 'smex)
-(global-set-key (kbd <span class="pl-s">"M-x"</span>) 'smex)
-(<span class="pl-k">rc/require</span> 'typst-ts-mode)
+(<span class="gd-kw">require</span> 'simpc-mode)
+(add-to-list 'auto-mode-alist '(<span class="gd-str">"\\.[hc]\\(pp\\)?\\'"</span> . simpc-mode))
+(<span class="gd-kw">rc/require</span> 'smex)
+(global-set-key (kbd <span class="gd-str">"M-x"</span>) 'smex)
+(<span class="gd-kw">rc/require</span> 'typst-ts-mode)
 
-<span class="pl-c">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
-(define-key evil-normal-state-map (kbd <span class="pl-s">"&lt;escape&gt;"</span>)
-  (<span class="pl-k">lambda</span> () (<span class="pl-k">interactive</span>) (save-some-buffers t)))</pre>
+<span class="gd-cmt">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
+(define-key evil-normal-state-map (kbd <span class="gd-str">"&lt;escape&gt;"</span>)
+  (<span class="gd-kw">lambda</span> () (<span class="gd-kw">interactive</span>) (save-some-buffers t)))</pre>
         </div>
       </div>
     </div>
@@ -500,7 +496,7 @@ Vec2 <span class="pl-en">screen</span>(Vec2 p, <span class="pl-k">float</span> w
     var IconList = {'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
     var utterancesLoad = 0;
   </script>
-  <script src="../tsoding-emacs.js"></script>
+  <script src="../gruber-emacs.js"></script>
   
 <script>
 
@@ -530,8 +526,20 @@ function openComments() {
   }, 250);
 }
 
+window.MathJax = {
+  tex: {
+    inlineMath: [["$", "$"], ["\\(", "\\)"]],
+    displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+    processEscapes: true,
+    tags: "ams"
+  },
+  options: {
+    skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  }
+};
 </script>
-<script>MathJax = {tex: {inlineMath: [["$", "$"]]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
 
 </body>
 </html>

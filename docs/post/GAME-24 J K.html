@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cantarell:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../tsoding-emacs.css" />
+  <link rel="stylesheet" href="../gruber-emacs.css" />
   <script>
     (function () {
       var saved = localStorage.getItem("sistine_theme_v2") || "dark";
@@ -100,19 +100,19 @@ https://atcoder.jp/contests/game-24/tasks/game_j
 
   <!-- Main Emacs Split Window Frame -->
   <div class="emacs-frame">
-    <!-- Left Window: Tsoding Hero + 3D Formula + Judge Button + Dired Tags -->
+    <!-- Left Window: Profile + 3D Projection + OJ Verdict + Dired Tags -->
     <aside class="emacs-sidebar" aria-label="Sidebar Buffers">
-      <!-- Section 1: Tsoding Hero Identity (*whoami*) -->
-      <section class="sidebar-buffer-section tsoding-hero-box">
+      <!-- Section 1: Author Identity (*whoami.el*) -->
+      <section class="sidebar-buffer-section profile-hero-box">
         <div class="buffer-section-header">
           <span class="buffer-section-title">*whoami.el*</span>
           <span>gruber-darker</span>
         </div>
-        <div class="tsoding-identity-row">
+        <div class="profile-identity-row">
           <a href="../index.html" title="Home">
-            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="tsoding-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%23101010%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffdd33%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
+            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="profile-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%23101010%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffdd33%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
           </a>
-          <div class="tsoding-title-wrap">
+          <div class="profile-title-wrap">
             <a href="../index.html" class="site-title-link">
               <span>SISTINE=Blog</span><span class="emacs-cursor" aria-hidden="true"></span>
             </a>
@@ -125,18 +125,18 @@ https://atcoder.jp/contests/game-24/tasks/game_j
           <div>(<span class="el-kw">rc/require-theme</span> '<span class="el-str">gruber-darker</span>)</div>
         </div>
 
-        <nav class="tsoding-links-row" aria-label="External & Quick Links">
-          <a class="tsoding-link" href="https://atcoder.jp/users/SistineFibel" target="_blank" rel="noopener">atcoder</a>
-          <a class="tsoding-link" href="https://github.com/SistineFibel-2006" target="_blank" rel="noopener">github</a>
-          <a class="tsoding-link" href="https://github.com/SistineFibel-2006/CODE" target="_blank" rel="noopener">code</a>
-          <a class="tsoding-link" href="../tag.html">archive</a>
-          <button type="button" class="tsoding-link" onclick="window.sistineRandomPost()">random</button>
+        <nav class="profile-links-row" aria-label="External & Quick Links">
+          <a class="profile-link" href="https://atcoder.jp/users/SistineFibel" target="_blank" rel="noopener">atcoder</a>
+          <a class="profile-link" href="https://github.com/SistineFibel-2006" target="_blank" rel="noopener">github</a>
+          <a class="profile-link" href="https://github.com/SistineFibel-2006/CODE" target="_blank" rel="noopener">code</a>
+          <a class="profile-link" href="../tag.html">archive</a>
+          <button type="button" class="profile-link" onclick="window.sistineRandomPost()">random</button>
           
           
         </nav>
       </section>
 
-      <!-- Section 2: Tsoding formula (x' = x/z) 3D Wireframe Canvas -->
+      <!-- Section 2: 3D Perspective Projection Canvas (x' = x/z) -->
       <section class="sidebar-buffer-section">
         <div class="buffer-section-header">
           <span class="buffer-section-title">*formula.c*</span>
@@ -159,21 +159,21 @@ https://atcoder.jp/contests/game-24/tasks/game_j
         </div>
       </section>
 
-      <!-- Section 3: Tsoding /button/ × CP Verdict Easter Egg -->
+      <!-- Section 3: Competitive Programming OJ Verdict Simulator -->
       <section class="sidebar-buffer-section">
         <div class="buffer-section-header">
-          <span class="buffer-section-title">*judge-button*</span>
-          <span>tsoding/button</span>
+          <span class="buffer-section-title">*oj-judge*</span>
+          <span>verdict-sim</span>
         </div>
         <div class="judge-box">
           <div class="judge-top-row">
             <button type="button" class="judge-submit-btn" id="judgeSubmitBtn">
-              <span>&#9654; Submit / Click Me!</span>
+              <span>&#9654; Submit Solution</span>
             </button>
-            <span class="judge-counter-badge" id="judgeCounterBadge" title="Submission clicks">#0</span>
+            <span class="judge-counter-badge" id="judgeCounterBadge" title="Submission count">#0</span>
           </div>
           <div class="judge-verdict-line" id="judgeVerdictLine">
-            ;; Ready: 点击提交代码或触发 Tsoding / 算法竞赛随机吐槽事件
+            ;; Ready: 点击提交代码，抽取 OJ 评测状态与算法竞赛彩蛋
           </div>
         </div>
       </section>
@@ -225,8 +225,7 @@ https://atcoder.jp/contests/game-24/tasks/game_j
       </div>
     </header>
 
-    <div class="markdown-body" id="postBody"><h1>GAME-24 J K</h1>
-<h2>J-受限制 Nim 2</h2>
+    <div class="markdown-body" id="postBody"><h2>J-受限制 Nim 2</h2>
 <p><a href="https://atcoder.jp/contests/game-24/tasks/game_j" rel="nofollow">https://atcoder.jp/contests/game-24/tasks/game_j</a></p>
 <p>有点难，首先要想到削减石子等价于让差分始终非负，可以发现实际上是让除了第一堆石子以外的 差分在相邻堆之间移动。</p>
 <p>移动的过程 其实是 <strong>阶梯形 Nim 游戏</strong>，其结论是： 假设 0 - index，如果偶数位置的 nim 和是 0 那么 先手必败。</p>
@@ -235,28 +234,30 @@ https://atcoder.jp/contests/game-24/tasks/game_j
 <p>而为什么偶数位置决定了后手的胜率呢？因为 先手移动偶数位置的时候，如果 偶数为 nim 和是 0，就意味着 后手总有应对。所以如果 nim 和是 0，后手总能让 最终 偶数位置的 数字归于其 等价类 0 0 0 0 0 0 ...</p>
 <p>于是如果 偶数位置上 nim 和是 0，后手必胜。</p>
 <p>而这个题的 奇偶 是 反过来看的，因为 你 移除 前面一个堆的 石子的时候，等价于 前面一个差分 的 差分值 移动到 后面一个差分上，所以是反过来的。</p>
-<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">namespace</span> <span class="pl-en">XK</span> {
-  <span class="pl-k">void</span> <span class="pl-en">solve</span>() {
-  	ll N; <span class="pl-c1">rd</span>(N);
-  	V&lt;ll&gt; <span class="pl-c1">A</span>(N); <span class="pl-c1">rd</span>(A);
-  	<span class="pl-c1">rrep</span>(i, <span class="pl-c1">0</span>, N - <span class="pl-c1">1</span>) {
-  		A[i + <span class="pl-c1">1</span>] -= A[i];
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">namespace</span> <span class="gd-ty">XK</span> {
+  <span class="gd-ty">void</span> <span class="gd-fn">solve</span>() {
+  	<span class="gd-ty">ll</span> N; rd(N);
+  	<span class="gd-ty">V</span>&lt;<span class="gd-ty">ll</span>&gt; A(N); rd(A);
+  	<span class="gd-kw">rrep</span>(i, 0, N - 1) {
+  		A[i + 1] -= A[i];
   	}
-  	<span class="pl-c1">debug</span>(A);
-  	ll ans = <span class="pl-c1">0</span>;
-  	<span class="pl-k">for</span>(<span class="pl-k">int</span> i = N - <span class="pl-c1">1</span>; i &gt;= <span class="pl-c1">0</span>; i -= <span class="pl-c1">2</span>)
+  	debug(A);
+  	<span class="gd-ty">ll</span> ans = 0;
+  	<span class="gd-kw">for</span>(<span class="gd-ty">int</span> i = N - 1; i &gt;= 0; i -= 2)
   		ans ^= A[i];
-  	<span class="pl-c1">wt</span>(ans ? <span class="pl-s"><span class="pl-pds">"</span>Alice<span class="pl-pds">"</span></span> : <span class="pl-s"><span class="pl-pds">"</span>Bob<span class="pl-pds">"</span></span>);
+  	wt(ans ? <span class="gd-str">&quot;Alice&quot;</span> : <span class="gd-str">&quot;Bob&quot;</span>);
   }
 };</pre></div>
 <h2>K - 四连形里的多米诺 2</h2>
 <p><a href="https://atcoder.jp/contests/game-24/tasks/game_k" rel="nofollow">https://atcoder.jp/contests/game-24/tasks/game_k</a></p>
 <p>该题目需要了解组合博弈的内容：</p>
 <p>组合博弈的核心是：<strong>把局面表示成“双方能走到哪些局面”，求出可以组合运算的博弈值，再判断胜负。</strong></p>
-<p><strong>1. 用 ({L\mid R}) 描述局面</strong></p>
-<p>[ G={\text{Alice 一步能到达的局面}\mid      \text{Bob 一步能到达的局面}}. ]</p>
+<p><strong>1. 用 \(\{L\mid R\}\) 描述局面</strong></p>
+<div class="math-display-block">\[
+G=\{\text{Alice 一步能到达的局面}\mid      \text{Bob 一步能到达的局面}\}.
+\]</div>
 <p>Alice、Bob 是固定玩家身份，不是先手、后手。以下都采用“无法操作者输”的规则。</p>
-<markdown-accessiblity-table><table role="table">
+<table>
 <thead>
 <tr>
 <th>博弈值</th>
@@ -265,58 +266,63 @@ https://atcoder.jp/contests/game-24/tasks/game_j
 </thead>
 <tbody>
 <tr>
-<td>(0={\mid})</td>
+<td>\(0=\{\mid\}\)</td>
 <td>双方都不能动</td>
 </tr>
 <tr>
-<td>(1={0\mid})</td>
+<td>\(1=\{0\mid\}\)</td>
 <td>Alice 独享一步</td>
 </tr>
 <tr>
-<td>(-1={\mid0})</td>
+<td>\(-1=\{\mid0\}\)</td>
 <td>Bob 独享一步</td>
 </tr>
 <tr>
-<td>(\frac12={0\mid1})</td>
+<td>\(\frac12=\{0\mid1\}\)</td>
 <td>一个普通数值博弈，分数不是胜率</td>
 </tr>
 <tr>
-<td>(*={0\mid0})</td>
+<td>\(*=\{0\mid0\}\)</td>
 <td>双方都能走到零，先手赢</td>
 </tr>
 </tbody>
-</table></markdown-accessiblity-table>
+</table>
 <p><strong>并非所有博弈值都是普通数字，也不能对左右选项取平均数。</strong></p>
 <p><strong>2. 游戏可以相加、取负、判等</strong></p>
 <ul>
 <li>
-<p>(G+H)：把两个独立组件放在一起，每回合只选一个操作。</p>
+<p>\(G+H\)：把两个独立组件放在一起，每回合只选一个操作。</p>
 <ul>
-<li>
-<p>对于 (G+H)，每一步只能选一个组件操作，另一个保持不变：</p>
-<p>[ \boxed{ G+H= {G^L+H,\ G+H^L \mid G^R+H,\ G+H^R} } ]</p>
-<p>其中 (G^L) 等符号代表相应的所有合法后继；没有合法操作的项就不列。</p>
-<p>因此可以按三步理解：</p>
-<ol>
-<li>枚举 Alice 能在哪个组件操作，把操作后的<strong>整个局面</strong>写在左边。</li>
-<li>枚举 Bob 的操作，把结果写在右边。</li>
-<li>对这些后继局面继续递归计算、化简。。</li>
-</ol>
-</li>
+<li>对于 \(G+H\)，每一步只能选一个组件操作，另一个保持不变：</li>
 </ul>
 </li>
+</ul>
+<div class="math-display-block">\[
+\boxed{ G+H= \{G^L+H,\ G+H^L \mid G^R+H,\ G+H^R\} }
+\]</div>
+<pre><code>其中 \(G^L\) 等符号代表相应的所有合法后继；没有合法操作的项就不列。
+
+因此可以按三步理解：
+
+1. 枚举 Alice 能在哪个组件操作，把操作后的**整个局面**写在左边。
+2. 枚举 Bob 的操作，把结果写在右边。
+3. 对这些后继局面继续递归计算、化简。。
+</code></pre>
+<ul>
 <li>
-<p>(-G)：递归交换双方身份。</p>
+<p>\(-G\)：递归交换双方身份。</p>
 </li>
 <li>
-<p>(G=H)：在任意其他组合游戏中，两者都能相互替换，不改变胜负；不要求游戏树相同。</p>
+<p>\(G=H\)：在任意其他组合游戏中，两者都能相互替换，不改变胜负；不要求游戏树相同。</p>
 </li>
 </ul>
 <p>因此：</p>
-<p>[ G+(-G)=0. ]</p>
+<div class="math-display-block">\[
+G+(-G)=0.
+\]</div>
 <p>**单独玩时胜负相同，不代表博弈值相等。**它们与其他组件组合后的表现可能不同。</p>
 <p><strong>3. 博弈值与零有四种关系</strong></p>
-<markdown-accessiblity-table><table role="table">
+<table>
 <thead>
 <tr>
 <th>关系</th>
@@ -325,37 +331,47 @@ https://atcoder.jp/contests/game-24/tasks/game_j
 </thead>
 <tbody>
 <tr>
-<td>(G&gt;0)</td>
+<td>\(G&gt;0\)</td>
 <td>Alice 无论先后手都赢</td>
 </tr>
 <tr>
-<td>(G&lt;0)</td>
+<td>\(G&lt;0\)</td>
 <td>Bob 无论先后手都赢</td>
 </tr>
 <tr>
-<td>(G=0)</td>
+<td>\(G=0\)</td>
 <td>后手赢</td>
 </tr>
 <tr>
-<td>(G\parallel0)</td>
+<td>\(G\parallel0\)</td>
 <td>与零不可比，先手赢</td>
 </tr>
 </tbody>
-</table></markdown-accessiblity-table>
+</table>
 <p>例如：</p>
-<p>[ *\ne0,\qquad <em>+</em>=0. ]</p>
+<div class="math-display-block">\[
+*\ne0,\qquad *+*=0.
+\]</div>
 <p><strong>4. Nim 与 SG 是其中的特殊情况</strong></p>
-<p>一堆 (n) 枚石子的 Nim，博弈值记为 (*n)，称为 nimber。星号不是乘号：</p>
-<p>[ *2\ne2,\qquad *2\ne <em>+</em>. ]</p>
+<p>一堆 \(n\) 枚石子的 Nim，博弈值记为 \(*n\)，称为 nimber。星号不是乘号：</p>
+<div class="math-display-block">\[
+*2\ne2,\qquad *2\ne *+*.
+\]</div>
 <p>nimber 的游戏加法对应下标异或：</p>
-<p>[ *a+<em>b=</em>(a\oplus b). ]</p>
+<div class="math-display-block">\[
+*a+*b=*(a\oplus b).
+\]</div>
 <p>有限、不偏、正常规则游戏都等价于某个 nimber：</p>
-<p>[ G=*SG(G), \qquad SG(G)=\operatorname{mex}{SG(H):G\to H}. ]</p>
+<div class="math-display-block">\[
+G=*SG(G), \qquad SG(G)=\operatorname{mex}\{SG(H):G\to H\}.
+\]</div>
 <p>SG 类似 DP，mex 是后继值中缺失的最小非负整数。<strong>SG 是等价 Nim 堆大小，不是优势评分；值越大不代表越容易赢。</strong></p>
 <p><strong>5. 一般博弈不能全部套异或</strong></p>
 <p>例如：</p>
-<p>[ h={1\mid-1} ]</p>
-<p>不是 nimber。Alice 操作它得到 (1)，Bob 操作它得到 (-1)。它虽然也满足 (h+h=0)，但仍不等于 (*)。</p>
+<div class="math-display-block">\[
+h=\{1\mid-1\}
+\]</div>
+<p>不是 nimber。Alice 操作它得到 \(1\)，Bob 操作它得到 \(-1\)。它虽然也满足 \(h+h=0\)，但仍不等于 \(*\)。</p>
 <p>计算时要先辨认值的类型：</p>
 <ul>
 <li>普通数值：按普通算术相加。</li>
@@ -363,7 +379,7 @@ https://atcoder.jp/contests/game-24/tasks/game_j
 <li>其他博弈值：保留左右选项，用博弈等价关系化简。</li>
 </ul>
 <p>于是我们可以写出每个方块对应的组合博弈值：</p>
-<markdown-accessiblity-table><table role="table">
+<table>
 <thead>
 <tr>
 <th>方块</th>
@@ -373,42 +389,42 @@ https://atcoder.jp/contests/game-24/tasks/game_j
 <tbody>
 <tr>
 <td>A</td>
-<td>(-2)</td>
+<td>\(-2\)</td>
 </tr>
 <tr>
 <td>B</td>
-<td>(2)</td>
+<td>\(2\)</td>
 </tr>
 <tr>
 <td>C</td>
-<td>(-\frac12)</td>
+<td>\(-\frac12\)</td>
 </tr>
 <tr>
 <td>D</td>
-<td>(\frac12)</td>
+<td>\(\frac12\)</td>
 </tr>
 <tr>
 <td>E</td>
-<td>(e={0\mid0}=*)</td>
+<td>\(e=\{0\mid0\}=*\)</td>
 </tr>
 <tr>
 <td>F</td>
-<td>(f={0\mid-1})</td>
+<td>\(f=\{0\mid-1\}\)</td>
 </tr>
 <tr>
 <td>G</td>
-<td>(g={1\mid0})</td>
+<td>\(g=\{1\mid0\}\)</td>
 </tr>
 <tr>
 <td>H</td>
-<td>(h={1\mid-1})</td>
+<td>\(h=\{1\mid-1\}\)</td>
 </tr>
 </tbody>
-</table></markdown-accessiblity-table>
+</table>
 <p>于是可以看出有：</p>
 <p>e + e = 0, h + h = 0, f = -g, f = g + (-1)</p>
 <p>最后两个需要解释一下，f = -g 指的是，f 等价于 g 中两方交换，-g = {- 0| - 1}，交换 | 两边且取反； f = g + (-1) 的意思是，考虑 g + (-1) 这个组合选择一次之后的结果，有：</p>
-<markdown-accessiblity-table><table role="table">
+<table>
 <thead>
 <tr>
 <th>谁操作</th>
@@ -419,47 +435,55 @@ https://atcoder.jp/contests/game-24/tasks/game_j
 <tbody>
 <tr>
 <td>Alice</td>
-<td>(g\to1)</td>
-<td>(1+(-1)=0)</td>
+<td>\(g\to1\)</td>
+<td>\(1+(-1)=0\)</td>
 </tr>
 <tr>
 <td>Bob</td>
-<td>(g\to0)</td>
-<td>(0+(-1)=-1)</td>
+<td>\(g\to0\)</td>
+<td>\(0+(-1)=-1\)</td>
 </tr>
 <tr>
 <td>Bob</td>
-<td>(-1\to0)</td>
-<td>(g+0=g)</td>
+<td>\(-1\to0\)</td>
+<td>\(g+0=g\)</td>
 </tr>
 </tbody>
-</table></markdown-accessiblity-table>
+</table>
 <p>于是 g + (-1) = {0 | -1, g}，而留下 -1 比 留下 g 的 0 更有利，于是 可以化简为 {0 | -1}，也就是 f。</p>
 <p>于是这里带入 得到 g - 1 = -g，得到 g + g = 1。所以</p>
-<p>[ \begin{aligned} Ff+Gg &amp;=F(g-1)+Gg\ &amp;=(F+G)g-F. \end{aligned} ]</p>
-<p>现在一共有 (F+G) 个 (g)。又因为： [ g+g=1, ]</p>
-<p>每两个 (g) 就能化成普通数值 (1)，于是： $p = (F + G) \mod 2$</p>
-<p>[ \boxed{ Ff+Gg= \left\lfloor\frac{F+G}{2}\right\rfloor-F +\underbrace{((F+G)\bmod2)}_{p},g. } ]</p>
+<div class="math-display-block">\[
+\begin{aligned} Ff+Gg &amp;=F(g-1)+Gg\\ &amp;=(F+G)g-F. \end{aligned}
+\]</div>
+<p>现在一共有 \(F+G\) 个 \(g\)。又因为：</p>
+<div class="math-display-block">\[
+g+g=1,
+\]</div>
+<p>每两个 \(g\) 就能化成普通数值 \(1\)，于是： \(p = (F + G) \mod 2\)</p>
+<div class="math-display-block">\[
+\boxed{ Ff+Gg= \left\lfloor\frac{F+G}{2}\right\rfloor-F +\underbrace{((F+G)\bmod2)}_{p}\,g. }
+\]</div>
 <p>e 就是单纯 {0 | 0} 的 nimber *1</p>
 <p>而 h 可是强大的 {1 | -1}，所以要先抢 H，判断奇偶之后看 Alice 能否获得多一轮机会，但是注意交换先后手，于是我们有答案了。</p>
 <p>首先判断博弈值是不是正的，如果是的话就 Alice 赢，如果是 0 的话，要判断是不是最终步是 Alice 的回合，是的话赢。反之则输</p>
-<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">namespace</span> <span class="pl-en">XK</span> {
-  <span class="pl-k">void</span> <span class="pl-en">solve</span>() {
-  	ll a, b, c, d, e, f, g, h; <span class="pl-c1">rd</span>(a,b,c,d,e,f,g,h);
-  	<span class="pl-k">bool</span> ok = <span class="pl-c1">1</span>;
-  	ll v = <span class="pl-c1">4</span> * (b - a) + d - c + <span class="pl-c1">2</span> * ((f + g) / <span class="pl-c1">2</span> - f);
-  	<span class="pl-k">if</span>(h % <span class="pl-c1">2</span>) {
-  		v += <span class="pl-c1">2</span>;
-  		ok = <span class="pl-c1">0</span>;
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-kw">namespace</span> <span class="gd-ty">XK</span> {
+  <span class="gd-ty">void</span> <span class="gd-fn">solve</span>() {
+  	<span class="gd-ty">ll</span> a, b, c, d, e, f, g, h; rd(a,b,c,d,e,f,g,h);
+  	<span class="gd-ty">bool</span> ok = 1;
+  	<span class="gd-ty">ll</span> v = 4 * (b - a) + d - c + 2 * ((f + g) / 2 - f);
+  	<span class="gd-kw">if</span>(h % 2) {
+  		v += 2;
+  		ok = 0;
   	}
-  	<span class="pl-k">if</span>((f + g) % <span class="pl-c1">2</span>) {
-  		<span class="pl-k">if</span>(ok) v += <span class="pl-c1">2</span>;
-  		ok = <span class="pl-c1">1</span> - ok;
+  	<span class="gd-kw">if</span>((f + g) % 2) {
+  		<span class="gd-kw">if</span>(ok) v += 2;
+  		ok = 1 - ok;
   	}
-  	<span class="pl-k">if</span>(e % <span class="pl-c1">2</span>) ok = <span class="pl-c1">1</span> - ok;
-  	<span class="pl-c1">wt</span>((v &gt; <span class="pl-c1">0</span> || (v == <span class="pl-c1">0</span> &amp;&amp; !ok)) ? <span class="pl-s"><span class="pl-pds">"</span>Alice<span class="pl-pds">"</span></span> : <span class="pl-s"><span class="pl-pds">"</span>Bob<span class="pl-pds">"</span></span>);
+  	<span class="gd-kw">if</span>(e % 2) ok = 1 - ok;
+  	wt((v &gt; 0 || (v == 0 &amp;&amp; !ok)) ? <span class="gd-str">&quot;Alice&quot;</span> : <span class="gd-str">&quot;Bob&quot;</span>);
   }
-};</pre></div></div>
+};</pre></div>
+</div>
 
     <div class="post-after-meta">
       <span></span>
@@ -492,7 +516,7 @@ https://atcoder.jp/contests/game-24/tasks/game_j
       <footer class="emacs-buffer-footer" id="footer">
         <div class="footer-left">
   <span>;; Copyright &copy; <span id="copyrightYear"></span> <a href="../index.html">SISTINE=Blog</a></span>
-  <span> • Theme: <a href="https://github.com/rexim/gruber-darker-theme" target="_blank" rel="noopener">gruber-darker</a> &times; <a href="https://tsoding.github.io/" target="_blank" rel="noopener">tsoding</a></span>
+  <span> • Theme: gruber-darker (GNU Emacs)</span>
 </div>
 <div class="footer-right"><span id="runday"></span><span>Powered by <a href="https://github.com/Meekdai/Gmeek" target="_blank" rel="noopener">Gmeek</a></span>
 </div>
@@ -523,7 +547,7 @@ https://atcoder.jp/contests/game-24/tasks/game_j
         <span class="ml-pos" id="mlScrollPct">Top</span>
       </div>
       <div class="ml-right">
-        <span class="ml-modes">(Org-Modern SimpC MathJax Imenu)</span>
+        <span class="ml-modes">(Org-Modern ACM-C++ MathJax Imenu)</span>
         <button type="button" class="ml-btn" onclick="window.sistineToggleLinum()" title="Cycle relative / absolute / off line numbers">[linum]</button>
         <button type="button" class="ml-btn" onclick="window.sistineToggleCRT()" title="Toggle retro CRT scanlines">[crt]</button>
         <button type="button" class="ml-btn" onclick="window.sistineOpenModal('helpModal')" title="Keyboard shortcuts">[?]</button>
@@ -554,13 +578,13 @@ https://atcoder.jp/contests/game-24/tasks/game_j
     </div>
   </div>
 
-  <!-- Modal 2: Tsoding *formula.c* Interactive 3D Wireframe Playground -->
-  <div class="posframe-backdrop" id="formulaModal" role="dialog" aria-modal="true" aria-label="Tsoding 3D Formula Playground">
+  <!-- Modal 2: *formula.c* Interactive 3D Wireframe Playground -->
+  <div class="posframe-backdrop" id="formulaModal" role="dialog" aria-modal="true" aria-label="3D Perspective Projection Playground">
     <div class="ivy-posframe wide-modal">
       <div class="ivy-header" style="justify-content:space-between;">
         <div>
           <span class="ivy-prompt">*formula.c*</span>
-          <span style="color:var(--gd-quartz);font-size:12px;"> — One Formula That Demystifies 3D Graphics (x' = x/z, y' = y/z)</span>
+          <span style="color:var(--gd-quartz);font-size:12px;"> — 3D Perspective Projection Playground (x' = x/z, y' = y/z)</span>
         </div>
         <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
       </div>
@@ -587,21 +611,21 @@ https://atcoder.jp/contests/game-24/tasks/game_j
             </div>
             <div class="code-buffer-frame" style="margin:10px 0 0 0;">
               <div class="code-buffer-bar">
-                <span class="code-mode-label">simpc-mode • formula.c</span>
-                <span>Tsoding Style</span>
+                <span class="code-mode-label">acm-c++-mode • formula.c</span>
+                <span>C99 Projection</span>
               </div>
-              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="pl-c">// No WebGL, no matrices needed:</span>
-Vec2 <span class="pl-en">project</span>(Vec3 p) {
-    <span class="pl-k">return</span> (Vec2){
+              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="gd-cmt">// Pure perspective projection without matrices:</span>
+<span class="gd-ty">Vec2</span> <span class="gd-fn">project</span>(<span class="gd-ty">Vec3</span> p) {
+    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
         .x = p.x / p.z,
         .y = p.y / p.z,
     };
 }
 
-Vec2 <span class="pl-en">screen</span>(Vec2 p, <span class="pl-k">float</span> w, <span class="pl-k">float</span> h) {
-    <span class="pl-k">return</span> (Vec2){
-        .x = (p.x + <span class="pl-c1">1.0f</span>) * <span class="pl-c1">0.5f</span> * w,
-        .y = (<span class="pl-c1">1.0f</span> - (p.y + <span class="pl-c1">1.0f</span>) * <span class="pl-c1">0.5f</span>) * h,
+<span class="gd-ty">Vec2</span> <span class="gd-fn">screen</span>(<span class="gd-ty">Vec2</span> p, <span class="gd-ty">float</span> w, <span class="gd-ty">float</span> h) {
+    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
+        .x = (p.x + 1.0f) * 0.5f * w,
+        .y = (1.0f - (p.y + 1.0f) * 0.5f) * h,
     };
 }</pre>
             </div>
@@ -611,7 +635,7 @@ Vec2 <span class="pl-en">screen</span>(Vec2 p, <span class="pl-k">float</span> w
     </div>
   </div>
 
-  <!-- Modal 3: Sistine's Actual ~/.emacs Configuration Buffer -->
+  <!-- Modal 3: ~/.emacs Configuration Buffer -->
   <div class="posframe-backdrop" id="emacsConfigModal" role="dialog" aria-modal="true" aria-label="Sistine .emacs Configuration">
     <div class="ivy-posframe wide-modal">
       <div class="ivy-header" style="justify-content:space-between;">
@@ -627,29 +651,29 @@ Vec2 <span class="pl-en">screen</span>(Vec2 p, <span class="pl-k">float</span> w
             <span class="code-mode-label">emacs-lisp-mode • ~/.emacs</span>
             <a href="https://github.com/SistineFibel-2006/CODE/blob/main/.emacs" target="_blank" rel="noopener">View on GitHub &rarr;</a>
           </div>
-          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="pl-c">;; Sistine's Emacs Setup (Tsoding rc.el + Gruber Darker + Relative Line Numbers)</span>
-(menu-bar-mode <span class="pl-c1">0</span>)
-(tool-bar-mode <span class="pl-c1">0</span>)
-(scroll-bar-mode <span class="pl-c1">0</span>)
-(column-number-mode <span class="pl-c1">1</span>)
+          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="gd-cmt">;; Sistine's Emacs Setup (Gruber Darker + Relative Line Numbers)</span>
+(menu-bar-mode 0)
+(tool-bar-mode 0)
+(scroll-bar-mode 0)
+(column-number-mode 1)
 (global-display-line-numbers-mode)
-(add-to-list 'default-frame-alist '(font . <span class="pl-s">"Fira Code Retina"</span>))
+(add-to-list 'default-frame-alist '(font . <span class="gd-str">"Fira Code Retina"</span>))
 
-(<span class="pl-k">rc/require-theme</span> 'gruber-darker)
-(<span class="pl-k">with-eval-after-load</span> 'org (global-org-modern-mode))
-(ivy-posframe-mode <span class="pl-c1">1</span>)
+(<span class="gd-kw">rc/require-theme</span> 'gruber-darker)
+(<span class="gd-kw">with-eval-after-load</span> 'org (global-org-modern-mode))
+(ivy-posframe-mode 1)
 
-<span class="pl-c">;; Relative line numbers &amp; languages</span>
+<span class="gd-cmt">;; Relative line numbers &amp; major modes</span>
 '(display-line-numbers-type 'relative)
-(<span class="pl-k">require</span> 'simpc-mode)
-(add-to-list 'auto-mode-alist '(<span class="pl-s">"\\.[hc]\\(pp\\)?\\'"</span> . simpc-mode))
-(<span class="pl-k">rc/require</span> 'smex)
-(global-set-key (kbd <span class="pl-s">"M-x"</span>) 'smex)
-(<span class="pl-k">rc/require</span> 'typst-ts-mode)
+(<span class="gd-kw">require</span> 'simpc-mode)
+(add-to-list 'auto-mode-alist '(<span class="gd-str">"\\.[hc]\\(pp\\)?\\'"</span> . simpc-mode))
+(<span class="gd-kw">rc/require</span> 'smex)
+(global-set-key (kbd <span class="gd-str">"M-x"</span>) 'smex)
+(<span class="gd-kw">rc/require</span> 'typst-ts-mode)
 
-<span class="pl-c">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
-(define-key evil-normal-state-map (kbd <span class="pl-s">"&lt;escape&gt;"</span>)
-  (<span class="pl-k">lambda</span> () (<span class="pl-k">interactive</span>) (save-some-buffers t)))</pre>
+<span class="gd-cmt">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
+(define-key evil-normal-state-map (kbd <span class="gd-str">"&lt;escape&gt;"</span>)
+  (<span class="gd-kw">lambda</span> () (<span class="gd-kw">interactive</span>) (save-some-buffers t)))</pre>
         </div>
       </div>
     </div>
@@ -683,7 +707,7 @@ Vec2 <span class="pl-en">screen</span>(Vec2 p, <span class="pl-k">float</span> w
     var IconList = {'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z', 'copy': 'M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z', 'check': 'M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'};
     var utterancesLoad = 0;
   </script>
-  <script src="../tsoding-emacs.js"></script>
+  <script src="../gruber-emacs.js"></script>
   
 <script>
 
@@ -713,8 +737,20 @@ function openComments() {
   }, 250);
 }
 
+window.MathJax = {
+  tex: {
+    inlineMath: [["$", "$"], ["\\(", "\\)"]],
+    displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+    processEscapes: true,
+    tags: "ams"
+  },
+  options: {
+    skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  }
+};
 </script>
-<script>MathJax = {tex: {inlineMath: [["$", "$"]]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
 
 </body>
 </html>

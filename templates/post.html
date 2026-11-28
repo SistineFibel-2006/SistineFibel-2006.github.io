@@ -11,7 +11,7 @@
 {% endblock %}
 
 {% block modeline_buffer %}{{ blogBase['postTitle'][:28]|e }}{% endblock %}
-{% block modeline_modes %}(Org-Modern SimpC MathJax Imenu){% endblock %}
+{% block modeline_modes %}(Org-Modern ACM-C++ MathJax Imenu){% endblock %}
 
 {% block progress_bar %}
 <div class="reading-progress-track" aria-hidden="true">
@@ -123,6 +123,18 @@ function openComments() {
   }, 250);
 }
 {% endif %}
+window.MathJax = {
+  tex: {
+    inlineMath: [["$", "$"], ["\\(", "\\)"]],
+    displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+    processEscapes: true,
+    tags: "ams"
+  },
+  options: {
+    skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  }
+};
 </script>
-{{ blogBase['script'] }}
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+{% if 'mathjax' not in (blogBase['script']|lower) %}{{ blogBase['script'] }}{% endif %}
 {% endblock %}

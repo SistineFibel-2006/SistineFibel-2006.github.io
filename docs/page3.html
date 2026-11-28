@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cantarell:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./tsoding-emacs.css" />
+  <link rel="stylesheet" href="./gruber-emacs.css" />
   <script>
     (function () {
       var saved = localStorage.getItem("sistine_theme_v2") || "dark";
@@ -77,19 +77,19 @@
 
   <!-- Main Emacs Split Window Frame -->
   <div class="emacs-frame">
-    <!-- Left Window: Tsoding Hero + 3D Formula + Judge Button + Dired Tags -->
+    <!-- Left Window: Profile + 3D Projection + OJ Verdict + Dired Tags -->
     <aside class="emacs-sidebar" aria-label="Sidebar Buffers">
-      <!-- Section 1: Tsoding Hero Identity (*whoami*) -->
-      <section class="sidebar-buffer-section tsoding-hero-box">
+      <!-- Section 1: Author Identity (*whoami.el*) -->
+      <section class="sidebar-buffer-section profile-hero-box">
         <div class="buffer-section-header">
           <span class="buffer-section-title">*whoami.el*</span>
           <span>gruber-darker</span>
         </div>
-        <div class="tsoding-identity-row">
+        <div class="profile-identity-row">
           <a href="./index.html" title="Home">
-            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="tsoding-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%23101010%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffdd33%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
+            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="profile-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%23101010%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffdd33%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
           </a>
-          <div class="tsoding-title-wrap">
+          <div class="profile-title-wrap">
             <a href="./index.html" class="site-title-link">
               <span>SISTINE=Blog</span><span class="emacs-cursor" aria-hidden="true"></span>
             </a>
@@ -102,18 +102,18 @@
           <div>(<span class="el-kw">rc/require-theme</span> '<span class="el-str">gruber-darker</span>)</div>
         </div>
 
-        <nav class="tsoding-links-row" aria-label="External & Quick Links">
-          <a class="tsoding-link" href="https://atcoder.jp/users/SistineFibel" target="_blank" rel="noopener">atcoder</a>
-          <a class="tsoding-link" href="https://github.com/SistineFibel-2006" target="_blank" rel="noopener">github</a>
-          <a class="tsoding-link" href="https://github.com/SistineFibel-2006/CODE" target="_blank" rel="noopener">code</a>
-          <a class="tsoding-link" href="./tag.html">archive</a>
-          <button type="button" class="tsoding-link" onclick="window.sistineRandomPost()">random</button>
+        <nav class="profile-links-row" aria-label="External & Quick Links">
+          <a class="profile-link" href="https://atcoder.jp/users/SistineFibel" target="_blank" rel="noopener">atcoder</a>
+          <a class="profile-link" href="https://github.com/SistineFibel-2006" target="_blank" rel="noopener">github</a>
+          <a class="profile-link" href="https://github.com/SistineFibel-2006/CODE" target="_blank" rel="noopener">code</a>
+          <a class="profile-link" href="./tag.html">archive</a>
+          <button type="button" class="profile-link" onclick="window.sistineRandomPost()">random</button>
           
           
         </nav>
       </section>
 
-      <!-- Section 2: Tsoding formula (x' = x/z) 3D Wireframe Canvas -->
+      <!-- Section 2: 3D Perspective Projection Canvas (x' = x/z) -->
       <section class="sidebar-buffer-section">
         <div class="buffer-section-header">
           <span class="buffer-section-title">*formula.c*</span>
@@ -136,21 +136,21 @@
         </div>
       </section>
 
-      <!-- Section 3: Tsoding /button/ × CP Verdict Easter Egg -->
+      <!-- Section 3: Competitive Programming OJ Verdict Simulator -->
       <section class="sidebar-buffer-section">
         <div class="buffer-section-header">
-          <span class="buffer-section-title">*judge-button*</span>
-          <span>tsoding/button</span>
+          <span class="buffer-section-title">*oj-judge*</span>
+          <span>verdict-sim</span>
         </div>
         <div class="judge-box">
           <div class="judge-top-row">
             <button type="button" class="judge-submit-btn" id="judgeSubmitBtn">
-              <span>&#9654; Submit / Click Me!</span>
+              <span>&#9654; Submit Solution</span>
             </button>
-            <span class="judge-counter-badge" id="judgeCounterBadge" title="Submission clicks">#0</span>
+            <span class="judge-counter-badge" id="judgeCounterBadge" title="Submission count">#0</span>
           </div>
           <div class="judge-verdict-line" id="judgeVerdictLine">
-            ;; Ready: 点击提交代码或触发 Tsoding / 算法竞赛随机吐槽事件
+            ;; Ready: 点击提交代码，抽取 OJ 评测状态与算法竞赛彩蛋
           </div>
         </div>
       </section>
@@ -454,7 +454,7 @@
       <footer class="emacs-buffer-footer" id="footer">
         <div class="footer-left">
   <span>;; Copyright &copy; <span id="copyrightYear"></span> <a href="./index.html">SISTINE=Blog</a></span>
-  <span> • Theme: <a href="https://github.com/rexim/gruber-darker-theme" target="_blank" rel="noopener">gruber-darker</a> &times; <a href="https://tsoding.github.io/" target="_blank" rel="noopener">tsoding</a></span>
+  <span> • Theme: gruber-darker (GNU Emacs)</span>
 </div>
 <div class="footer-right"><span id="runday"></span><span>Powered by <a href="https://github.com/Meekdai/Gmeek" target="_blank" rel="noopener">Gmeek</a></span>
 </div>
@@ -516,13 +516,13 @@
     </div>
   </div>
 
-  <!-- Modal 2: Tsoding *formula.c* Interactive 3D Wireframe Playground -->
-  <div class="posframe-backdrop" id="formulaModal" role="dialog" aria-modal="true" aria-label="Tsoding 3D Formula Playground">
+  <!-- Modal 2: *formula.c* Interactive 3D Wireframe Playground -->
+  <div class="posframe-backdrop" id="formulaModal" role="dialog" aria-modal="true" aria-label="3D Perspective Projection Playground">
     <div class="ivy-posframe wide-modal">
       <div class="ivy-header" style="justify-content:space-between;">
         <div>
           <span class="ivy-prompt">*formula.c*</span>
-          <span style="color:var(--gd-quartz);font-size:12px;"> — One Formula That Demystifies 3D Graphics (x' = x/z, y' = y/z)</span>
+          <span style="color:var(--gd-quartz);font-size:12px;"> — 3D Perspective Projection Playground (x' = x/z, y' = y/z)</span>
         </div>
         <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
       </div>
@@ -549,21 +549,21 @@
             </div>
             <div class="code-buffer-frame" style="margin:10px 0 0 0;">
               <div class="code-buffer-bar">
-                <span class="code-mode-label">simpc-mode • formula.c</span>
-                <span>Tsoding Style</span>
+                <span class="code-mode-label">acm-c++-mode • formula.c</span>
+                <span>C99 Projection</span>
               </div>
-              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="pl-c">// No WebGL, no matrices needed:</span>
-Vec2 <span class="pl-en">project</span>(Vec3 p) {
-    <span class="pl-k">return</span> (Vec2){
+              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="gd-cmt">// Pure perspective projection without matrices:</span>
+<span class="gd-ty">Vec2</span> <span class="gd-fn">project</span>(<span class="gd-ty">Vec3</span> p) {
+    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
         .x = p.x / p.z,
         .y = p.y / p.z,
     };
 }
 
-Vec2 <span class="pl-en">screen</span>(Vec2 p, <span class="pl-k">float</span> w, <span class="pl-k">float</span> h) {
-    <span class="pl-k">return</span> (Vec2){
-        .x = (p.x + <span class="pl-c1">1.0f</span>) * <span class="pl-c1">0.5f</span> * w,
-        .y = (<span class="pl-c1">1.0f</span> - (p.y + <span class="pl-c1">1.0f</span>) * <span class="pl-c1">0.5f</span>) * h,
+<span class="gd-ty">Vec2</span> <span class="gd-fn">screen</span>(<span class="gd-ty">Vec2</span> p, <span class="gd-ty">float</span> w, <span class="gd-ty">float</span> h) {
+    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
+        .x = (p.x + 1.0f) * 0.5f * w,
+        .y = (1.0f - (p.y + 1.0f) * 0.5f) * h,
     };
 }</pre>
             </div>
@@ -573,7 +573,7 @@ Vec2 <span class="pl-en">screen</span>(Vec2 p, <span class="pl-k">float</span> w
     </div>
   </div>
 
-  <!-- Modal 3: Sistine's Actual ~/.emacs Configuration Buffer -->
+  <!-- Modal 3: ~/.emacs Configuration Buffer -->
   <div class="posframe-backdrop" id="emacsConfigModal" role="dialog" aria-modal="true" aria-label="Sistine .emacs Configuration">
     <div class="ivy-posframe wide-modal">
       <div class="ivy-header" style="justify-content:space-between;">
@@ -589,29 +589,29 @@ Vec2 <span class="pl-en">screen</span>(Vec2 p, <span class="pl-k">float</span> w
             <span class="code-mode-label">emacs-lisp-mode • ~/.emacs</span>
             <a href="https://github.com/SistineFibel-2006/CODE/blob/main/.emacs" target="_blank" rel="noopener">View on GitHub &rarr;</a>
           </div>
-          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="pl-c">;; Sistine's Emacs Setup (Tsoding rc.el + Gruber Darker + Relative Line Numbers)</span>
-(menu-bar-mode <span class="pl-c1">0</span>)
-(tool-bar-mode <span class="pl-c1">0</span>)
-(scroll-bar-mode <span class="pl-c1">0</span>)
-(column-number-mode <span class="pl-c1">1</span>)
+          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="gd-cmt">;; Sistine's Emacs Setup (Gruber Darker + Relative Line Numbers)</span>
+(menu-bar-mode 0)
+(tool-bar-mode 0)
+(scroll-bar-mode 0)
+(column-number-mode 1)
 (global-display-line-numbers-mode)
-(add-to-list 'default-frame-alist '(font . <span class="pl-s">"Fira Code Retina"</span>))
+(add-to-list 'default-frame-alist '(font . <span class="gd-str">"Fira Code Retina"</span>))
 
-(<span class="pl-k">rc/require-theme</span> 'gruber-darker)
-(<span class="pl-k">with-eval-after-load</span> 'org (global-org-modern-mode))
-(ivy-posframe-mode <span class="pl-c1">1</span>)
+(<span class="gd-kw">rc/require-theme</span> 'gruber-darker)
+(<span class="gd-kw">with-eval-after-load</span> 'org (global-org-modern-mode))
+(ivy-posframe-mode 1)
 
-<span class="pl-c">;; Relative line numbers &amp; languages</span>
+<span class="gd-cmt">;; Relative line numbers &amp; major modes</span>
 '(display-line-numbers-type 'relative)
-(<span class="pl-k">require</span> 'simpc-mode)
-(add-to-list 'auto-mode-alist '(<span class="pl-s">"\\.[hc]\\(pp\\)?\\'"</span> . simpc-mode))
-(<span class="pl-k">rc/require</span> 'smex)
-(global-set-key (kbd <span class="pl-s">"M-x"</span>) 'smex)
-(<span class="pl-k">rc/require</span> 'typst-ts-mode)
+(<span class="gd-kw">require</span> 'simpc-mode)
+(add-to-list 'auto-mode-alist '(<span class="gd-str">"\\.[hc]\\(pp\\)?\\'"</span> . simpc-mode))
+(<span class="gd-kw">rc/require</span> 'smex)
+(global-set-key (kbd <span class="gd-str">"M-x"</span>) 'smex)
+(<span class="gd-kw">rc/require</span> 'typst-ts-mode)
 
-<span class="pl-c">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
-(define-key evil-normal-state-map (kbd <span class="pl-s">"&lt;escape&gt;"</span>)
-  (<span class="pl-k">lambda</span> () (<span class="pl-k">interactive</span>) (save-some-buffers t)))</pre>
+<span class="gd-cmt">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
+(define-key evil-normal-state-map (kbd <span class="gd-str">"&lt;escape&gt;"</span>)
+  (<span class="gd-kw">lambda</span> () (<span class="gd-kw">interactive</span>) (save-some-buffers t)))</pre>
         </div>
       </div>
     </div>
@@ -645,7 +645,7 @@ Vec2 <span class="pl-en">screen</span>(Vec2 p, <span class="pl-k">float</span> w
     var IconList = {'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834Z', 'search': 'M15.7 13.3l-3.81-3.83A5.93 5.93 0 0 0 13 6c0-3.31-2.69-6-6-6S1 2.69 1 6s2.69 6 6 6c1.3 0 2.48-.41 3.47-1.11l3.83 3.81c.19.2.45.3.7.3.25 0 .52-.09.7-.3a.996.996 0 0 0 0-1.41v.01zM7 10.7c-2.59 0-4.7-2.11-4.7-4.7 0-2.59 2.11-4.7 4.7-4.7 2.59 0 4.7 2.11 4.7 4.7 0 2.59-2.11 4.7-4.7 4.7z', 'rss': 'M2.002 2.725a.75.75 0 0 1 .797-.699C8.79 2.42 13.58 7.21 13.974 13.201a.75.75 0 0 1-1.497.098 10.502 10.502 0 0 0-9.776-9.776.747.747 0 0 1-.7-.798Z', 'upload': 'M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z', 'post': 'M0 3.75C0 2.784.784 2 1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25Zm1.75-.25a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-8.5a.25.25 0 0 0-.25-.25ZM3.5 6.25a.75.75 0 0 1 .75-.75h7a.75.75 0 0 1 0 1.5h-7a.75.75 0 0 1-.75-.75Zm.75 2.25h4a.75.75 0 0 1 0 1.5h-4a.75.75 0 0 1 0-1.5Z'};
     var utterancesLoad = 0;
   </script>
-  <script src="./tsoding-emacs.js"></script>
+  <script src="./gruber-emacs.js"></script>
   
 <script>
 (function () {

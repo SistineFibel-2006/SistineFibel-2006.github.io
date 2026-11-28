@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cantarell:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../tsoding-emacs.css" />
+  <link rel="stylesheet" href="../gruber-emacs.css" />
   <script>
     (function () {
       var saved = localStorage.getItem("sistine_theme_v2") || "dark";
@@ -96,19 +96,19 @@
 
   <!-- Main Emacs Split Window Frame -->
   <div class="emacs-frame">
-    <!-- Left Window: Tsoding Hero + 3D Formula + Judge Button + Dired Tags -->
+    <!-- Left Window: Profile + 3D Projection + OJ Verdict + Dired Tags -->
     <aside class="emacs-sidebar" aria-label="Sidebar Buffers">
-      <!-- Section 1: Tsoding Hero Identity (*whoami*) -->
-      <section class="sidebar-buffer-section tsoding-hero-box">
+      <!-- Section 1: Author Identity (*whoami.el*) -->
+      <section class="sidebar-buffer-section profile-hero-box">
         <div class="buffer-section-header">
           <span class="buffer-section-title">*whoami.el*</span>
           <span>gruber-darker</span>
         </div>
-        <div class="tsoding-identity-row">
+        <div class="profile-identity-row">
           <a href="../index.html" title="Home">
-            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="tsoding-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%23101010%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffdd33%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
+            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="profile-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%23101010%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23ffdd33%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
           </a>
-          <div class="tsoding-title-wrap">
+          <div class="profile-title-wrap">
             <a href="../index.html" class="site-title-link">
               <span>SISTINE=Blog</span><span class="emacs-cursor" aria-hidden="true"></span>
             </a>
@@ -121,18 +121,18 @@
           <div>(<span class="el-kw">rc/require-theme</span> '<span class="el-str">gruber-darker</span>)</div>
         </div>
 
-        <nav class="tsoding-links-row" aria-label="External & Quick Links">
-          <a class="tsoding-link" href="https://atcoder.jp/users/SistineFibel" target="_blank" rel="noopener">atcoder</a>
-          <a class="tsoding-link" href="https://github.com/SistineFibel-2006" target="_blank" rel="noopener">github</a>
-          <a class="tsoding-link" href="https://github.com/SistineFibel-2006/CODE" target="_blank" rel="noopener">code</a>
-          <a class="tsoding-link" href="../tag.html">archive</a>
-          <button type="button" class="tsoding-link" onclick="window.sistineRandomPost()">random</button>
+        <nav class="profile-links-row" aria-label="External & Quick Links">
+          <a class="profile-link" href="https://atcoder.jp/users/SistineFibel" target="_blank" rel="noopener">atcoder</a>
+          <a class="profile-link" href="https://github.com/SistineFibel-2006" target="_blank" rel="noopener">github</a>
+          <a class="profile-link" href="https://github.com/SistineFibel-2006/CODE" target="_blank" rel="noopener">code</a>
+          <a class="profile-link" href="../tag.html">archive</a>
+          <button type="button" class="profile-link" onclick="window.sistineRandomPost()">random</button>
           
           
         </nav>
       </section>
 
-      <!-- Section 2: Tsoding formula (x' = x/z) 3D Wireframe Canvas -->
+      <!-- Section 2: 3D Perspective Projection Canvas (x' = x/z) -->
       <section class="sidebar-buffer-section">
         <div class="buffer-section-header">
           <span class="buffer-section-title">*formula.c*</span>
@@ -155,21 +155,21 @@
         </div>
       </section>
 
-      <!-- Section 3: Tsoding /button/ × CP Verdict Easter Egg -->
+      <!-- Section 3: Competitive Programming OJ Verdict Simulator -->
       <section class="sidebar-buffer-section">
         <div class="buffer-section-header">
-          <span class="buffer-section-title">*judge-button*</span>
-          <span>tsoding/button</span>
+          <span class="buffer-section-title">*oj-judge*</span>
+          <span>verdict-sim</span>
         </div>
         <div class="judge-box">
           <div class="judge-top-row">
             <button type="button" class="judge-submit-btn" id="judgeSubmitBtn">
-              <span>&#9654; Submit / Click Me!</span>
+              <span>&#9654; Submit Solution</span>
             </button>
-            <span class="judge-counter-badge" id="judgeCounterBadge" title="Submission clicks">#0</span>
+            <span class="judge-counter-badge" id="judgeCounterBadge" title="Submission count">#0</span>
           </div>
           <div class="judge-verdict-line" id="judgeVerdictLine">
-            ;; Ready: 点击提交代码或触发 Tsoding / 算法竞赛随机吐槽事件
+            ;; Ready: 点击提交代码，抽取 OJ 评测状态与算法竞赛彩蛋
           </div>
         </div>
       </section>
@@ -221,75 +221,81 @@
       </div>
     </header>
 
-    <div class="markdown-body" id="postBody"><h1>DP 一则 ARC065 F</h1>
-<h3>题意</h3>
-<p>给定长为 N 的 <code class="notranslate">01</code> 串 S 和 M 次操作，每次操作可任意重排区间 [l_k, r_k] 内的字符，保证 l_1 \le l_2 \le \dots \le l_M。求操作后能得到的不同 <code class="notranslate">01</code> 串个数，对 10^9+7 取模（N, M \le 3000）。</p>
+    <div class="markdown-body" id="postBody"><h3>题意</h3>
+<p>给定长为 \(N\) 的 <code class="notranslate">01</code> 串 \(S\) 和 \(M\) 次操作，每次操作可任意重排区间 \([l_k, r_k]\) 内的字符，保证 \(l_1 \le l_2 \le \dots \le l_M\)。求操作后能得到的不同 <code class="notranslate">01</code> 串个数，对 \(10^9+7\) 取模（\(N, M \le 3000\)）。</p>
 <h3>思路</h3>
-<p>由于操作左端点单调不减，处理完所有满足 l_k \le i 的操作后，位置 i 将被彻底固定，不再受后续操作影响。定义每个位置 i 在被固定前能触及的最右边界：</p>
-<p>$$R_i = \max\left(i,\ \max_{l_k \le i} r_k\right)$$</p>
-<p>显然 R_i 单调不减，可用前缀最大值在 O(N + M) 内预处理。</p>
-<p>从左到右依次确定最终串 T 的每一位，可以将过程视为一个<strong>字符池</strong>：</p>
+<p>由于操作左端点单调不减，处理完所有满足 \(l_k \le i\) 的操作后，位置 \(i\) 将被彻底固定，不再受后续操作影响。定义每个位置 \(i\) 在被固定前能触及的最右边界：</p>
+<div class="math-display-block">\[
+R_i = \max\left(i,\ \max_{l_k \le i} r_k\right)
+\]</div>
+<p>显然 \(R_i\) 单调不减，可用前缀最大值在 \(O(N + M)\) 内预处理。</p>
+<p>从左到右依次确定最终串 \(T\) 的每一位，可以将过程视为一个<strong>字符池</strong>：</p>
 <ul>
-<li>在确定 T[i] 前，原串前缀 S[1 \dots R_i] 的字符已全部进入池中，且前 i - 1 位已消耗 T[1 \dots i - 1]。</li>
-<li>后续操作均满足 l_k &gt; i，无法影响 [1, i]；而此前所有操作的右端点均不超过 R_i，下标大于 R_i 的字符尚未进入池中。</li>
+<li>在确定 \(T[i]\) 前，原串前缀 \(S[1 \dots R_i]\) 的字符已全部进入池中，且前 \(i - 1\) 位已消耗 \(T[1 \dots i - 1]\)。</li>
+<li>后续操作均满足 \(l_k &gt; i\)，无法影响 \([1, i]\)；而此前所有操作的右端点均不超过 \(R_i\)，下标大于 \(R_i\) 的字符尚未进入池中。</li>
 </ul>
-<p>因此，目标串 T 合法<strong>当且仅当</strong> T 与 S 中 <code class="notranslate">1</code> 的总数相同，且对任意 i \in [1, N]，T[1 \dots i] 是 S[1 \dots R_i] 的子多重集。设 x_i 为 T[1 \dots i] 中 <code class="notranslate">1</code> 的个数，c_1(R_i), c_0(R_i) 分别为 S[1 \dots R_i] 中 <code class="notranslate">1</code> 和 <code class="notranslate">0</code> 的个数，则限制等价于：</p>
-<p>$$\max\big(0,\ i - c_0(R_i)\big) \le x_i \le \min\big(i,\ c_1(R_i)\big)$$</p>
+<p>因此，目标串 \(T\) 合法<strong>当且仅当</strong> T 与 \(S\) 中 <code class="notranslate">1</code> 的总数相同，且对任意 \(i \in [1, N]\)，\(T[1 \dots i]\) 是 \(S[1 \dots R_i]\) 的子多重集。设 \(x_i\) 为 \(T[1 \dots i]\) 中 <code class="notranslate">1</code> 的个数，\(c_1(R_i), c_0(R_i)\) 分别为 \(S[1 \dots R_i]\) 中 <code class="notranslate">1</code> 和 <code class="notranslate">0</code> 的个数，则限制等价于：</p>
+<div class="math-display-block">\[
+\max\big(0,\ i - c_0(R_i)\big) \le x_i \le \min\big(i,\ c_1(R_i)\big)
+\]</div>
 <h3>DP 设计</h3>
-<p>直接对合法的最终串 T（即合法的前缀 <code class="notranslate">1</code> 个数序列 {x_i}）计数，天然不重不漏。</p>
+<p>直接对合法的最终串 T（即合法的前缀 <code class="notranslate">1</code> 个数序列 \(\{x_i\}\)）计数，天然不重不漏。</p>
 <ul>
 <li>
-<p><strong>状态</strong>：dp[i][j] 表示已确定 T[1 \dots i] 且其中恰有 j 个 <code class="notranslate">1</code> 的方案数。</p>
+<p><strong>状态</strong>：\(dp[i][j]\) 表示已确定 \(T[1 \dots i]\) 且其中恰有 \(j\) 个 <code class="notranslate">1</code> 的方案数。</p>
 </li>
 <li>
-<p><strong>初值</strong>：dp[0][0] = 1。</p>
+<p><strong>初值</strong>：\(dp[0][0] = 1\)。</p>
 </li>
 <li>
-<p><strong>转移</strong>：枚举 i = 1 \dots N，仅对合法区间 j \in [\max(0, i - c_0(R_i)),\ \min(i, c_1(R_i))] 转移：</p>
-<p>$$dp[i][j] = dp[i-1][j] + dp[i-1][j-1]$$</p>
+<p><strong>转移</strong>：枚举 \(i = 1 \dots N\)，仅对合法区间 \(j \in [\max(0, i - c_0(R_i)),\ \min(i, c_1(R_i))]\) 转移：</p>
+</li>
+</ul>
+<div class="math-display-block">\[
+dp[i][j] = dp[i-1][j] + dp[i-1][j-1]
+\]</div>
 <p>范围外的状态保持为 0。</p>
-</li>
-<li>
-<p><strong>答案</strong>：dp[N][c_1(N)]。</p>
-</li>
+<ul>
+<li><strong>答案</strong>：\(dp[N][c_1(N)]\)。</li>
 </ul>
 <h3>复杂度</h3>
 <ul>
-<li><strong>时间复杂度</strong>：O(N^2 + M)</li>
-<li><strong>空间复杂度</strong>：O(N)（滚动数组）</li>
+<li><strong>时间复杂度</strong>：\(O(N^2 + M)\)</li>
+<li><strong>空间复杂度</strong>：\(O(N)\)（滚动数组）</li>
 </ul>
 <h3>代码</h3>
-<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">void</span> <span class="pl-en">solve</span>() {
-  <span class="pl-c1">INT</span>(N, M);
-  <span class="pl-c1">STR</span>(S);
-  V&lt;ll&gt; <span class="pl-c1">R</span>(N);
-  <span class="pl-c1">iota</span>(<span class="pl-c1">all</span>(R), <span class="pl-c1">0</span>);
-  <span class="pl-c1">rep</span>(i, M) {
-    <span class="pl-c1">LL</span>(l, r);
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="gd-ty">void</span> <span class="gd-fn">solve</span>() {
+  INT(N, M);
+  STR(S);
+  <span class="gd-ty">V</span>&lt;<span class="gd-ty">ll</span>&gt; R(N);
+  iota(all(R), 0);
+  <span class="gd-kw">rep</span>(i, M) {
+    LL(l, r);
     --l, --r;
-    <span class="pl-c1">chmax</span>(R[l], r);
+    chmax(R[l], r);
   }
-  <span class="pl-c1">rep</span>(i, <span class="pl-c1">1</span>, N) <span class="pl-c1">chmax</span>(R[i], R[i - <span class="pl-c1">1</span>]);
-  V&lt;ll&gt; <span class="pl-c1">pre</span>(N, <span class="pl-c1">0</span>);
-  <span class="pl-c1">rep</span>(i, N) <span class="pl-k">pre</span>[i] = (S[i] == <span class="pl-s"><span class="pl-pds">'</span>1<span class="pl-pds">'</span></span>);
-  <span class="pl-k">pre</span> = <span class="pl-c1">xk::cumsum</span>(<span class="pl-k">pre</span>, <span class="pl-c1">0</span>);
-  V&lt;mm&gt; <span class="pl-c1">f</span>(N + <span class="pl-c1">1</span>, <span class="pl-c1">0</span>);
-  f[<span class="pl-c1">0</span>] = <span class="pl-c1">1</span>;
-  <span class="pl-c1">rep</span>(i, N) {
-    V&lt;mm&gt; <span class="pl-c1">nf</span>(N + <span class="pl-c1">1</span>, <span class="pl-c1">0</span>);
-    <span class="pl-k">int</span> len = i + <span class="pl-c1">1</span>;
-    <span class="pl-k">int</span> c1 = <span class="pl-k">pre</span>[R[i]], c0 = R[i] + <span class="pl-c1">1</span> - c1;
-    <span class="pl-k">int</span> lo = max&lt;<span class="pl-k">int</span>&gt;(<span class="pl-c1">0ll</span>, len - c0), hi = min&lt;<span class="pl-k">int</span>&gt;(len, c1);
-    <span class="pl-c1">rep</span>(j, lo, hi + <span class="pl-c1">1</span>) {
-      mm now = f[j];
-      <span class="pl-k">if</span>(j &gt; <span class="pl-c1">0</span>) now += f[j - <span class="pl-c1">1</span>];
+  <span class="gd-kw">rep</span>(i, 1, N) chmax(R[i], R[i - 1]);
+  <span class="gd-ty">V</span>&lt;<span class="gd-ty">ll</span>&gt; pre(N, 0);
+  <span class="gd-kw">rep</span>(i, N) pre[i] = (S[i] == <span class="gd-str">&#x27;1&#x27;</span>);
+  pre = <span class="gd-ty">xk</span>::cumsum(pre, 0);
+  <span class="gd-ty">V</span>&lt;<span class="gd-ty">mm</span>&gt; f(N + 1, 0);
+  f[0] = 1;
+  <span class="gd-kw">rep</span>(i, N) {
+    <span class="gd-ty">V</span>&lt;<span class="gd-ty">mm</span>&gt; nf(N + 1, 0);
+    <span class="gd-ty">int</span> len = i + 1;
+    <span class="gd-ty">int</span> c1 = pre[R[i]], c0 = R[i] + 1 - c1;
+    <span class="gd-ty">int</span> lo = max&lt;<span class="gd-ty">int</span>&gt;(0ll, len - c0), hi = min&lt;<span class="gd-ty">int</span>&gt;(len, c1);
+    <span class="gd-kw">rep</span>(j, lo, hi + 1) {
+      <span class="gd-ty">mm</span> now = f[j];
+      <span class="gd-kw">if</span>(j &gt; 0) now += f[j - 1];
       nf[j] = now;
     }
-    <span class="pl-c1">swap</span>(f, nf);
+    swap(f, nf);
   }
 
-  <span class="pl-c1">wt</span>(f[<span class="pl-k">pre</span>.<span class="pl-c1">back</span>()].<span class="pl-c1">val</span>());
-}</pre></div></div>
+  wt(f[pre.back()].val());
+}</pre></div>
+</div>
 
     <div class="post-after-meta">
       <span></span>
@@ -322,7 +328,7 @@
       <footer class="emacs-buffer-footer" id="footer">
         <div class="footer-left">
   <span>;; Copyright &copy; <span id="copyrightYear"></span> <a href="../index.html">SISTINE=Blog</a></span>
-  <span> • Theme: <a href="https://github.com/rexim/gruber-darker-theme" target="_blank" rel="noopener">gruber-darker</a> &times; <a href="https://tsoding.github.io/" target="_blank" rel="noopener">tsoding</a></span>
+  <span> • Theme: gruber-darker (GNU Emacs)</span>
 </div>
 <div class="footer-right"><span id="runday"></span><span>Powered by <a href="https://github.com/Meekdai/Gmeek" target="_blank" rel="noopener">Gmeek</a></span>
 </div>
@@ -353,7 +359,7 @@
         <span class="ml-pos" id="mlScrollPct">Top</span>
       </div>
       <div class="ml-right">
-        <span class="ml-modes">(Org-Modern SimpC MathJax Imenu)</span>
+        <span class="ml-modes">(Org-Modern ACM-C++ MathJax Imenu)</span>
         <button type="button" class="ml-btn" onclick="window.sistineToggleLinum()" title="Cycle relative / absolute / off line numbers">[linum]</button>
         <button type="button" class="ml-btn" onclick="window.sistineToggleCRT()" title="Toggle retro CRT scanlines">[crt]</button>
         <button type="button" class="ml-btn" onclick="window.sistineOpenModal('helpModal')" title="Keyboard shortcuts">[?]</button>
@@ -384,13 +390,13 @@
     </div>
   </div>
 
-  <!-- Modal 2: Tsoding *formula.c* Interactive 3D Wireframe Playground -->
-  <div class="posframe-backdrop" id="formulaModal" role="dialog" aria-modal="true" aria-label="Tsoding 3D Formula Playground">
+  <!-- Modal 2: *formula.c* Interactive 3D Wireframe Playground -->
+  <div class="posframe-backdrop" id="formulaModal" role="dialog" aria-modal="true" aria-label="3D Perspective Projection Playground">
     <div class="ivy-posframe wide-modal">
       <div class="ivy-header" style="justify-content:space-between;">
         <div>
           <span class="ivy-prompt">*formula.c*</span>
-          <span style="color:var(--gd-quartz);font-size:12px;"> — One Formula That Demystifies 3D Graphics (x' = x/z, y' = y/z)</span>
+          <span style="color:var(--gd-quartz);font-size:12px;"> — 3D Perspective Projection Playground (x' = x/z, y' = y/z)</span>
         </div>
         <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
       </div>
@@ -417,21 +423,21 @@
             </div>
             <div class="code-buffer-frame" style="margin:10px 0 0 0;">
               <div class="code-buffer-bar">
-                <span class="code-mode-label">simpc-mode • formula.c</span>
-                <span>Tsoding Style</span>
+                <span class="code-mode-label">acm-c++-mode • formula.c</span>
+                <span>C99 Projection</span>
               </div>
-              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="pl-c">// No WebGL, no matrices needed:</span>
-Vec2 <span class="pl-en">project</span>(Vec3 p) {
-    <span class="pl-k">return</span> (Vec2){
+              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="gd-cmt">// Pure perspective projection without matrices:</span>
+<span class="gd-ty">Vec2</span> <span class="gd-fn">project</span>(<span class="gd-ty">Vec3</span> p) {
+    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
         .x = p.x / p.z,
         .y = p.y / p.z,
     };
 }
 
-Vec2 <span class="pl-en">screen</span>(Vec2 p, <span class="pl-k">float</span> w, <span class="pl-k">float</span> h) {
-    <span class="pl-k">return</span> (Vec2){
-        .x = (p.x + <span class="pl-c1">1.0f</span>) * <span class="pl-c1">0.5f</span> * w,
-        .y = (<span class="pl-c1">1.0f</span> - (p.y + <span class="pl-c1">1.0f</span>) * <span class="pl-c1">0.5f</span>) * h,
+<span class="gd-ty">Vec2</span> <span class="gd-fn">screen</span>(<span class="gd-ty">Vec2</span> p, <span class="gd-ty">float</span> w, <span class="gd-ty">float</span> h) {
+    <span class="gd-kw">return</span> (<span class="gd-ty">Vec2</span>){
+        .x = (p.x + 1.0f) * 0.5f * w,
+        .y = (1.0f - (p.y + 1.0f) * 0.5f) * h,
     };
 }</pre>
             </div>
@@ -441,7 +447,7 @@ Vec2 <span class="pl-en">screen</span>(Vec2 p, <span class="pl-k">float</span> w
     </div>
   </div>
 
-  <!-- Modal 3: Sistine's Actual ~/.emacs Configuration Buffer -->
+  <!-- Modal 3: ~/.emacs Configuration Buffer -->
   <div class="posframe-backdrop" id="emacsConfigModal" role="dialog" aria-modal="true" aria-label="Sistine .emacs Configuration">
     <div class="ivy-posframe wide-modal">
       <div class="ivy-header" style="justify-content:space-between;">
@@ -457,29 +463,29 @@ Vec2 <span class="pl-en">screen</span>(Vec2 p, <span class="pl-k">float</span> w
             <span class="code-mode-label">emacs-lisp-mode • ~/.emacs</span>
             <a href="https://github.com/SistineFibel-2006/CODE/blob/main/.emacs" target="_blank" rel="noopener">View on GitHub &rarr;</a>
           </div>
-          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="pl-c">;; Sistine's Emacs Setup (Tsoding rc.el + Gruber Darker + Relative Line Numbers)</span>
-(menu-bar-mode <span class="pl-c1">0</span>)
-(tool-bar-mode <span class="pl-c1">0</span>)
-(scroll-bar-mode <span class="pl-c1">0</span>)
-(column-number-mode <span class="pl-c1">1</span>)
+          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="gd-cmt">;; Sistine's Emacs Setup (Gruber Darker + Relative Line Numbers)</span>
+(menu-bar-mode 0)
+(tool-bar-mode 0)
+(scroll-bar-mode 0)
+(column-number-mode 1)
 (global-display-line-numbers-mode)
-(add-to-list 'default-frame-alist '(font . <span class="pl-s">"Fira Code Retina"</span>))
+(add-to-list 'default-frame-alist '(font . <span class="gd-str">"Fira Code Retina"</span>))
 
-(<span class="pl-k">rc/require-theme</span> 'gruber-darker)
-(<span class="pl-k">with-eval-after-load</span> 'org (global-org-modern-mode))
-(ivy-posframe-mode <span class="pl-c1">1</span>)
+(<span class="gd-kw">rc/require-theme</span> 'gruber-darker)
+(<span class="gd-kw">with-eval-after-load</span> 'org (global-org-modern-mode))
+(ivy-posframe-mode 1)
 
-<span class="pl-c">;; Relative line numbers &amp; languages</span>
+<span class="gd-cmt">;; Relative line numbers &amp; major modes</span>
 '(display-line-numbers-type 'relative)
-(<span class="pl-k">require</span> 'simpc-mode)
-(add-to-list 'auto-mode-alist '(<span class="pl-s">"\\.[hc]\\(pp\\)?\\'"</span> . simpc-mode))
-(<span class="pl-k">rc/require</span> 'smex)
-(global-set-key (kbd <span class="pl-s">"M-x"</span>) 'smex)
-(<span class="pl-k">rc/require</span> 'typst-ts-mode)
+(<span class="gd-kw">require</span> 'simpc-mode)
+(add-to-list 'auto-mode-alist '(<span class="gd-str">"\\.[hc]\\(pp\\)?\\'"</span> . simpc-mode))
+(<span class="gd-kw">rc/require</span> 'smex)
+(global-set-key (kbd <span class="gd-str">"M-x"</span>) 'smex)
+(<span class="gd-kw">rc/require</span> 'typst-ts-mode)
 
-<span class="pl-c">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
-(define-key evil-normal-state-map (kbd <span class="pl-s">"&lt;escape&gt;"</span>)
-  (<span class="pl-k">lambda</span> () (<span class="pl-k">interactive</span>) (save-some-buffers t)))</pre>
+<span class="gd-cmt">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
+(define-key evil-normal-state-map (kbd <span class="gd-str">"&lt;escape&gt;"</span>)
+  (<span class="gd-kw">lambda</span> () (<span class="gd-kw">interactive</span>) (save-some-buffers t)))</pre>
         </div>
       </div>
     </div>
@@ -513,7 +519,7 @@ Vec2 <span class="pl-en">screen</span>(Vec2 p, <span class="pl-k">float</span> w
     var IconList = {'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z', 'copy': 'M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z', 'check': 'M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'};
     var utterancesLoad = 0;
   </script>
-  <script src="../tsoding-emacs.js"></script>
+  <script src="../gruber-emacs.js"></script>
   
 <script>
 
@@ -543,8 +549,20 @@ function openComments() {
   }, 250);
 }
 
+window.MathJax = {
+  tex: {
+    inlineMath: [["$", "$"], ["\\(", "\\)"]],
+    displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+    processEscapes: true,
+    tags: "ams"
+  },
+  options: {
+    skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  }
+};
 </script>
-<script>MathJax = {tex: {inlineMath: [["$", "$"]]}};</script><script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
 
 </body>
 </html>
