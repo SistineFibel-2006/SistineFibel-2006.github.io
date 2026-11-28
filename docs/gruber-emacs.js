@@ -1366,10 +1366,652 @@
   }
 
   /* ------------------------------------------------------------------------
+     Multi-OJ (AtCoder / Codeforces / Yukicoder) & GitHub Tracing (*oj-trace*)
+     ------------------------------------------------------------------------ */
+  function drawSparkline(canvas, history, strokeColor) {
+    if (!canvas || !Array.isArray(history) || history.length < 2) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(120, Math.round((rect.width || 136) * dpr));
+    const h = Math.max(36, Math.round((rect.height || 44) * dpr));
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, w, h);
+
+    const vals = history.map((p) => Number(p.rating) || 0);
+    const mn = Math.min(...vals);
+    const mx = Math.max(...vals);
+    const span = Math.max(1, mx - mn);
+    const padX = 5 * dpr;
+    const padY = 6 * dpr;
+
+    const coords = vals.map((v, i) => ({
+      x: padX + (i / (vals.length - 1)) * (w - padX * 2),
+      y: h - padY - ((v - mn) / span) * (h - padY * 2)
+    }));
+
+    ctx.beginPath();
+    coords.forEach((pt, i) => {
+      if (i === 0) ctx.moveTo(pt.x, pt.y);
+      else ctx.lineTo(pt.x, pt.y);
+    });
+    ctx.lineTo(coords[coords.length - 1].x, h);
+    ctx.lineTo(coords[0].x, h);
+    ctx.closePath();
+    ctx.fillStyle = strokeColor;
+    ctx.globalAlpha = 0.14;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+
+    ctx.beginPath();
+    coords.forEach((pt, i) => {
+      if (i === 0) ctx.moveTo(pt.x, pt.y);
+      else ctx.lineTo(pt.x, pt.y);
+    });
+    ctx.strokeStyle = strokeColor;
+    ctx.lineWidth = 1.6 * dpr;
+    ctx.stroke();
+
+    const last = coords[coords.length - 1];
+    ctx.fillStyle = '#e6db74';
+    ctx.beginPath();
+    ctx.arc(last.x, last.y, 2.6 * dpr, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function bindInteractiveModalCurve(canvasId, hoverId, history, strokeColor) {
+    const canvas = document.getElementById(canvasId);
+    const hoverEl = document.getElementById(hoverId);
+    if (!canvas || !Array.isArray(history) || history.length < 2) return;
+
+    function render(highlightIdx) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(300, Math.round((rect.width || 440) * dpr));
+      const h = Math.max(110, Math.round((rect.height || 150) * dpr));
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      const isLight = document.documentElement.getAttribute('data-color-mode') === 'light';
+
+      ctx.fillStyle = isLight ? '#faf8f2' : '#272822';
+      ctx.fillRect(0, 0, w, h);
+
+      const vals = history.map((p) => Number(p.rating) || 0);
+      const mn = Math.floor(Math.min(...vals, 400) / 200) * 200;
+      const mx = Math.ceil((Math.max(...vals) + 120) / 200) * 200;
+      const span = Math.max(200, mx - mn);
+      const padL = 36 * dpr;
+      const padR = 12 * dpr;
+      const padY = 14 * dpr;
+
+      ctx.font = Math.round(10 * dpr) + 'px "Fira Code", monospace';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      for (let g = mn; g <= mx; g += 400) {
+        const gy = h - padY - ((g - mn) / span) * (h - padY * 2);
+        ctx.strokeStyle = isLight ? 'rgba(0,0,0,0.08)' : 'rgba(255,255,255,0.07)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padL, gy);
+        ctx.lineTo(w - padR, gy);
+        ctx.stroke();
+        ctx.fillStyle = '#75715e';
+        ctx.fillText(String(g), padL - 5 * dpr, gy);
+      }
+
+      const coords = vals.map((v, i) => ({
+        x: padL + (i / (vals.length - 1)) * (w - padL - padR),
+        y: h - padY - ((v - mn) / span) * (h - padY * 2)
+      }));
+
+      ctx.beginPath();
+      coords.forEach((pt, i) => {
+        if (i === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      });
+      ctx.strokeStyle = strokeColor;
+      ctx.lineWidth = 1.9 * dpr;
+      ctx.stroke();
+
+      coords.forEach((pt, i) => {
+        const isHi = i === highlightIdx || (highlightIdx === -1 && i === coords.length - 1);
+        ctx.fillStyle = isHi ? '#e6db74' : strokeColor;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, (isHi ? 3.8 : 2.2) * dpr, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (i === highlightIdx) {
+          ctx.strokeStyle = 'rgba(230,219,116,0.45)';
+          ctx.lineWidth = 1 * dpr;
+          ctx.beginPath();
+          ctx.moveTo(pt.x, padY * 0.5);
+          ctx.lineTo(pt.x, h - padY * 0.5);
+          ctx.stroke();
+        }
+      });
+    }
+
+    render(-1);
+    canvas._redrawCurve = () => render(-1);
+
+    canvas.onmousemove = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const relX = Math.max(0, Math.min(1, (e.clientX - rect.left - 36) / Math.max(1, rect.width - 48)));
+      const idx = Math.min(history.length - 1, Math.max(0, Math.round(relX * (history.length - 1))));
+      render(idx);
+      const item = history[idx];
+      if (hoverEl && item) {
+        const diff = (item.rating || 0) - (item.old || 0);
+        const sign = diff >= 0 ? '+' + diff : String(diff);
+        hoverEl.textContent =
+          '[' +
+          (item.date || '') +
+          '] ' +
+          (item.contest || '') +
+          ': ' +
+          item.rating +
+          ' (' +
+          sign +
+          ')' +
+          (item.perf ? ' • Perf ' + item.perf : '') +
+          (item.place ? ' • #' + item.place : '');
+      }
+    };
+    canvas.onmouseleave = () => render(-1);
+  }
+
+  function buildSegmentedBarHTML(buckets, palette) {
+    const entries = Object.entries(buckets || {});
+    const sum = Math.max(1, entries.reduce((s, kv) => s + (Number(kv[1]) || 0), 0));
+    const pieces = entries
+      .map((kv, i) => {
+        const pct = ((Number(kv[1]) || 0) / sum) * 100;
+        if (pct <= 0) return '';
+        const col = palette[i % palette.length];
+        return '<span class="oj-seg-piece" style="width:' + pct.toFixed(1) + '%;background:' + col + ';"></span>';
+      })
+      .join('');
+    const legend = entries
+      .map((kv, i) => {
+        const col = palette[i % palette.length];
+        return (
+          '<span class="oj-legend-item"><span class="oj-legend-dot" style="background:' +
+          col +
+          ';"></span>' +
+          escapeHtml(kv[0]) +
+          ' <strong>' +
+          kv[1] +
+          '</strong></span>'
+        );
+      })
+      .join('');
+    return '<div class="oj-seg-track">' + pieces + '</div><div class="oj-legend-row">' + legend + '</div>';
+  }
+
+  function buildFeedHTML(items, limit) {
+    const slice = (items || []).slice(0, limit || 2);
+    if (!slice.length) return '<div class="oj-sub-meta">;; No recent entries</div>';
+    return slice
+      .map(
+        (it) =>
+          '<a class="oj-feed-item" href="' +
+          escapeHtml(it.url) +
+          '" target="_blank" rel="noopener">' +
+          '<span class="oj-feed-left">' +
+          '<span class="oj-feed-pill">' +
+          escapeHtml(it.badge || it.sha || 'AC') +
+          '</span>' +
+          '<span class="oj-feed-title">' +
+          escapeHtml(it.repo ? it.repo + ': ' + it.msg : it.title) +
+          '</span>' +
+          '</span>' +
+          '<span class="oj-feed-date">' +
+          escapeHtml(it.date || '') +
+          '</span>' +
+          '</a>'
+      )
+      .join('');
+  }
+
+  function renderOjDashboard(data) {
+    if (!data) return;
+    STATE.ojData = data;
+
+    const at = data.atcoder || {};
+    const cf = data.codeforces || {};
+    const yk = data.yukicoder || {};
+    const gh = data.github || {};
+
+    const totalAC =
+      (Number(at.solved) || 0) +
+      (Number(cf.solved) || 0) +
+      (Number(yk.totalSolvedAll || yk.solved) || 0);
+
+    const totalEl = document.getElementById('ojTotalAcCount');
+    if (totalEl) totalEl.textContent = totalAC + ' AC';
+
+    const breakEl = document.getElementById('ojBreakdownSpan');
+    if (breakEl) {
+      breakEl.textContent =
+        ';; AT ' +
+        (at.solved || 0) +
+        ' + CF ' +
+        (cf.solved || 0) +
+        ' + Yuki ' +
+        (yk.totalSolvedAll || yk.solved || 0) +
+        ' • GH ' +
+        (gh.publicRepos || 0) +
+        ' repos';
+    }
+
+    const updEl = document.getElementById('ojUpdatedAtSpan');
+    if (updEl && data.updatedAt) updEl.textContent = data.updatedAt;
+
+    const modalSum = document.getElementById('ojModalSummaryText');
+    if (modalSum) {
+      modalSum.textContent =
+        ' — Total ' +
+        totalAC +
+        ' ACs • AT ' +
+        (at.rating || '--') +
+        ' | CF ' +
+        (cf.rating || '--') +
+        ' | Yuki Lv.' +
+        (yk.level || '--');
+    }
+
+    const grid = document.getElementById('ojMatrixGrid');
+    if (grid) {
+      const atTier = at.tier || {};
+      const cfTier = cf.tier || {};
+      const atDelta = Number(at.delta) || 0;
+      const cfDelta = Number(cf.delta) || 0;
+      const palette = ['#5fe1a8', '#a6e22e', '#e6db74', '#f92672'];
+
+      const ghLangBar = (gh.languages || [])
+        .map(
+          (l) =>
+            '<span class="oj-seg-piece" style="width:' +
+            Math.max(4, l.pct) +
+            '%;background:' +
+            escapeHtml(l.color) +
+            ';"></span>'
+        )
+        .join('');
+      const ghLangLegend = (gh.languages || [])
+        .slice(0, 4)
+        .map(
+          (l) =>
+            '<span class="oj-legend-item"><span class="oj-legend-dot" style="background:' +
+            escapeHtml(l.color) +
+            ';"></span>' +
+            escapeHtml(l.name) +
+            ' <strong>' +
+            l.pct +
+            '%</strong></span>'
+        )
+        .join('');
+      const ghReposHTML = (gh.activeRepos || [])
+        .slice(0, 3)
+        .map(
+          (r) =>
+            '<a class="gh-repo-chip" href="' +
+            escapeHtml(r.url) +
+            '" target="_blank" rel="noopener"><span>' +
+            escapeHtml(r.name) +
+            '</span><span style="color:var(--gd-dim);">' +
+            escapeHtml((r.updated || '').slice(5)) +
+            '</span></a>'
+        )
+        .join('');
+
+      grid.innerHTML =
+        // 1. AtCoder Card
+        '<div class="oj-card">' +
+        '<div class="oj-card-head">' +
+        '<div style="display:flex;align-items:center;gap:7px;min-width:0;">' +
+        '<span class="oj-platform-tag">ATCODER</span>' +
+        '<a class="oj-handle-link" style="color:' +
+        escapeHtml(atTier.color || '#4299ff') +
+        ';" href="' +
+        escapeHtml(at.url || 'https://atcoder.jp/users/SistineFibel') +
+        '" target="_blank" rel="noopener">' +
+        escapeHtml(at.handle || 'SistineFibel') +
+        '</a>' +
+        '</div>' +
+        '<span class="oj-solved-badge"><strong>' +
+        (at.solved || 0) +
+        '</strong> AC</span>' +
+        '</div>' +
+        '<div class="oj-core-row">' +
+        '<div class="oj-rating-block">' +
+        '<div class="oj-rating-main">' +
+        '<span class="oj-rating-num" style="color:' +
+        escapeHtml(atTier.color || '#4299ff') +
+        ';">' +
+        (at.rating || '--') +
+        '</span>' +
+        '<span class="oj-delta ' +
+        (atDelta >= 0 ? 'pos' : 'neg') +
+        '">' +
+        (atDelta >= 0 ? '+' + atDelta : atDelta) +
+        '</span>' +
+        '</div>' +
+        '<div class="oj-sub-meta">Max ' +
+        (at.maxRating || '--') +
+        ' • ' +
+        escapeHtml(atTier.rank || '') +
+        (at.lastPerf ? ' • Perf ' + at.lastPerf : '') +
+        '</div>' +
+        '</div>' +
+        '<canvas class="oj-spark-canvas" id="sparkAtCanvas"></canvas>' +
+        '</div>' +
+        '<div class="oj-bar-section">' +
+        '<div class="oj-bar-labels"><span>' +
+        escapeHtml(atTier.rank || 'Blue') +
+        ' (' +
+        (atTier.floor || 1600) +
+        ')</span><span>&rarr; ' +
+        escapeHtml(atTier.nextRank || 'Yellow') +
+        ' ' +
+        (atTier.nextRating || 2000) +
+        ' (-' +
+        (atTier.toNext || 0) +
+        ')</span></div>' +
+        '<div class="oj-progress-track"><span class="oj-progress-fill" style="width:' +
+        (atTier.progressPct || 0) +
+        '%;background:' +
+        escapeHtml(atTier.color || '#4299ff') +
+        ';"></span></div>' +
+        '</div>' +
+        '<div class="oj-bar-section">' +
+        buildSegmentedBarHTML(at.buckets, palette) +
+        '</div>' +
+        '<div class="oj-feed-list">' +
+        buildFeedHTML(at.recentACs, 2) +
+        '</div>' +
+        '</div>' +
+        // 2. Codeforces Card
+        '<div class="oj-card">' +
+        '<div class="oj-card-head">' +
+        '<div style="display:flex;align-items:center;gap:7px;min-width:0;">' +
+        '<span class="oj-platform-tag">CODEFORCES</span>' +
+        '<a class="oj-handle-link" style="color:' +
+        escapeHtml(cfTier.color || '#66d9ef') +
+        ';" href="' +
+        escapeHtml(cf.url || 'https://codeforces.com/profile/Sistine_Fibel') +
+        '" target="_blank" rel="noopener">' +
+        escapeHtml(cf.handle || 'Sistine_Fibel') +
+        '</a>' +
+        '</div>' +
+        '<span class="oj-solved-badge"><strong>' +
+        (cf.solved || 0) +
+        '</strong> AC</span>' +
+        '</div>' +
+        '<div class="oj-core-row">' +
+        '<div class="oj-rating-block">' +
+        '<div class="oj-rating-main">' +
+        '<span class="oj-rating-num" style="color:' +
+        escapeHtml(cfTier.color || '#66d9ef') +
+        ';">' +
+        (cf.rating || '--') +
+        '</span>' +
+        '<span class="oj-delta ' +
+        (cfDelta >= 0 ? 'pos' : 'neg') +
+        '">' +
+        (cfDelta >= 0 ? '+' + cfDelta : cfDelta) +
+        '</span>' +
+        '</div>' +
+        '<div class="oj-sub-meta">Max ' +
+        (cf.maxRating || '--') +
+        ' • ' +
+        escapeHtml(cfTier.rank || '') +
+        ' • ' +
+        (cf.ratedCount || 0) +
+        ' contests</div>' +
+        '</div>' +
+        '<canvas class="oj-spark-canvas" id="sparkCfCanvas"></canvas>' +
+        '</div>' +
+        '<div class="oj-bar-section">' +
+        '<div class="oj-bar-labels"><span>' +
+        escapeHtml(cfTier.rank || 'Specialist') +
+        ' (' +
+        (cfTier.floor || 1400) +
+        ')</span><span>&rarr; ' +
+        escapeHtml(cfTier.nextRank || 'Expert') +
+        ' ' +
+        (cfTier.nextRating || 1600) +
+        ' (-' +
+        (cfTier.toNext || 0) +
+        ')</span></div>' +
+        '<div class="oj-progress-track"><span class="oj-progress-fill" style="width:' +
+        (cfTier.progressPct || 0) +
+        '%;background:' +
+        escapeHtml(cfTier.color || '#66d9ef') +
+        ';"></span></div>' +
+        '</div>' +
+        '<div class="oj-bar-section">' +
+        buildSegmentedBarHTML(cf.buckets, palette) +
+        '</div>' +
+        '<div class="oj-feed-list">' +
+        buildFeedHTML(cf.recentACs, 2) +
+        '</div>' +
+        '</div>' +
+        // 3. Yukicoder Card
+        '<div class="oj-card">' +
+        '<div class="oj-card-head">' +
+        '<div style="display:flex;align-items:center;gap:7px;min-width:0;">' +
+        '<span class="oj-platform-tag">YUKICODER</span>' +
+        '<a class="oj-handle-link" style="color:#e6db74;" href="' +
+        escapeHtml(yk.url || 'https://yukicoder.me/users/23690') +
+        '" target="_blank" rel="noopener">' +
+        escapeHtml(yk.handle || '#23690') +
+        '</a>' +
+        '</div>' +
+        '<span class="oj-solved-badge"><strong>' +
+        (yk.solved || 0) +
+        '</strong> (+' +
+        Math.max(0, (yk.totalSolvedAll || 0) - (yk.solved || 0)) +
+        ') AC</span>' +
+        '</div>' +
+        '<div class="oj-core-row">' +
+        '<div class="oj-rating-block">' +
+        '<div class="oj-rating-main">' +
+        '<span class="oj-rating-num" style="color:#e6db74;">Lv.' +
+        (yk.level || '--') +
+        '</span>' +
+        '<span class="oj-delta pos">#' +
+        (yk.rank || '--') +
+        '</span>' +
+        '</div>' +
+        '<div class="oj-sub-meta">Score ' +
+        Number(yk.score || 0).toLocaleString() +
+        ' pt • ID #23690</div>' +
+        '</div>' +
+        '<canvas class="oj-spark-canvas" id="sparkYkCanvas"></canvas>' +
+        '</div>' +
+        '<div class="oj-bar-section">' +
+        '<div class="oj-bar-labels"><span>Level ' +
+        Math.floor(yk.level || 2) +
+        '</span><span>&rarr; Level ' +
+        (yk.nextLevel || 3) +
+        ' (' +
+        (yk.levelProgressPct || 0) +
+        '%)</span></div>' +
+        '<div class="oj-progress-track"><span class="oj-progress-fill" style="width:' +
+        Math.max(6, yk.levelProgressPct || 0) +
+        '%;background:#e6db74;"></span></div>' +
+        '</div>' +
+        '<div class="oj-bar-section">' +
+        buildSegmentedBarHTML(yk.buckets, palette) +
+        '</div>' +
+        '<div class="oj-feed-list">' +
+        buildFeedHTML(yk.recentACs, 2) +
+        '</div>' +
+        '</div>' +
+        // 4. GitHub Card
+        '<div class="oj-card">' +
+        '<div class="oj-card-head">' +
+        '<div style="display:flex;align-items:center;gap:7px;min-width:0;">' +
+        '<span class="oj-platform-tag">GITHUB</span>' +
+        '<a class="oj-handle-link" style="color:#a6e22e;" href="' +
+        escapeHtml(gh.url || 'https://github.com/SistineFibel-2006') +
+        '" target="_blank" rel="noopener">@' +
+        escapeHtml(gh.handle || 'SistineFibel-2006') +
+        '</a>' +
+        '</div>' +
+        '<span class="oj-solved-badge"><strong>' +
+        (gh.publicRepos || 0) +
+        '</strong> repos • &#9733;' +
+        (gh.totalStars || 0) +
+        '</span>' +
+        '</div>' +
+        '<div class="oj-bar-section">' +
+        '<div class="oj-bar-labels"><span>Source Language Stack</span><span>' +
+        (gh.followers || 0) +
+        ' followers</span></div>' +
+        '<div class="oj-seg-track">' +
+        ghLangBar +
+        '</div>' +
+        '<div class="oj-legend-row">' +
+        ghLangLegend +
+        '</div>' +
+        '</div>' +
+        '<div class="gh-repo-chips">' +
+        ghReposHTML +
+        '</div>' +
+        '<div class="oj-feed-list">' +
+        buildFeedHTML(gh.recentCommits, 2) +
+        '</div>' +
+        '</div>';
+
+      requestAnimationFrame(() => {
+        drawSparkline(document.getElementById('sparkAtCanvas'), at.history, atTier.color || '#4299ff');
+        drawSparkline(document.getElementById('sparkCfCanvas'), cf.history, cfTier.color || '#66d9ef');
+        drawSparkline(document.getElementById('sparkYkCanvas'), yk.history, '#e6db74');
+      });
+    }
+
+    // Populate Expanded Modal Lists & Curves
+    const modalLists = document.getElementById('ojModalListsGrid');
+    if (modalLists) {
+      modalLists.innerHTML =
+        '<div class="oj-chart-box"><div class="oj-chart-head"><span style="color:#4299ff;font-weight:700;">AtCoder Recent ACs (' +
+        (at.solved || 0) +
+        ' total)</span><a href="' +
+        escapeHtml(at.url || '#') +
+        '" target="_blank" rel="noopener">profile &nearr;</a></div><div class="oj-feed-list" style="border-top:none;padding-top:0;">' +
+        buildFeedHTML(at.recentACs, 6) +
+        '</div></div>' +
+        '<div class="oj-chart-box"><div class="oj-chart-head"><span style="color:#66d9ef;font-weight:700;">Codeforces Recent ACs (' +
+        (cf.solved || 0) +
+        ' total)</span><a href="' +
+        escapeHtml(cf.url || '#') +
+        '" target="_blank" rel="noopener">profile &nearr;</a></div><div class="oj-feed-list" style="border-top:none;padding-top:0;">' +
+        buildFeedHTML(cf.recentACs, 6) +
+        '</div></div>' +
+        '<div class="oj-chart-box"><div class="oj-chart-head"><span style="color:#e6db74;font-weight:700;">Yukicoder Recent ACs (' +
+        (yk.totalSolvedAll || 0) +
+        ' total)</span><a href="' +
+        escapeHtml(yk.url || '#') +
+        '" target="_blank" rel="noopener">profile &nearr;</a></div><div class="oj-feed-list" style="border-top:none;padding-top:0;">' +
+        buildFeedHTML(yk.recentACs, 6) +
+        '</div></div>' +
+        '<div class="oj-chart-box"><div class="oj-chart-head"><span style="color:#a6e22e;font-weight:700;">GitHub Recent Commits (@' +
+        escapeHtml(gh.handle || 'SistineFibel-2006') +
+        ')</span><a href="' +
+        escapeHtml(gh.url || '#') +
+        '" target="_blank" rel="noopener">github &nearr;</a></div><div class="oj-feed-list" style="border-top:none;padding-top:0;">' +
+        buildFeedHTML(gh.recentCommits, 6) +
+        '</div></div>';
+    }
+
+    bindInteractiveModalCurve('ojModalAtCanvas', 'ojAtChartHover', at.history, (at.tier && at.tier.color) || '#4299ff');
+    bindInteractiveModalCurve('ojModalCfCanvas', 'ojCfChartHover', cf.history, (cf.tier && cf.tier.color) || '#66d9ef');
+  }
+
+  async function initOjTracing() {
+    try {
+      const res = await fetch(SITE_ROOT + '/ojStats.json');
+      if (res.ok) {
+        const data = await res.json();
+        renderOjDashboard(data);
+      }
+    } catch (_) {}
+  }
+
+  window.sistineRefreshOJLive = async function () {
+    echoMessage('oj-trace: querying live Codeforces / Yukicoder / Kenkoooo APIs...');
+    const base = STATE.ojData ? JSON.parse(JSON.stringify(STATE.ojData)) : {};
+    let updated = 0;
+
+    try {
+      const cfRes = await fetch('https://codeforces.com/api/user.info?handles=Sistine_Fibel');
+      if (cfRes.ok) {
+        const cj = await cfRes.json();
+        if (cj.status === 'OK' && cj.result && cj.result[0] && base.codeforces) {
+          base.codeforces.rating = cj.result[0].rating || base.codeforces.rating;
+          base.codeforces.maxRating = cj.result[0].maxRating || base.codeforces.maxRating;
+          updated++;
+        }
+      }
+    } catch (_) {}
+
+    try {
+      const ykRes = await fetch('https://yukicoder.me/api/v1/user/id/23690');
+      if (ykRes.ok) {
+        const yj = await ykRes.json();
+        if (yj && base.yukicoder) {
+          base.yukicoder.solved = yj.Solved || base.yukicoder.solved;
+          base.yukicoder.score = yj.Score || base.yukicoder.score;
+          base.yukicoder.level = yj.LevelFloat || yj.Level || base.yukicoder.level;
+          base.yukicoder.rank = yj.Rank || base.yukicoder.rank;
+          updated++;
+        }
+      }
+    } catch (_) {}
+
+    try {
+      const atRes = await fetch('https://kenkoooo.com/atcoder/atcoder-api/v3/user/ac_rank?user=SistineFibel');
+      if (atRes.ok) {
+        const aj = await atRes.json();
+        if (aj && typeof aj.count === 'number' && base.atcoder) {
+          base.atcoder.solved = aj.count;
+          updated++;
+        }
+      }
+    } catch (_) {}
+
+    if (updated > 0) {
+      base.updatedAt = 'live synced just now';
+      renderOjDashboard(base);
+      echoMessage('oj-trace: synced <span class="echo-ok">' + updated + '</span> live OJ endpoint(s)');
+    } else {
+      echoMessage('oj-trace: using cached snapshot (upstream CORS/network offline)');
+    }
+  };
+
+  /* ------------------------------------------------------------------------
      ivy-posframe / smex M-x Command Palette & Modals
      ------------------------------------------------------------------------ */
   function getCommandCatalog() {
     const cmds = [
+      {
+        kind: 'M-x',
+        kindCls: 'kind-cmd',
+        title: 'oj-trace — 打开 AtCoder / Codeforces / Yukicoder / GitHub 追踪面板 (t)',
+        anno: '*oj-trace.el*',
+        run: () => window.sistineOpenModal('ojTraceModal')
+      },
+      {
+        kind: 'M-x',
+        kindCls: 'kind-cmd',
+        title: 'oj-sync-live — 实时拉取最新 OJ 解题与 Rating 数据',
+        anno: 'API',
+        run: () => window.sistineRefreshOJLive()
+      },
       {
         kind: 'M-x',
         kindCls: 'kind-cmd',
@@ -1424,7 +2066,7 @@
       {
         kind: 'M-x',
         kindCls: 'kind-cmd',
-        title: 'load-theme — 切换 Gruber Darker / Gruber Paper 亮暗主题',
+        title: 'load-theme — 切换 Monokai / Paper 亮暗主题',
         anno: 'deftheme',
         run: () => window.sistineToggleTheme()
       },
@@ -1573,6 +2215,14 @@
     if (!el) return;
     el.classList.add('open');
     if (modalId === 'formulaModal') STATE.formula.modalOpen = true;
+    if (modalId === 'ojTraceModal') {
+      requestAnimationFrame(() => {
+        const c1 = document.getElementById('ojModalAtCanvas');
+        const c2 = document.getElementById('ojModalCfCanvas');
+        if (c1 && c1._redrawCurve) c1._redrawCurve();
+        if (c2 && c2._redrawCurve) c2._redrawCurve();
+      });
+    }
     setEvilState('VIEW', true);
   };
 
@@ -1660,6 +2310,9 @@
       } else if (e.key === '?') {
         e.preventDefault();
         window.sistineOpenModal('helpModal');
+      } else if (e.key === 't') {
+        e.preventDefault();
+        window.sistineOpenModal('ojTraceModal');
       } else if (e.key === 'r') {
         e.preventDefault();
         window.sistineRandomPost();
@@ -1748,5 +2401,6 @@
     initModalsAndKeyboard();
     initModelineClock();
     loadBlogMetadata();
+    initOjTracing();
   });
 })();

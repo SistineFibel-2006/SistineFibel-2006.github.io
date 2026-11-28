@@ -156,12 +156,16 @@ https://yukicoder.me/problems/no/3159
   <a href="../index.html" class="tab-close" title="Kill buffer & return home">&times;</a>
 </span>
 
-      <button type="button" class="emacs-tab" onclick="window.sistineOpenModal('formulaModal')" id="tabFormulaBuffer">
+      <button type="button" class="emacs-tab" onclick="window.sistineOpenModal('ojTraceModal')" id="tabOjTraceBuffer">
         <span class="tab-idx">3:</span>
+        <span>*oj-trace*</span>
+      </button>
+      <button type="button" class="emacs-tab" onclick="window.sistineOpenModal('formulaModal')" id="tabFormulaBuffer">
+        <span class="tab-idx">4:</span>
         <span>*formula.c*</span>
       </button>
       <button type="button" class="emacs-tab hide-mobile" onclick="window.sistineOpenModal('emacsConfigModal')" id="tabInitElBuffer">
-        <span class="tab-idx">4:</span>
+        <span class="tab-idx">5:</span>
         <span>*~/.emacs*</span>
       </button>
     </div>
@@ -217,8 +221,9 @@ https://yukicoder.me/problems/no/3159
 
         <nav class="profile-links-row" aria-label="External & Quick Links">
           <a class="profile-link" href="https://atcoder.jp/users/SistineFibel" target="_blank" rel="noopener">atcoder</a>
+          <a class="profile-link" href="https://codeforces.com/profile/Sistine_Fibel" target="_blank" rel="noopener">codeforces</a>
+          <a class="profile-link" href="https://yukicoder.me/users/23690" target="_blank" rel="noopener">yukicoder</a>
           <a class="profile-link" href="https://github.com/SistineFibel-2006" target="_blank" rel="noopener">github</a>
-          <a class="profile-link" href="https://github.com/SistineFibel-2006/CODE" target="_blank" rel="noopener">code</a>
           <a class="profile-link" href="../tag.html">archive</a>
           <button type="button" class="profile-link" onclick="window.sistineRandomPost()">random</button>
           
@@ -683,8 +688,44 @@ pre[<span class="mk-num">0</span>][<span class="mk-num">0</span>] = <span class=
           <div class="keybind-row"><span>文章页：上一篇 / 下一篇</span><kbd>[ / ]</kbd></div>
           <div class="keybind-row"><span>单窗口专注阅读 (C-x 1)</span><kbd>z</kbd></div>
           <div class="keybind-row"><span>保存缓冲区彩蛋 / 关闭弹窗</span><kbd>Esc</kbd></div>
+          <div class="keybind-row"><span>打开 OJ / GitHub 追踪面板</span><kbd>t</kbd></div>
           <div class="keybind-row"><span>显示本快捷键帮助</span><kbd>?</kbd></div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: *oj-trace* Full Multi-OJ & GitHub Tracing Dashboard -->
+  <div class="posframe-backdrop" id="ojTraceModal" role="dialog" aria-modal="true" aria-label="OJ & GitHub Live Tracing">
+    <div class="ivy-posframe xl-modal">
+      <div class="ivy-header" style="justify-content:space-between;">
+        <div>
+          <span class="ivy-prompt">*oj-trace.el*</span>
+          <span style="color:var(--gd-quartz);font-size:12px;" id="ojModalSummaryText"> — AtCoder • Codeforces • Yukicoder • GitHub</span>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="mini-btn" onclick="window.sistineRefreshOJLive && window.sistineRefreshOJLive()">&#8635; Live Sync</button>
+          <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
+        </div>
+      </div>
+      <div class="modal-buffer-body">
+        <div class="oj-modal-charts">
+          <div class="oj-chart-box">
+            <div class="oj-chart-head">
+              <span style="color:#4299ff;font-weight:700;">AtCoder Rating Curve (SistineFibel)</span>
+              <span id="ojAtChartHover">hover curve for contest details</span>
+            </div>
+            <canvas class="oj-modal-canvas" id="ojModalAtCanvas" width="440" height="150"></canvas>
+          </div>
+          <div class="oj-chart-box">
+            <div class="oj-chart-head">
+              <span style="color:#66d9ef;font-weight:700;">Codeforces Rating Curve (Sistine_Fibel)</span>
+              <span id="ojCfChartHover">hover curve for contest details</span>
+            </div>
+            <canvas class="oj-modal-canvas" id="ojModalCfCanvas" width="440" height="150"></canvas>
+          </div>
+        </div>
+        <div class="oj-modal-lists" id="ojModalListsGrid"></div>
       </div>
     </div>
   </div>

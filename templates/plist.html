@@ -44,6 +44,28 @@
     </div>
   </div>
 
+  <!-- 4-in-1 Multi-OJ & GitHub Account Tracing Matrix (*oj-trace.el*) -->
+  <div class="oj-trace-panel" id="ojTracePanel">
+    <div class="oj-summary-bar">
+      <div class="oj-summary-left">
+        <span class="oj-summary-title">*oj-trace.el*</span>
+        <span>Total Solved: <span class="oj-total-ac-pill" id="ojTotalAcCount">-- AC</span></span>
+        <span id="ojBreakdownSpan" class="hide-mobile">;; AtCoder • Codeforces • Yukicoder • GitHub</span>
+      </div>
+      <div class="oj-summary-actions">
+        <span id="ojUpdatedAtSpan" style="font-size:10.5px;">syncing...</span>
+        <button type="button" class="mini-btn" onclick="window.sistineRefreshOJLive && window.sistineRefreshOJLive()" title="Refresh live CORS APIs">&#8635; Sync</button>
+        <button type="button" class="mini-btn" onclick="window.sistineOpenModal('ojTraceModal')" title="Open full rating curves & recent ACs (t)">Expand &#10530;</button>
+      </div>
+    </div>
+    <div class="oj-matrix-grid" id="ojMatrixGrid">
+      <div class="oj-card"><div class="oj-sub-meta">;; Loading AtCoder (SistineFibel)...</div></div>
+      <div class="oj-card"><div class="oj-sub-meta">;; Loading Codeforces (Sistine_Fibel)...</div></div>
+      <div class="oj-card"><div class="oj-sub-meta">;; Loading Yukicoder (#23690)...</div></div>
+      <div class="oj-card"><div class="oj-sub-meta">;; Loading GitHub (SistineFibel-2006)...</div></div>
+    </div>
+  </div>
+
   <!-- 52-Week Blog / Practice Activity Heatmap -->
   <div class="heatmap-panel">
     <div class="heatmap-header">

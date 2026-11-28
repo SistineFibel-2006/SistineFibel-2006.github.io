@@ -2041,6 +2041,341 @@ body.linum-off .post-buffer-row {
   cursor: pointer;
 }
 
+/* ==========================================================================
+   OJ & GitHub Account Tracing Matrix (*oj-trace.el*)
+   ========================================================================== */
+.oj-trace-panel {
+  margin-bottom: 16px;
+}
+
+.oj-summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 7px 12px;
+  background: var(--gd-bg-deep);
+  border: 1px solid var(--gd-border-strong);
+  border-bottom: none;
+  font-size: 11.5px;
+  color: var(--gd-quartz);
+}
+
+.oj-summary-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.oj-summary-title {
+  color: var(--gd-cyan);
+  font-weight: 700;
+}
+
+.oj-total-ac-pill {
+  color: var(--gd-green);
+  font-weight: 700;
+}
+
+.oj-summary-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.oj-matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--gd-border-strong);
+  background: var(--gd-border-strong);
+  gap: 1px;
+}
+
+.oj-card {
+  background: var(--gd-bg-soft);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.oj-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.oj-platform-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border: 1px solid var(--gd-border-strong);
+  background: var(--gd-bg-deep);
+  color: var(--gd-quartz);
+  letter-spacing: 0.04em;
+}
+
+.oj-handle-link {
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oj-handle-link:hover {
+  text-decoration: underline;
+}
+
+.oj-solved-badge {
+  font-size: 11.5px;
+  color: var(--gd-fg);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.oj-solved-badge strong {
+  color: var(--gd-green);
+}
+
+.oj-core-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.oj-rating-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.oj-rating-main {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.oj-rating-num {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.oj-delta {
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.oj-delta.pos {
+  color: var(--gd-green);
+}
+
+.oj-delta.neg {
+  color: var(--gd-pink);
+}
+
+.oj-sub-meta {
+  font-size: 11px;
+  color: var(--gd-quartz);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.oj-spark-canvas {
+  width: 136px;
+  height: 44px;
+  background: var(--gd-bg-deep);
+  border: 1px solid var(--gd-border);
+  flex-shrink: 0;
+  display: block;
+}
+
+/* Progress toward next rank OR GitHub Language Stack Bar */
+.oj-bar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.oj-bar-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10.5px;
+  color: var(--gd-quartz);
+  gap: 6px;
+}
+
+.oj-progress-track,
+.oj-seg-track {
+  height: 6px;
+  width: 100%;
+  background: var(--gd-bg-deep);
+  border: 1px solid var(--gd-border);
+  display: flex;
+  overflow: hidden;
+}
+
+.oj-progress-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.oj-seg-piece {
+  height: 100%;
+}
+
+.oj-legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 10.5px;
+  color: var(--gd-muted);
+}
+
+.oj-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.oj-legend-dot {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+}
+
+/* Recent AC / Commit Feed inside card */
+.oj-feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-top: 1px dashed var(--gd-border);
+  padding-top: 6px;
+  font-size: 11.5px;
+}
+
+.oj-feed-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--gd-fg);
+  text-decoration: none;
+  min-width: 0;
+}
+
+.oj-feed-item:hover {
+  color: var(--gd-yellow);
+}
+
+.oj-feed-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.oj-feed-pill {
+  font-size: 10px;
+  padding: 0 4px;
+  border: 1px solid var(--gd-border-strong);
+  color: var(--gd-mint);
+  background: var(--gd-bg-deep);
+  flex-shrink: 0;
+}
+
+.oj-feed-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.oj-feed-date {
+  font-size: 10.5px;
+  color: var(--gd-dim);
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.gh-repo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.gh-repo-chip {
+  font-size: 11px;
+  padding: 2px 7px;
+  background: var(--gd-bg-deep);
+  border: 1px solid var(--gd-border);
+  color: var(--gd-cyan);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.gh-repo-chip:hover {
+  border-color: var(--gd-yellow);
+  color: var(--gd-yellow);
+}
+
+/* Expanded *oj-trace* Modal Charts */
+.ivy-posframe.xl-modal {
+  max-width: 980px;
+}
+
+.oj-modal-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.oj-chart-box {
+  background: var(--gd-bg-deep);
+  border: 1px solid var(--gd-border-strong);
+  padding: 10px 12px;
+}
+
+.oj-chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  margin-bottom: 6px;
+  color: var(--gd-quartz);
+  gap: 8px;
+}
+
+.oj-modal-canvas {
+  width: 100%;
+  height: 150px;
+  display: block;
+  background: var(--gd-bg);
+  border: 1px solid var(--gd-border);
+  cursor: crosshair;
+}
+
+.oj-modal-lists {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
 @media (max-width: 1120px) {
   .article-workspace {
     grid-template-columns: minmax(0, 1fr);
@@ -2073,8 +2408,11 @@ body.linum-off .post-buffer-row {
     border-right: none;
     border-bottom: 1px solid var(--gd-border-strong);
   }
-  .stats-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .stats-strip,
+  .oj-matrix-grid,
+  .oj-modal-charts,
+  .oj-modal-lists {
+    grid-template-columns: minmax(0, 1fr);
   }
   .formula-modal-grid,
   .keybind-grid,
