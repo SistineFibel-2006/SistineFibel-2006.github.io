@@ -66,6 +66,29 @@
     </div>
   </div>
 
+  <!-- Daily 9 Problems (*daily-9.el*): AtCoder / Codeforces / Yukicoder @ clist 1500, 1900, 2400 (00:00 Auto-Reset) -->
+  <div class="daily-panel" id="dailyPracticePanel">
+    <div class="daily-summary-bar">
+      <div class="daily-summary-left">
+        <span class="daily-summary-title">*daily-9.el*</span>
+        <span class="daily-date-pill" id="dailyDateLabel">----/--/--</span>
+        <span class="daily-progress-pill" id="dailyDoneCount">0/9 done</span>
+        <span class="hide-mobile" style="color:var(--gd-dim);">;; clist 1500 • 1900 • 2400 (00:00 auto-reset)</span>
+      </div>
+      <div class="daily-summary-actions">
+        <span class="daily-countdown" id="dailyCountdownSpan" title="Local countdown to 00:00 daily refresh">00:00 in --:--:--</span>
+        <button type="button" class="mini-btn" onclick="window.sistineShiftDailyDay(-1)" title="Inspect previous day">&#9664;</button>
+        <button type="button" class="mini-btn" id="btnDailyToday" onclick="window.sistineShiftDailyDay(0)" title="Return to Today" style="display:none;">Today</button>
+        <button type="button" class="mini-btn" onclick="window.sistineCopyDailyMarkdown()" title="Copy Markdown template for daily writeup">Copy .md</button>
+      </div>
+    </div>
+    <div class="daily-grid" id="dailyMatrixGrid">
+      <div class="daily-col"><div class="oj-sub-meta">;; Loading Yukicoder 1500 / 1900 / 2400...</div></div>
+      <div class="daily-col"><div class="oj-sub-meta">;; Loading Codeforces 1500 / 1900 / 2400...</div></div>
+      <div class="daily-col"><div class="oj-sub-meta">;; Loading AtCoder 1500 / 1900 / 2400...</div></div>
+    </div>
+  </div>
+
   <!-- 4-in-1 Multi-OJ & GitHub Account Tracing Matrix (*oj-trace.el*) -->
   <div class="oj-trace-panel" id="ojTracePanel">
     <div class="oj-summary-bar">

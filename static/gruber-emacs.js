@@ -2011,6 +2011,7 @@
     if (updated > 0) {
       base.updatedAt = 'live synced just now';
       renderOjDashboard(base);
+      if (STATE.dailyPool) renderDailyProblems();
       echoMessage('oj-trace: synced <span class="echo-ok">' + updated + '</span> live OJ endpoint(s)');
     } else {
       echoMessage('oj-trace: using cached snapshot (upstream CORS/network offline)');
@@ -2018,10 +2019,337 @@
   };
 
   /* ------------------------------------------------------------------------
+     Daily 9 Problems (*daily-9.el* — Yukicoder / Codeforces / AtCoder @ 1500, 1900, 2400)
+     Deterministic 00:00 Local Midnight Auto-Refresh
+     ------------------------------------------------------------------------ */
+  STATE.dailyPool = null;
+  STATE.dailyDayOffset = 0;
+  STATE.dailyTodayKey = '';
+  STATE.dailyDoneMap = (function () {
+    try {
+      return JSON.parse(localStorage.getItem('sistine_daily_done_v1') || '{}') || {};
+    } catch (_) {
+      return {};
+    }
+  })();
+
+  function getLocalDayInfo(offsetDays) {
+    const now = new Date();
+    const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (offsetDays || 0));
+    const y = target.getFullYear();
+    const m = target.getMonth();
+    const d = target.getDate();
+    const dateKey =
+      String(y) + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    const daySerial = Math.floor(Date.UTC(y, m, d) / 86400000);
+    return { dateKey, daySerial };
+  }
+
+  function hashSeed32(str) {
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a = (a + 0x6d2b79f5) >>> 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function pickDailyProblem(list, daySerial, saltStr) {
+    if (!Array.isArray(list) || !list.length) return null;
+    const n = list.length;
+    const epoch = Math.floor(daySerial / n);
+    const slot = ((daySerial % n) + n) % n;
+    const rng = mulberry32(hashSeed32(saltStr + ':epoch:' + epoch));
+    const idxArr = Array.from({ length: n }, (_, i) => i);
+    for (let i = n - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      const tmp = idxArr[i];
+      idxArr[i] = idxArr[j];
+      idxArr[j] = tmp;
+    }
+    return list[idxArr[slot]];
+  }
+
+  function getAutoAcUrlSet() {
+    const urls = new Set();
+    const oj = STATE.ojData;
+    if (!oj) return urls;
+    ['atcoder', 'codeforces', 'yukicoder'].forEach((k) => {
+      const rec = oj[k] && oj[k].recentACs;
+      if (Array.isArray(rec)) {
+        rec.forEach((it) => {
+          if (it && it.url) urls.add(it.url);
+        });
+      }
+    });
+    return urls;
+  }
+
+  function getCurrentDailySelection() {
+    const info = getLocalDayInfo(STATE.dailyDayOffset);
+    const pools = (STATE.dailyPool && STATE.dailyPool.pools) || {};
+    const platforms = [
+      {
+        key: 'yukicoder',
+        label: 'YUKICODER',
+        color: '#e6db74',
+        hostUrl: 'https://yukicoder.me/users/23690',
+        hostLabel: 'yukicoder.me'
+      },
+      {
+        key: 'codeforces',
+        label: 'CODEFORCES',
+        color: '#66d9ef',
+        hostUrl: 'https://codeforces.com/profile/Sistine_Fibel',
+        hostLabel: 'codeforces.com'
+      },
+      {
+        key: 'atcoder',
+        label: 'ATCODER',
+        color: '#4299ff',
+        hostUrl: 'https://atcoder.jp/users/SistineFibel',
+        hostLabel: 'atcoder.jp'
+      }
+    ];
+    const tiers = [1500, 1900, 2400];
+    const cols = platforms.map((pl) => {
+      const pPool = pools[pl.key] || {};
+      const items = tiers.map((tier) => {
+        const chosen = pickDailyProblem(
+          pPool[String(tier)] || [],
+          info.daySerial,
+          'sistine-daily:' + pl.key + ':' + tier
+        );
+        return { tier, prob: chosen };
+      });
+      return { platform: pl, items };
+    });
+    return { info, cols };
+  }
+
+  function renderDailyProblems() {
+    if (!STATE.dailyPool) return;
+    const { info, cols } = getCurrentDailySelection();
+    const acUrls = getAutoAcUrlSet();
+    const dayChecks = STATE.dailyDoneMap[info.dateKey] || {};
+
+    let doneCount = 0;
+    let totalCount = 0;
+
+    const colsHtml = cols
+      .map(({ platform, items }) => {
+        const rowsHtml = items
+          .map(({ tier, prob }) => {
+            if (!prob) {
+              return (
+                '<div class="daily-item"><span class="daily-tier-pill daily-tier-' +
+                tier +
+                '">' +
+                tier +
+                '</span><span class="oj-sub-meta">pool empty</span></div>'
+              );
+            }
+            totalCount++;
+            const isDone = Boolean(dayChecks[prob.id] || acUrls.has(prob.url));
+            if (isDone) doneCount++;
+            const pillText =
+              platform.key === 'yukicoder'
+                ? String(prob.badge || tier).replace(/^~/, '')
+                : String(prob.badge || tier);
+            return (
+              '<div class="daily-item' +
+              (isDone ? ' is-done' : '') +
+              '">' +
+              '<button type="button" class="daily-check-btn" data-daily-id="' +
+              escapeHtml(prob.id) +
+              '" data-daily-date="' +
+              escapeHtml(info.dateKey) +
+              '" title="Mark solved / toggle check">' +
+              (isDone ? '[✓]' : '[ ]') +
+              '</button>' +
+              '<span class="daily-tier-pill daily-tier-' +
+              tier +
+              '" title="clist target ' +
+              tier +
+              '">' +
+              escapeHtml(pillText) +
+              '</span>' +
+              '<a class="daily-prob-link" href="' +
+              escapeHtml(prob.url) +
+              '" target="_blank" rel="noopener" title="' +
+              escapeHtml(prob.code + ' — ' + prob.title) +
+              '">' +
+              '<span class="daily-prob-code">' +
+              escapeHtml(prob.code) +
+              '</span>' +
+              '<span class="daily-prob-title">' +
+              escapeHtml(prob.title) +
+              '</span>' +
+              '</a>' +
+              '</div>'
+            );
+          })
+          .join('');
+
+        return (
+          '<div class="daily-col">' +
+          '<div class="daily-col-head">' +
+          '<span class="daily-col-name" style="color:' +
+          platform.color +
+          ';"><span class="daily-col-dot" style="background:' +
+          platform.color +
+          ';"></span>' +
+          platform.label +
+          '</span>' +
+          '<a class="daily-col-sub" href="' +
+          platform.hostUrl +
+          '" target="_blank" rel="noopener">' +
+          platform.hostLabel +
+          ' &nearr;</a>' +
+          '</div>' +
+          rowsHtml +
+          '</div>'
+        );
+      })
+      .join('');
+
+    ['dailyMatrixGrid', 'dailyModalGrid'].forEach((gid) => {
+      const el = document.getElementById(gid);
+      if (!el) return;
+      el.innerHTML = colsHtml;
+      el.querySelectorAll('.daily-check-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const pid = btn.getAttribute('data-daily-id');
+          const dKey = btn.getAttribute('data-daily-date');
+          if (!pid || !dKey) return;
+          if (!STATE.dailyDoneMap[dKey]) STATE.dailyDoneMap[dKey] = {};
+          STATE.dailyDoneMap[dKey][pid] = !STATE.dailyDoneMap[dKey][pid];
+          try {
+            localStorage.setItem('sistine_daily_done_v1', JSON.stringify(STATE.dailyDoneMap));
+          } catch (_) {}
+          renderDailyProblems();
+        });
+      });
+    });
+
+    const dateLbl = document.getElementById('dailyDateLabel');
+    if (dateLbl) {
+      dateLbl.textContent = info.dateKey + (STATE.dailyDayOffset === 0 ? '' : ' (history)');
+    }
+    const doneLbl = document.getElementById('dailyDoneCount');
+    if (doneLbl) {
+      doneLbl.textContent = doneCount + '/' + (totalCount || 9) + ' done';
+    }
+    const modalSub = document.getElementById('dailyModalSummarySub');
+    if (modalSub) {
+      modalSub.textContent =
+        ' — ' + info.dateKey + ' • ' + doneCount + '/9 done • clist 1500 / 1900 / 2400';
+    }
+    ['btnDailyToday', 'btnDailyModalToday'].forEach((bid) => {
+      const b = document.getElementById(bid);
+      if (b) b.style.display = STATE.dailyDayOffset === 0 ? 'none' : 'inline-flex';
+    });
+  }
+
+  window.sistineShiftDailyDay = function (delta) {
+    if (delta === 0) {
+      STATE.dailyDayOffset = 0;
+    } else {
+      STATE.dailyDayOffset = Math.min(0, STATE.dailyDayOffset + delta);
+    }
+    renderDailyProblems();
+    const { info } = getCurrentDailySelection();
+    echoMessage(
+      '*daily-9.el*: switched to <span class="echo-hi">' + escapeHtml(info.dateKey) + '</span>'
+    );
+  };
+
+  window.sistineCopyDailyMarkdown = function () {
+    if (!STATE.dailyPool) return;
+    const { info, cols } = getCurrentDailySelection();
+    const lines = ['# 每日 ' + info.dateKey.replace(/-/g, '') + ' (1500 / 1900 / 2400)', ''];
+    cols.forEach(({ platform, items }) => {
+      lines.push('## ' + platform.label);
+      items.forEach(({ tier, prob }) => {
+        if (prob) {
+          lines.push('- [' + tier + '] [' + prob.code + ' — ' + prob.title + '](' + prob.url + ')');
+        }
+      });
+      lines.push('');
+    });
+    const md = lines.join('\n');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(md).then(() => {
+        echoMessage('*daily-9.el*: copied <span class="echo-ok">' + info.dateKey + '</span> Markdown template!');
+      });
+    }
+  };
+
+  function startDailyMidnightTicker() {
+    STATE.dailyTodayKey = getLocalDayInfo(0).dateKey;
+    const tick = () => {
+      const now = new Date();
+      const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0, 0);
+      const diffSec = Math.max(0, Math.floor((nextMidnight.getTime() - now.getTime()) / 1000));
+      const hh = String(Math.floor(diffSec / 3600)).padStart(2, '0');
+      const mm = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
+      const ss = String(diffSec % 60).padStart(2, '0');
+      const cdEl = document.getElementById('dailyCountdownSpan');
+      if (cdEl) cdEl.textContent = '00:00 in ' + hh + ':' + mm + ':' + ss;
+
+      const curKey = getLocalDayInfo(0).dateKey;
+      if (curKey !== STATE.dailyTodayKey) {
+        STATE.dailyTodayKey = curKey;
+        if (STATE.dailyDayOffset === 0 && STATE.dailyPool) {
+          renderDailyProblems();
+          echoMessage('*daily-9.el*: <span class="echo-ok">00:00 reached</span> — refreshed daily 9 problems!');
+        }
+      }
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  async function initDailyProblems() {
+    startDailyMidnightTicker();
+    try {
+      const res = await fetch(SITE_ROOT + '/dailyPool.json');
+      if (res.ok) {
+        STATE.dailyPool = await res.json();
+        renderDailyProblems();
+      }
+    } catch (_) {}
+  }
+
+  /* ------------------------------------------------------------------------
      ivy-posframe / smex M-x Command Palette & Modals
      ------------------------------------------------------------------------ */
   function getCommandCatalog() {
     const cmds = [
+      {
+        kind: 'M-x',
+        kindCls: 'kind-cmd',
+        title: 'daily-problems — 打开每日 9 题 (Yukicoder / CF / AtCoder @ 1500, 1900, 2400) (d)',
+        anno: '*daily-9.el*',
+        run: () => window.sistineOpenModal('dailyModal')
+      },
+      {
+        kind: 'M-x',
+        kindCls: 'kind-cmd',
+        title: 'copy-daily-markdown — 复制今日 9 题 Markdown 题解模板',
+        anno: 'Clipboard',
+        run: () => window.sistineCopyDailyMarkdown()
+      },
       {
         kind: 'M-x',
         kindCls: 'kind-cmd',
@@ -2247,6 +2575,9 @@
         if (c2 && c2._redrawCurve) c2._redrawCurve();
       });
     }
+    if (modalId === 'dailyModal' && STATE.dailyPool) {
+      renderDailyProblems();
+    }
     setEvilState('VIEW', true);
   };
 
@@ -2338,6 +2669,9 @@
       } else if (e.key === 't') {
         e.preventDefault();
         window.sistineOpenModal('ojTraceModal');
+      } else if (e.key === 'd') {
+        e.preventDefault();
+        window.sistineOpenModal('dailyModal');
       } else if (e.key === 'r') {
         e.preventDefault();
         window.sistineRandomPost();
@@ -2427,5 +2761,6 @@
     initModelineClock();
     loadBlogMetadata();
     initOjTracing();
+    initDailyProblems();
   });
 })();
