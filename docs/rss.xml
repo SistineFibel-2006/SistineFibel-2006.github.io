@@ -1,5 +1,11 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>SISTINE=Blog</title><link>https://SistineFibel-2006.github.io</link><description>QQ3034019410——Atcoder:SistineFibel</description><copyright>SISTINE=Blog</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp</url><title>avatar</title><link>https://SistineFibel-2006.github.io</link></image><lastBuildDate>Sat, 28 Nov 2026 14:08:45 +0000</lastBuildDate><managingEditor>SISTINE=Blog</managingEditor><ttl>60</ttl><webMaster>SISTINE=Blog</webMaster><item><title>DP 一则 ARC065 F</title><link>https://SistineFibel-2006.github.io/post/DP%20-yi-ze-%20ARC065%20F.html</link><description># DP 一则 ARC065 F
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>SISTINE=Blog</title><link>https://SistineFibel-2006.github.io</link><description>QQ3034019410——Atcoder:SistineFibel</description><copyright>SISTINE=Blog</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp</url><title>avatar</title><link>https://SistineFibel-2006.github.io</link></image><lastBuildDate>Tue, 01 Dec 2026 07:46:16 +0000</lastBuildDate><managingEditor>SISTINE=Blog</managingEditor><ttl>60</ttl><webMaster>SISTINE=Blog</webMaster><item><title>ABC486 F —— Increasing Diversity</title><link>https://SistineFibel-2006.github.io/post/ABC486%20F%20%E2%80%94%E2%80%94%20Increasing%20Diversity.html</link><description># ABC486 F 
+
+https://atcoder.jp/contests/abc486/tasks/abc486_f
+
+## 题意简述
+
+给定 $N$ 组 $(A_i, B_i)$，表示黑板上有 $B_i$ 个整数 $A_i$。</description><guid isPermaLink="true">https://SistineFibel-2006.github.io/post/ABC486%20F%20%E2%80%94%E2%80%94%20Increasing%20Diversity.html</guid><pubDate>Tue, 01 Dec 2026 07:45:32 +0000</pubDate></item><item><title>DP 一则 ARC065 F</title><link>https://SistineFibel-2006.github.io/post/DP%20-yi-ze-%20ARC065%20F.html</link><description># DP 一则 ARC065 F
 
 ### 题意
 

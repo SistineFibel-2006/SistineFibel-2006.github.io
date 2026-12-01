@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html data-color-mode="dark" data-site-root="." data-page-kind="list" lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <link rel="icon" href="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cantarell:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./gruber-emacs.css" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem("sistine_theme_v2") || "dark";
+      document.documentElement.setAttribute("data-color-mode", saved);
+      localStorage.setItem("meek_theme", saved);
+    })();
+  </script>
+  <script src='https://blog.meekdai.com/Gmeek/plugins/GmeekVercount.js'></script>
+  
+<meta name="description" content="QQ3034019410——Atcoder:SistineFibel" />
+<meta property="og:title" content="SISTINE=Blog" />
+<meta property="og:description" content="QQ3034019410——Atcoder:SistineFibel" />
+<meta property="og:type" content="blog" />
+<meta property="og:url" content="https://SistineFibel-2006.github.io" />
+<meta property="og:image" content="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" />
+<title>SISTINE=Blog</title>
+
+  
+
+
+</head>
+<body>
+  <!-- Top Emacs tab-bar-mode -->
+  <header class="emacs-tab-bar" role="navigation" aria-label="Emacs Buffer Tabs">
+    <div class="tab-bar-left">
+      <button type="button" class="mobile-drawer-btn" onclick="window.sistineToggleMobileSidebar()" id="btnMobileDrawer" aria-label="Toggle Sidebar Buffers" title="Sidebar Widgets &amp; Tags">
+        <span>&#9776;</span>
+      </button>
+      <span class="emacs-brand-pill" title="GNU Emacs • Monokai • Fira Code Retina">
+        <span class="emacs-brand-dot"></span>
+        <span>emacs@sistine</span>
+      </span>
+      <a href="./index.html" class="emacs-tab active" id="tabHomeBuffer">
+        <span class="tab-idx">1:</span>
+        <span>*SISTINE=Blog*</span>
+      </a>
+      <a href="./tag.html" class="emacs-tab " id="tabTagBuffer">
+        <span class="tab-idx">2:</span>
+        <span>*dired:tags*</span>
+      </a>
+      
+      <button type="button" class="emacs-tab" onclick="window.sistineOpenModal('ojTraceModal')" id="tabOjTraceBuffer">
+        <span class="tab-idx">3:</span>
+        <span>*oj-trace*</span>
+      </button>
+      <button type="button" class="emacs-tab" onclick="window.sistineOpenModal('dailyModal')" id="tabDailyBuffer">
+        <span class="tab-idx">4:</span>
+        <span>*daily-9*</span>
+      </button>
+      <button type="button" class="emacs-tab" onclick="window.sistineOpenModal('formulaModal')" id="tabFormulaBuffer">
+        <span class="tab-idx">5:</span>
+        <span>*formula.c*</span>
+      </button>
+      <button type="button" class="emacs-tab hide-mobile" onclick="window.sistineOpenModal('emacsConfigModal')" id="tabInitElBuffer">
+        <span class="tab-idx">6:</span>
+        <span>*~/.emacs*</span>
+      </button>
+    </div>
+
+    <div class="tab-bar-right">
+      <button type="button" class="tab-action-btn" onclick="window.sistineOpenIvy('')" id="btnTopMx" title="Run M-x smex command palette (Ctrl+K or /)">
+        <kbd>M-x</kbd><span class="hide-xs">smex</span>
+      </button>
+      <button type="button" class="tab-action-btn hide-mobile" onclick="window.sistineToggleSidebar()" id="btnTopZen" title="Toggle sidebar window (C-x 1 / z)">
+        <span>C-x 1</span>
+      </button>
+      <button type="button" class="tab-action-btn" onclick="(function(){var c=document.documentElement.getAttribute('data-color-mode')==='dark'?'light':'dark';localStorage.setItem('sistine_theme_v2',c);window.sistineToggleTheme();})()" id="btnTopTheme" title="Switch Monokai / Paper">
+        <span id="themeLabelSpan">Monokai</span>
+      </button>
+      <a href="./rss.xml" target="_blank" rel="noopener" class="tab-action-btn hide-mobile" id="buttonRSS" title="RSS Feed">
+        <span>RSS</span>
+      </a>
+    </div>
+  </header>
+
+  
+
+  <!-- Main Emacs Split Window Frame -->
+  <div class="emacs-frame">
+    <div class="mobile-sidebar-backdrop" id="mobileSidebarBackdrop" onclick="window.sistineCloseMobileSidebar()"></div>
+    <!-- Left Window: Profile + 3D Projection + OJ Verdict + Dired Tags -->
+    <aside class="emacs-sidebar" aria-label="Sidebar Buffers">
+      <!-- Section 1: Author Identity (*whoami.el*) -->
+      <section class="sidebar-buffer-section profile-hero-box">
+        <div class="buffer-section-header">
+          <span class="buffer-section-title">*whoami.el*</span>
+          <span class="hide-mobile-drawer-close">monokai</span>
+          <button type="button" class="mini-btn show-mobile-drawer-close" onclick="window.sistineCloseMobileSidebar()">&times; Close</button>
+        </div>
+        <div class="profile-identity-row">
+          <a href="./index.html" title="Home">
+            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="profile-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%231e1f1c%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23e6db74%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
+          </a>
+          <div class="profile-title-wrap">
+            <a href="./index.html" class="site-title-link">
+              <span>SISTINE=Blog</span><span class="emacs-cursor" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="elisp-bio">
+          <div>;; QQ3034019410——Atcoder:SistineFibel</div>
+          <div>(<span class="el-kw">setq</span> major-interests '(<span class="el-sym">ICPC</span> <span class="el-sym">DP</span> <span class="el-sym">C++20</span> <span class="el-sym">OCaml</span>))</div>
+          <div>(<span class="el-kw">load-theme</span> '<span class="el-str">monokai</span> <span class="mk-bool">t</span>)</div>
+        </div>
+
+        <nav class="profile-links-row" aria-label="External & Quick Links">
+          <a class="profile-link" href="https://atcoder.jp/users/SistineFibel" target="_blank" rel="noopener">atcoder</a>
+          <a class="profile-link" href="https://codeforces.com/profile/Sistine_Fibel" target="_blank" rel="noopener">codeforces</a>
+          <a class="profile-link" href="https://yukicoder.me/users/23690" target="_blank" rel="noopener">yukicoder</a>
+          <a class="profile-link" href="https://github.com/SistineFibel-2006" target="_blank" rel="noopener">github</a>
+          <a class="profile-link" href="./tag.html">archive</a>
+          <button type="button" class="profile-link" onclick="window.sistineRandomPost()">random</button>
+          
+          
+        </nav>
+      </section>
+
+      <!-- Section 2: 3D Perspective Projection Canvas (x' = x/z) -->
+      <section class="sidebar-buffer-section">
+        <div class="buffer-section-header">
+          <span class="buffer-section-title">*formula.c*</span>
+          <span id="formulaMeshName">tesseract</span>
+        </div>
+        <div class="formula-canvas-wrap">
+          <canvas id="formulaCanvas" width="288" height="184" title="Drag to rotate 3D mesh"></canvas>
+          <div class="formula-hud">
+            <span class="hud-eq">p' = (x/z, y/z)</span>
+            <span>drag to rotate</span>
+          </div>
+        </div>
+        <div class="formula-controls">
+          <button type="button" class="mini-btn active" data-formula-model="tesseract">Cube⁴</button>
+          <button type="button" class="mini-btn" data-formula-model="segtree">SegTree</button>
+          <button type="button" class="mini-btn" data-formula-model="dpdag">DP-DAG</button>
+          <button type="button" class="mini-btn" data-formula-model="torus">Torus</button>
+          <button type="button" class="mini-btn active" id="btnFormulaAuto" title="Auto-rotate">Auto</button>
+          <button type="button" class="mini-btn" onclick="window.sistineOpenModal('formulaModal')" title="Expand 3D Playground">⤢</button>
+        </div>
+      </section>
+
+      <!-- Section 3: Competitive Programming OJ Verdict Simulator -->
+      <section class="sidebar-buffer-section">
+        <div class="buffer-section-header">
+          <span class="buffer-section-title">*oj-judge*</span>
+          <span>verdict-sim</span>
+        </div>
+        <div class="judge-box">
+          <div class="judge-top-row">
+            <button type="button" class="judge-submit-btn" id="judgeSubmitBtn">
+              <span>&#9654; Submit Solution</span>
+            </button>
+            <span class="judge-counter-badge" id="judgeCounterBadge" title="Submission count">#0</span>
+          </div>
+          <div class="judge-verdict-line" id="judgeVerdictLine">
+            ;; Ready: 点击提交代码，抽取 OJ 评测状态与算法竞赛彩蛋
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Emacs Dired Tag Directory -->
+      <section class="sidebar-buffer-section" style="border-bottom:none;flex:1;">
+        <div class="buffer-section-header">
+          <span class="buffer-section-title">*dired: ~/blog/tags/*</span>
+          <a href="./tag.html" style="font-size:11px;">search &rarr;</a>
+        </div>
+        <div class="dired-tag-list" id="diredTagList">
+          <a class="dired-tag-item active" href="./index.html">
+            <span class="dired-perms">drwxr-xr-x</span>
+            <span class="dired-tag-name">*all-posts*</span>
+            <span class="dired-tag-count">...</span>
+          </a>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Right Main Window: Buffer Content + Footer -->
+    <main class="emacs-main-buffer" id="content">
+      
+<!-- Org-Modern Buffer Preamble + Competitive Programming & Blog Stats -->
+<section class="org-preamble">
+  <!-- Mobile-only compact author identity + quick sidebar drawer trigger -->
+  <div class="mobile-hero-strip">
+    <div class="mobile-hero-top">
+      <div class="mobile-hero-id">
+        <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="mobile-hero-avatar" />
+        <div>
+          <div class="mobile-hero-title">SISTINE=Blog<span class="emacs-cursor" aria-hidden="true"></span></div>
+          <div class="mobile-hero-sub">QQ3034019410——Atcoder:SistineFibel</div>
+        </div>
+      </div>
+      <button type="button" class="mini-btn" onclick="window.sistineToggleMobileSidebar()">&#9776; Widgets</button>
+    </div>
+    <div class="mobile-hero-links">
+      <a class="profile-link" href="https://atcoder.jp/users/SistineFibel" target="_blank" rel="noopener">atcoder</a>
+      <a class="profile-link" href="https://codeforces.com/profile/Sistine_Fibel" target="_blank" rel="noopener">codeforces</a>
+      <a class="profile-link" href="https://yukicoder.me/users/23690" target="_blank" rel="noopener">yukicoder</a>
+      <a class="profile-link" href="https://github.com/SistineFibel-2006" target="_blank" rel="noopener">github</a>
+      <a class="profile-link" href="./tag.html">archive</a>
+      <button type="button" class="profile-link" onclick="window.sistineRandomPost()">random</button>
+    </div>
+  </div>
+
+  <div class="org-meta-lines">
+    <div><span class="org-kw">#+TITLE:</span> <span class="org-val-hi">SISTINE=Blog</span> <span style="color:var(--gd-dim);">— Recreational &amp; Competitive Programming Notes</span></div>
+    <div><span class="org-kw">#+SUBTITLE:</span> <span class="org-val">QQ3034019410——Atcoder:SistineFibel</span></div>
+    <div><span class="org-kw">#+STARTUP:</span> <span class="org-val">monokai org-modern relative-line-numbers smex</span> <span id="activeFilterBadge" style="color:var(--gd-green);margin-left:6px;">[1 buffers]</span></div>
+  </div>
+
+  <div class="stats-strip">
+    <div class="stat-cell">
+      <div class="stat-label">Total Buffers</div>
+      <div class="stat-value" id="statTotalPosts">1<span class="stat-unit">posts</span></div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-label">Total Words</div>
+      <div class="stat-value" id="statTotalWords">148.2k<span class="stat-unit">chars</span></div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-label">Primary Topic</div>
+      <div class="stat-value" id="statTopTag" style="font-size:17px;">动态规划</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-label">Site Views</div>
+      <div class="stat-value" id="statSiteViews">--<span class="stat-unit">pv</span></div>
+    </div>
+  </div>
+
+  <!-- Daily 9 Problems (*daily-9.el*): AtCoder / Codeforces / Yukicoder @ clist 1500, 1900, 2400 (00:00 Auto-Reset) -->
+  <div class="daily-panel" id="dailyPracticePanel">
+    <div class="daily-summary-bar">
+      <div class="daily-summary-left">
+        <span class="daily-summary-title">*daily-9.el*</span>
+        <span class="daily-date-pill" id="dailyDateLabel">----/--/--</span>
+        <span class="daily-progress-pill" id="dailyDoneCount">0/9 done</span>
+        <span class="hide-mobile" style="color:var(--gd-dim);">;; clist 1500 • 1900 • 2400 (00:00 auto-reset)</span>
+      </div>
+      <div class="daily-summary-actions">
+        <span class="daily-countdown" id="dailyCountdownSpan" title="Local countdown to 00:00 daily refresh">00:00 in --:--:--</span>
+        <button type="button" class="mini-btn" onclick="window.sistineShiftDailyDay(-1)" title="Inspect previous day">&#9664;</button>
+        <button type="button" class="mini-btn" id="btnDailyToday" onclick="window.sistineShiftDailyDay(0)" title="Return to Today" style="display:none;">Today</button>
+        <button type="button" class="mini-btn" onclick="window.sistineCopyDailyMarkdown()" title="Copy Markdown template for daily writeup">Copy .md</button>
+      </div>
+    </div>
+    <div class="daily-grid" id="dailyMatrixGrid">
+      <div class="daily-col"><div class="oj-sub-meta">;; Loading Yukicoder 1500 / 1900 / 2400...</div></div>
+      <div class="daily-col"><div class="oj-sub-meta">;; Loading Codeforces 1500 / 1900 / 2400...</div></div>
+      <div class="daily-col"><div class="oj-sub-meta">;; Loading AtCoder 1500 / 1900 / 2400...</div></div>
+    </div>
+  </div>
+
+  <!-- 4-in-1 Multi-OJ & GitHub Account Tracing Matrix (*oj-trace.el*) -->
+  <div class="oj-trace-panel" id="ojTracePanel">
+    <div class="oj-summary-bar">
+      <div class="oj-summary-left">
+        <span class="oj-summary-title">*oj-trace.el*</span>
+        <span>Total Solved: <span class="oj-total-ac-pill" id="ojTotalAcCount">-- AC</span></span>
+        <span id="ojBreakdownSpan" class="hide-mobile">;; AtCoder • Codeforces • Yukicoder • GitHub</span>
+      </div>
+      <div class="oj-summary-actions">
+        <span id="ojUpdatedAtSpan" style="font-size:10.5px;">syncing...</span>
+        <button type="button" class="mini-btn" onclick="window.sistineRefreshOJLive && window.sistineRefreshOJLive()" title="Refresh live CORS APIs">&#8635; Sync</button>
+        <button type="button" class="mini-btn" onclick="window.sistineOpenModal('ojTraceModal')" title="Open full rating curves & recent ACs (t)">Expand &#10530;</button>
+      </div>
+    </div>
+    <div class="oj-matrix-grid" id="ojMatrixGrid">
+      <div class="oj-card"><div class="oj-sub-meta">;; Loading AtCoder (SistineFibel)...</div></div>
+      <div class="oj-card"><div class="oj-sub-meta">;; Loading Codeforces (Sistine_Fibel)...</div></div>
+      <div class="oj-card"><div class="oj-sub-meta">;; Loading Yukicoder (#23690)...</div></div>
+      <div class="oj-card"><div class="oj-sub-meta">;; Loading GitHub (SistineFibel-2006)...</div></div>
+    </div>
+  </div>
+
+  <!-- 52-Week Blog / Practice Activity Heatmap -->
+  <div class="heatmap-panel">
+    <div class="heatmap-header">
+      <span id="heatmapHoverInfo">;; 52-week commit &amp; writeup graph (hover or click any cell)</span>
+      <span class="heatmap-legend">
+        <span>Less</span>
+        <span class="heat-swatch" style="background:var(--heat-0);"></span>
+        <span class="heat-swatch" style="background:var(--heat-1);"></span>
+        <span class="heat-swatch" style="background:var(--heat-2);"></span>
+        <span class="heat-swatch" style="background:var(--heat-4);"></span>
+        <span class="heat-swatch" style="background:var(--heat-peak);"></span>
+        <span>More</span>
+      </span>
+    </div>
+    <div class="heatmap-scroll">
+      <div class="heatmap-grid" id="heatmapGrid" aria-label="Blog activity heatmap"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Emacs Isearch & Buffer Mode Toolbar -->
+<div class="buffer-toolbar">
+  <div class="isearch-box">
+    <span class="isearch-prompt">C-s isearch:</span>
+    <input type="search" class="isearch-input" id="isearchInput" placeholder="实时筛选全部题解与笔记（标题 / 算法标签 / 日期）..." aria-label="Filter posts" />
+    <button type="button" class="isearch-clear" id="isearchClear" title="Clear filter">Reset</button>
+  </div>
+  <div class="toolbar-actions">
+    <button type="button" class="mini-btn" id="btnShowAllPosts" title="Show all posts in one buffer">All</button>
+    <button type="button" class="mini-btn" id="btnCycleSort" title="Cycle sort order">Sort: Date</button>
+    <button type="button" class="mini-btn" onclick="window.sistineToggleLinum()" title="Cycle relative / absolute / hidden line numbers">Linum</button>
+    <button type="button" class="mini-btn" onclick="window.sistineRandomPost()" title="Pick random problem (r)">&#127922; Random</button>
+  </div>
+</div>
+
+<!-- Post Buffer List with Relative Line Numbers -->
+<nav class="post-buffer-list" id="postBufferList" aria-label="Blog Posts">
+<a class="post-buffer-row active-line" href="./post/gen-%20Nachia%20DP%20-bo-ke-xue-DP-1%20-%20-bu-fen-he-DP.html" data-post-url="post/gen-%20Nachia%20DP%20-bo-ke-xue-DP-1%20-%20-bu-fen-he-DP.html" data-raw-title="跟 Nachia DP 博客学DP-1 : 部分和DP" data-tags="动态规划">
+    <span class="linum-cell">1</span>
+    <div class="post-row-main">
+      <div class="post-row-left">
+        <span class="org-todo-kw kw-dp">DP</span>
+        
+        <span class="post-row-title">跟 Nachia DP 博客学DP-1 : 部分和DP</span>
+      </div>
+      <div class="post-row-right">
+        <span class="org-tag-group">:动态规划:</span>
+        <span class="post-word-meta">1 cmt</span>
+        <span class="org-timestamp">&lt;2026-06-01&gt;</span>
+      </div>
+    </div>
+  </a>
+</nav><nav class="emacs-pagination" id="ssrPagination" aria-label="Pagination"><a class="page-nav-link" rel="prev" href="./page3.html">&larr; 上一页</a><span style="color:var(--gd-quartz);font-size:12px;">;; Tip: click [All] above or press M-x to browse all buffers at once</span><span class="page-nav-disabled">下一页 &rarr;</span>
+  </nav>
+
+      <footer class="emacs-buffer-footer" id="footer">
+        <div class="footer-left">
+  <span>;; Copyright &copy; <span id="copyrightYear"></span> <a href="./index.html">SISTINE=Blog</a></span>
+  <span> • Theme: monokai (GNU Emacs)</span>
+</div>
+<div class="footer-right"><span id="runday"></span><span>Powered by <a href="https://github.com/Meekdai/Gmeek" target="_blank" rel="noopener">Gmeek</a></span>
+</div>
+<script>
+(function(){
+  var y = document.getElementById("copyrightYear");
+  if (y) y.textContent = new Date().getFullYear();
+  if ("" !== "") {
+    var startSite = new Date("");
+    var diffDay = Math.floor((Date.now() - startSite.getTime()) / 86400000);
+    var r = document.getElementById("runday");
+    if (r) r.textContent = "网站运行 " + diffDay + " 天 • ";
+  }
+})();
+</script>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Bottom Fixed Emacs mode-line + minibuffer -->
+  <div class="emacs-bottom-dock">
+    <div class="emacs-mode-line">
+      <div class="ml-left">
+        <span class="evil-state-tag" id="evilStateBadge">NORMAL</span>
+        <span>U:**-</span>
+        <span class="ml-buf-id">*SISTINE=Blog*</span>
+        <span class="ml-pos" id="mlLineCol">(L1, C0)</span>
+        <span class="ml-pos" id="mlScrollPct">Top</span>
+      </div>
+      <div class="ml-right">
+        <span class="ml-modes">(Org-Modern Monokai Smex Evil)</span>
+        <button type="button" class="ml-btn" onclick="window.sistineToggleLinum()" title="Cycle relative / absolute / off line numbers">[linum]</button>
+        <button type="button" class="ml-btn" onclick="window.sistineToggleCRT()" title="Toggle retro CRT scanlines">[crt]</button>
+        <button type="button" class="ml-btn" onclick="window.sistineOpenModal('helpModal')" title="Keyboard shortcuts">[?]</button>
+        <span id="mlClock">--:--</span>
+      </div>
+    </div>
+    <div class="emacs-minibuffer">
+      <span class="minibuffer-echo" id="minibufferEcho">
+        ;; Press <span class="echo-hi">M-x</span> (<span class="echo-hi">Ctrl+K</span> or <span class="echo-hi">/</span>) for smex • <span class="echo-hi">j/k</span> move • <span class="echo-hi">RET</span> open • <span class="echo-hi">r</span> random • <span class="echo-hi">?</span> help
+      </span>
+      <span class="minibuffer-keychord" id="minibufferKey"></span>
+    </div>
+  </div>
+
+  <!-- Modal 1: ivy-posframe / smex M-x Command & Post Search Palette -->
+  <div class="posframe-backdrop" id="ivyBackdrop" role="dialog" aria-modal="true" aria-label="M-x smex command palette">
+    <div class="ivy-posframe">
+      <div class="ivy-header">
+        <span class="ivy-count" id="ivyCount">0/0</span>
+        <span class="ivy-prompt">M-x</span>
+        <input type="text" class="ivy-input" id="ivyInput" placeholder="输入文章名、算法标签（如 DP / 线段树 / ARC / OCaml）或 Emacs 命令..." autocomplete="off" />
+      </div>
+      <div class="ivy-results" id="ivyResults"></div>
+      <div class="ivy-footer">
+        <span>&uarr;/&darr; or C-n/C-p 选择 • RET 执行 • ESC / C-g 关闭</span>
+        <span>ivy-posframe-mode + smex</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: *formula.c* Interactive 3D Wireframe Playground -->
+  <div class="posframe-backdrop" id="formulaModal" role="dialog" aria-modal="true" aria-label="3D Perspective Projection Playground">
+    <div class="ivy-posframe wide-modal">
+      <div class="ivy-header" style="justify-content:space-between;">
+        <div>
+          <span class="ivy-prompt">*formula.c*</span>
+          <span style="color:var(--gd-quartz);font-size:12px;"> — 3D Perspective Projection Playground (x' = x/z, y' = y/z)</span>
+        </div>
+        <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
+      </div>
+      <div class="modal-buffer-body">
+        <div class="formula-modal-grid">
+          <div>
+            <canvas id="formulaModalCanvas" width="520" height="340"></canvas>
+            <div class="formula-controls" style="margin-top:10px;">
+              <button type="button" class="mini-btn active" data-formula-model="tesseract">Hypercube</button>
+              <button type="button" class="mini-btn" data-formula-model="segtree">Segment Tree</button>
+              <button type="button" class="mini-btn" data-formula-model="dpdag">DP Lattice</button>
+              <button type="button" class="mini-btn" data-formula-model="torus">Torus</button>
+              <button type="button" class="mini-btn active" id="btnFormulaWire">Wireframe</button>
+            </div>
+          </div>
+          <div>
+            <div class="slider-row">
+              <span>Camera Z (dz)</span>
+              <input type="range" id="formulaDzRange" min="1.6" max="4.5" step="0.05" value="2.75" />
+            </div>
+            <div class="slider-row">
+              <span>Angular ω</span>
+              <input type="range" id="formulaSpeedRange" min="0" max="2.4" step="0.05" value="0.65" />
+            </div>
+            <div class="code-buffer-frame" style="margin:10px 0 0 0;">
+              <div class="code-buffer-bar">
+                <span class="code-mode-label">acm-c++-mode • formula.c</span>
+                <span>C99 Projection</span>
+              </div>
+              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="mk-cmt">// Pure perspective projection without matrices:</span>
+<span class="mk-ty">Vec2</span> <span class="mk-fn">project</span>(<span class="mk-ty">Vec3</span> p) {
+    <span class="mk-kw">return</span> (<span class="mk-ty">Vec2</span>){
+        .x = p.x / p.z,
+        .y = p.y / p.z,
+    };
+}
+
+<span class="mk-ty">Vec2</span> <span class="mk-fn">screen</span>(<span class="mk-ty">Vec2</span> p, <span class="mk-ty">float</span> w, <span class="mk-ty">float</span> h) {
+    <span class="mk-kw">return</span> (<span class="mk-ty">Vec2</span>){
+        .x = (p.x + <span class="mk-num">1.0f</span>) * <span class="mk-num">0.5f</span> * w,
+        .y = (<span class="mk-num">1.0f</span> - (p.y + <span class="mk-num">1.0f</span>) * <span class="mk-num">0.5f</span>) * h,
+    };
+}</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: ~/.emacs Configuration Buffer -->
+  <div class="posframe-backdrop" id="emacsConfigModal" role="dialog" aria-modal="true" aria-label="Sistine .emacs Configuration">
+    <div class="ivy-posframe wide-modal">
+      <div class="ivy-header" style="justify-content:space-between;">
+        <div>
+          <span class="ivy-prompt">*~/.emacs.d*</span>
+          <span style="color:var(--gd-quartz);font-size:12px;"> — Sistine's Emacs Configuration (emacs-lisp-mode)</span>
+        </div>
+        <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
+      </div>
+      <div class="modal-buffer-body">
+        <div class="code-buffer-frame" style="margin:0;">
+          <div class="code-buffer-bar">
+            <span class="code-mode-label">emacs-lisp-mode • ~/.emacs.d/init.el</span>
+            <a href="https://github.com/SistineFibel-2006/CODE/blob/main/.emacs" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+          </div>
+          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="mk-cmt">;; Sistine's Emacs Setup (Monokai + Relative Line Numbers + ACM C++)</span>
+(menu-bar-mode <span class="mk-num">0</span>)
+(tool-bar-mode <span class="mk-num">0</span>)
+(scroll-bar-mode <span class="mk-num">0</span>)
+(column-number-mode <span class="mk-num">1</span>)
+(global-display-line-numbers-mode)
+(add-to-list 'default-frame-alist '(font . <span class="mk-str">"Fira Code Retina"</span>))
+
+(<span class="mk-kw">load-theme</span> 'monokai <span class="mk-bool">t</span>)
+(<span class="mk-kw">with-eval-after-load</span> 'org (global-org-modern-mode))
+(ivy-posframe-mode <span class="mk-num">1</span>)
+
+<span class="mk-cmt">;; Relative line numbers &amp; major modes</span>
+'(display-line-numbers-type 'relative)
+(<span class="mk-kw">require</span> 'c++-ts-mode)
+(<span class="mk-kw">rc/require</span> 'smex)
+(global-set-key (kbd <span class="mk-str">"M-x"</span>) 'smex)
+(<span class="mk-kw">rc/require</span> 'typst-ts-mode)
+
+<span class="mk-cmt">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
+(define-key evil-normal-state-map (kbd <span class="mk-str">"&lt;escape&gt;"</span>)
+  (<span class="mk-kw">lambda</span> () (<span class="mk-kw">interactive</span>) (save-some-buffers <span class="mk-bool">t</span>)))</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Keyboard Shortcuts Help (?) -->
+  <div class="posframe-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-label="Keyboard Shortcuts">
+    <div class="ivy-posframe">
+      <div class="ivy-header" style="justify-content:space-between;">
+        <span class="ivy-prompt">*Help: Evil &amp; Emacs Keybindings*</span>
+        <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
+      </div>
+      <div class="modal-buffer-body">
+        <div class="keybind-grid">
+          <div class="keybind-row"><span>打开 M-x (smex 搜索文章/命令)</span><kbd>Ctrl+K / Alt+X / :</kbd></div>
+          <div class="keybind-row"><span>快速检索全部博客</span><kbd>/</kbd></div>
+          <div class="keybind-row"><span>上下移动光标 / 滚动 (更新相对行号)</span><kbd>j / k</kbd></div>
+          <div class="keybind-row"><span>打开当前光标所在文章</span><kbd>Enter / o</kbd></div>
+          <div class="keybind-row"><span>跳到缓冲区顶部 / 底部</span><kbd>gg / G</kbd></div>
+          <div class="keybind-row"><span>随机抽一篇题解</span><kbd>r</kbd></div>
+          <div class="keybind-row"><span>文章页：上一篇 / 下一篇</span><kbd>[ / ]</kbd></div>
+          <div class="keybind-row"><span>单窗口专注阅读 (C-x 1)</span><kbd>z</kbd></div>
+          <div class="keybind-row"><span>保存缓冲区彩蛋 / 关闭弹窗</span><kbd>Esc</kbd></div>
+          <div class="keybind-row"><span>打开 OJ / GitHub 追踪面板</span><kbd>t</kbd></div>
+          <div class="keybind-row"><span>打开每日 9 题 (*daily-9.el*)</span><kbd>d</kbd></div>
+          <div class="keybind-row"><span>显示本快捷键帮助</span><kbd>?</kbd></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: *oj-trace* Full Multi-OJ & GitHub Tracing Dashboard -->
+  <div class="posframe-backdrop" id="ojTraceModal" role="dialog" aria-modal="true" aria-label="OJ & GitHub Live Tracing">
+    <div class="ivy-posframe xl-modal">
+      <div class="ivy-header oj-modal-header">
+        <div class="oj-modal-title-wrap">
+          <span class="ivy-prompt">*oj-trace.el*</span>
+          <span class="oj-modal-summary-sub" id="ojModalSummaryText"> — AtCoder • Codeforces • Yukicoder • GitHub</span>
+        </div>
+        <div class="oj-modal-header-btns">
+          <button type="button" class="mini-btn" onclick="window.sistineRefreshOJLive && window.sistineRefreshOJLive()">&#8635; Sync</button>
+          <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
+        </div>
+      </div>
+      <div class="modal-buffer-body">
+        <div class="oj-modal-charts">
+          <div class="oj-chart-box">
+            <div class="oj-chart-head">
+              <span style="color:#4299ff;font-weight:700;">AtCoder Rating (SistineFibel)</span>
+              <span id="ojAtChartHover">hover / touch curve</span>
+            </div>
+            <canvas class="oj-modal-canvas" id="ojModalAtCanvas" width="440" height="150"></canvas>
+          </div>
+          <div class="oj-chart-box">
+            <div class="oj-chart-head">
+              <span style="color:#66d9ef;font-weight:700;">Codeforces Rating (Sistine_Fibel)</span>
+              <span id="ojCfChartHover">hover / touch curve</span>
+            </div>
+            <canvas class="oj-modal-canvas" id="ojModalCfCanvas" width="440" height="150"></canvas>
+          </div>
+        </div>
+        <div class="oj-modal-lists" id="ojModalListsGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 6: *daily-9* Global Daily Practice Problems (1500 / 1900 / 2400) -->
+  <div class="posframe-backdrop" id="dailyModal" role="dialog" aria-modal="true" aria-label="Daily 9 Practice Problems">
+    <div class="ivy-posframe xl-modal">
+      <div class="ivy-header oj-modal-header">
+        <div class="oj-modal-title-wrap">
+          <span class="ivy-prompt" style="color:var(--gd-green);">*daily-9.el*</span>
+          <span class="oj-modal-summary-sub" id="dailyModalSummarySub"> — clist 1500 • 1900 • 2400 (00:00 reset)</span>
+        </div>
+        <div class="oj-modal-header-btns">
+          <button type="button" class="mini-btn" onclick="window.sistineShiftDailyDay(-1)" title="Previous day">&#9664;</button>
+          <button type="button" class="mini-btn" id="btnDailyModalToday" onclick="window.sistineShiftDailyDay(0)" style="display:none;">Today</button>
+          <button type="button" class="mini-btn" onclick="window.sistineCopyDailyMarkdown()">Copy .md</button>
+          <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
+        </div>
+      </div>
+      <div class="modal-buffer-body">
+        <div class="daily-grid" id="dailyModalGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var IconList = {'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834Z', 'search': 'M15.7 13.3l-3.81-3.83A5.93 5.93 0 0 0 13 6c0-3.31-2.69-6-6-6S1 2.69 1 6s2.69 6 6 6c1.3 0 2.48-.41 3.47-1.11l3.83 3.81c.19.2.45.3.7.3.25 0 .52-.09.7-.3a.996.996 0 0 0 0-1.41v.01zM7 10.7c-2.59 0-4.7-2.11-4.7-4.7 0-2.59 2.11-4.7 4.7-4.7 2.59 0 4.7 2.11 4.7 4.7 0 2.59-2.11 4.7-4.7 4.7z', 'rss': 'M2.002 2.725a.75.75 0 0 1 .797-.699C8.79 2.42 13.58 7.21 13.974 13.201a.75.75 0 0 1-1.497.098 10.502 10.502 0 0 0-9.776-9.776.747.747 0 0 1-.7-.798Z', 'upload': 'M2.75 14A1.75 1.75 0 0 1 1 12.25v-2.5a.75.75 0 0 1 1.5 0v2.5c0 .138.112.25.25.25h10.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 1.5 0v2.5A1.75 1.75 0 0 1 13.25 14Z', 'post': 'M0 3.75C0 2.784.784 2 1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25Zm1.75-.25a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25v-8.5a.25.25 0 0 0-.25-.25ZM3.5 6.25a.75.75 0 0 1 .75-.75h7a.75.75 0 0 1 0 1.5h-7a.75.75 0 0 1-.75-.75Zm.75 2.25h4a.75.75 0 0 1 0 1.5h-4a.75.75 0 0 1 0-1.5Z'};
+    var utterancesLoad = 0;
+  </script>
+  <script src="./gruber-emacs.js"></script>
+  
+<script>
+(function () {
+  var syncPv = setInterval(function () {
+    var pv = document.getElementById("busuanzi_value_site_pv");
+    var target = document.getElementById("statSiteViews");
+    if (pv && pv.textContent.trim() !== "" && target) {
+      var rawNum = Number(pv.textContent.trim());
+      var formatted = !isNaN(rawNum) ? rawNum.toLocaleString() : pv.textContent.trim();
+      target.innerHTML = formatted + '<span class="stat-unit">pv</span>';
+      clearInterval(syncPv);
+    }
+  }, 500);
+  setTimeout(function () { clearInterval(syncPv); }, 12000);
+})();
+</script>
+
+
+</body>
+</html>
