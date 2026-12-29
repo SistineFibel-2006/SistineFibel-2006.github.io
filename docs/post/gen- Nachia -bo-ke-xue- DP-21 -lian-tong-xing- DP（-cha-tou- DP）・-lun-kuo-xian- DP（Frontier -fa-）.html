@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html data-color-mode="dark" data-site-root=".." data-page-kind="post" lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <link rel="icon" href="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cantarell:ital,wght@0,400;0,700;1,400&family=Fira+Code:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../gruber-emacs.css" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem("sistine_theme_v2") || "dark";
+      document.documentElement.setAttribute("data-color-mode", saved);
+      localStorage.setItem("meek_theme", saved);
+    })();
+  </script>
+  <script src='https://blog.meekdai.com/Gmeek/plugins/GmeekVercount.js'></script>
+  
+<meta name="description" content="# 跟 Nachia 博客学 DP-21 连通性 DP（插头 DP）・轮廓线 DP（Frontier 法）
+
+---
+
+在日语竞プロ语境下，这两个概念合称为 **連結性 DP（連結 DP）・フロンティア法（Frontier 法）**，分别对应中文语境里的**插头 DP（连通性 DP）**与**轮廓线 DP**。" />
+<meta property="og:title" content="跟 Nachia 博客学 DP-21 连通性 DP（插头 DP）・轮廓线 DP（Frontier 法）" />
+<meta property="og:description" content="# 跟 Nachia 博客学 DP-21 连通性 DP（插头 DP）・轮廓线 DP（Frontier 法）
+
+---
+
+在日语竞プロ语境下，这两个概念合称为 **連結性 DP（連結 DP）・フロンティア法（Frontier 法）**，分别对应中文语境里的**插头 DP（连通性 DP）**与**轮廓线 DP**。" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://SistineFibel-2006.github.io/post/gen-%20Nachia%20-bo-ke-xue-%20DP-21%20-lian-tong-xing-%20DP%EF%BC%88-cha-tou-%20DP%EF%BC%89%E3%83%BB-lun-kuo-xian-%20DP%EF%BC%88Frontier%20-fa-%EF%BC%89.html" />
+<meta property="og:image" content="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" />
+<title>跟 Nachia 博客学 DP-21 连通性 DP（插头 DP）・轮廓线 DP（Frontier 法） — SISTINE=Blog</title>
+
+
+  
+
+
+</head>
+<body>
+  <!-- Top Emacs tab-bar-mode -->
+  <header class="emacs-tab-bar" role="navigation" aria-label="Emacs Buffer Tabs">
+    <div class="tab-bar-left">
+      <button type="button" class="mobile-drawer-btn" onclick="window.sistineToggleMobileSidebar()" id="btnMobileDrawer" aria-label="Toggle Sidebar Buffers" title="Sidebar Widgets &amp; Tags">
+        <span>&#9776;</span>
+      </button>
+      <span class="emacs-brand-pill" title="GNU Emacs • Monokai • Fira Code Retina">
+        <span class="emacs-brand-dot"></span>
+        <span>emacs@sistine</span>
+      </span>
+      <a href="../index.html" class="emacs-tab " id="tabHomeBuffer">
+        <span class="tab-idx">1:</span>
+        <span>*SISTINE=Blog*</span>
+      </a>
+      <a href="../tag.html" class="emacs-tab " id="tabTagBuffer">
+        <span class="tab-idx">2:</span>
+        <span>*dired:tags*</span>
+      </a>
+      
+<span class="emacs-tab active" title="跟 Nachia 博客学 DP-21 连通性 DP（插头 DP）・轮廓线 DP（Frontier 法）">
+  <span class="tab-idx">*</span>
+  <span>跟 Nachia 博客学 DP-21 连…</span>
+  <a href="../index.html" class="tab-close" title="Kill buffer & return home">&times;</a>
+</span>
+
+      <button type="button" class="emacs-tab" onclick="window.sistineOpenModal('ojTraceModal')" id="tabOjTraceBuffer">
+        <span class="tab-idx">3:</span>
+        <span>*oj-trace*</span>
+      </button>
+      <button type="button" class="emacs-tab" onclick="window.sistineOpenModal('dailyModal')" id="tabDailyBuffer">
+        <span class="tab-idx">4:</span>
+        <span>*daily-9*</span>
+      </button>
+      <button type="button" class="emacs-tab" onclick="window.sistineOpenModal('formulaModal')" id="tabFormulaBuffer">
+        <span class="tab-idx">5:</span>
+        <span>*formula.c*</span>
+      </button>
+      <button type="button" class="emacs-tab hide-mobile" onclick="window.sistineOpenModal('emacsConfigModal')" id="tabInitElBuffer">
+        <span class="tab-idx">6:</span>
+        <span>*~/.emacs*</span>
+      </button>
+    </div>
+
+    <div class="tab-bar-right">
+      <button type="button" class="tab-action-btn" onclick="window.sistineOpenIvy('')" id="btnTopMx" title="Run M-x smex command palette (Ctrl+K or /)">
+        <kbd>M-x</kbd><span class="hide-xs">smex</span>
+      </button>
+      <button type="button" class="tab-action-btn hide-mobile" onclick="window.sistineToggleSidebar()" id="btnTopZen" title="Toggle sidebar window (C-x 1 / z)">
+        <span>C-x 1</span>
+      </button>
+      <button type="button" class="tab-action-btn" onclick="(function(){var c=document.documentElement.getAttribute('data-color-mode')==='dark'?'light':'dark';localStorage.setItem('sistine_theme_v2',c);window.sistineToggleTheme();})()" id="btnTopTheme" title="Switch Monokai / Paper">
+        <span id="themeLabelSpan">Monokai</span>
+      </button>
+      <a href="../rss.xml" target="_blank" rel="noopener" class="tab-action-btn hide-mobile" id="buttonRSS" title="RSS Feed">
+        <span>RSS</span>
+      </a>
+    </div>
+  </header>
+
+  
+<div class="reading-progress-track" aria-hidden="true">
+  <div class="reading-progress-bar" id="readingProgressBar"></div>
+</div>
+
+
+  <!-- Main Emacs Split Window Frame -->
+  <div class="emacs-frame">
+    <div class="mobile-sidebar-backdrop" id="mobileSidebarBackdrop" onclick="window.sistineCloseMobileSidebar()"></div>
+    <!-- Left Window: Profile + 3D Projection + OJ Verdict + Dired Tags -->
+    <aside class="emacs-sidebar" aria-label="Sidebar Buffers">
+      <!-- Section 1: Author Identity (*whoami.el*) -->
+      <section class="sidebar-buffer-section profile-hero-box">
+        <div class="buffer-section-header">
+          <span class="buffer-section-title">*whoami.el*</span>
+          <span class="hide-mobile-drawer-close">monokai</span>
+          <button type="button" class="mini-btn show-mobile-drawer-close" onclick="window.sistineCloseMobileSidebar()">&times; Close</button>
+        </div>
+        <div class="profile-identity-row">
+          <a href="../index.html" title="Home">
+            <img src="https://img.cdn1.vip/i/6a3aa678f126b_1782228600.webp" alt="Sistine Avatar" class="profile-avatar" id="avatarImg" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22&gt;&lt;rect width=%2264%22 height=%2264%22 fill=%22%231e1f1c%22/&gt;&lt;text x=%2250%25%22 y=%2256%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23e6db74%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22&gt;SF&lt;/text&gt;&lt;/svg&gt;';" />
+          </a>
+          <div class="profile-title-wrap">
+            <a href="../index.html" class="site-title-link">
+              <span>SISTINE=Blog</span><span class="emacs-cursor" aria-hidden="true"></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="elisp-bio">
+          <div>;; QQ3034019410——Atcoder:SistineFibel</div>
+          <div>(<span class="el-kw">setq</span> major-interests '(<span class="el-sym">ICPC</span> <span class="el-sym">DP</span> <span class="el-sym">C++20</span> <span class="el-sym">OCaml</span>))</div>
+          <div>(<span class="el-kw">load-theme</span> '<span class="el-str">monokai</span> <span class="mk-bool">t</span>)</div>
+        </div>
+
+        <nav class="profile-links-row" aria-label="External & Quick Links">
+          <a class="profile-link" href="https://atcoder.jp/users/SistineFibel" target="_blank" rel="noopener">atcoder</a>
+          <a class="profile-link" href="https://codeforces.com/profile/Sistine_Fibel" target="_blank" rel="noopener">codeforces</a>
+          <a class="profile-link" href="https://yukicoder.me/users/23690" target="_blank" rel="noopener">yukicoder</a>
+          <a class="profile-link" href="https://github.com/SistineFibel-2006" target="_blank" rel="noopener">github</a>
+          <a class="profile-link" href="../tag.html">archive</a>
+          <button type="button" class="profile-link" onclick="window.sistineRandomPost()">random</button>
+          
+          
+        </nav>
+      </section>
+
+      <!-- Section 2: 3D Perspective Projection Canvas (x' = x/z) -->
+      <section class="sidebar-buffer-section">
+        <div class="buffer-section-header">
+          <span class="buffer-section-title">*formula.c*</span>
+          <span id="formulaMeshName">tesseract</span>
+        </div>
+        <div class="formula-canvas-wrap">
+          <canvas id="formulaCanvas" width="288" height="184" title="Drag to rotate 3D mesh"></canvas>
+          <div class="formula-hud">
+            <span class="hud-eq">p' = (x/z, y/z)</span>
+            <span>drag to rotate</span>
+          </div>
+        </div>
+        <div class="formula-controls">
+          <button type="button" class="mini-btn active" data-formula-model="tesseract">Cube⁴</button>
+          <button type="button" class="mini-btn" data-formula-model="segtree">SegTree</button>
+          <button type="button" class="mini-btn" data-formula-model="dpdag">DP-DAG</button>
+          <button type="button" class="mini-btn" data-formula-model="torus">Torus</button>
+          <button type="button" class="mini-btn active" id="btnFormulaAuto" title="Auto-rotate">Auto</button>
+          <button type="button" class="mini-btn" onclick="window.sistineOpenModal('formulaModal')" title="Expand 3D Playground">⤢</button>
+        </div>
+      </section>
+
+      <!-- Section 3: Competitive Programming OJ Verdict Simulator -->
+      <section class="sidebar-buffer-section">
+        <div class="buffer-section-header">
+          <span class="buffer-section-title">*oj-judge*</span>
+          <span>verdict-sim</span>
+        </div>
+        <div class="judge-box">
+          <div class="judge-top-row">
+            <button type="button" class="judge-submit-btn" id="judgeSubmitBtn">
+              <span>&#9654; Submit Solution</span>
+            </button>
+            <span class="judge-counter-badge" id="judgeCounterBadge" title="Submission count">#0</span>
+          </div>
+          <div class="judge-verdict-line" id="judgeVerdictLine">
+            ;; Ready: 点击提交代码，抽取 OJ 评测状态与算法竞赛彩蛋
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Emacs Dired Tag Directory -->
+      <section class="sidebar-buffer-section" style="border-bottom:none;flex:1;">
+        <div class="buffer-section-header">
+          <span class="buffer-section-title">*dired: ~/blog/tags/*</span>
+          <a href="../tag.html" style="font-size:11px;">search &rarr;</a>
+        </div>
+        <div class="dired-tag-list" id="diredTagList">
+          <a class="dired-tag-item active" href="../index.html">
+            <span class="dired-perms">drwxr-xr-x</span>
+            <span class="dired-tag-name">*all-posts*</span>
+            <span class="dired-tag-count">...</span>
+          </a>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Right Main Window: Buffer Content + Footer -->
+    <main class="emacs-main-buffer" id="content">
+      
+<div class="article-workspace">
+  <article class="article-buffer-col">
+    <header class="article-header-drawer">
+      <div class="article-breadcrumb">
+        <a href="../index.html">&larr; *SISTINE=Blog*</a>
+        <span>/</span>
+        <span>posts</span>
+        <span>/</span>
+        <span style="color:var(--gd-yellow);">buffer.org</span>
+      </div>
+
+      <h1 class="article-title" id="articleMainTitle" data-raw-title="跟 Nachia 博客学 DP-21 连通性 DP（插头 DP）・轮廓线 DP（Frontier 法）">跟 Nachia 博客学 DP-21 连通性 DP（插头 DP）・轮廓线 DP（Frontier 法）</h1>
+
+      <div class="org-properties-drawer">
+        <div class="prop-items">
+          <span><span class="prop-key">:DATE:</span> <span class="prop-val" id="propCreatedDate">--</span></span>
+          <span><span class="prop-key">:LENGTH:</span> <span class="prop-val" id="propWordCount">--</span></span>
+          <span><span class="prop-key">:TAGS:</span> <span class="prop-val" id="propTagLinks">--</span></span>
+        </div>
+        <div class="prop-actions">
+          
+          <a href="https://github.com/SistineFibel-2006/SistineFibel-2006.github.io/issues/54" target="_blank" rel="noopener" class="mini-btn" title="View source GitHub Issue">Issue Source &nearr;</a>
+          
+          <button type="button" class="mini-btn" onclick="window.sistineToggleSidebar()" title="Toggle sidebar focus mode (z)">Zen (z)</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="markdown-body" id="postBody"><p>在日语竞プロ语境下，这两个概念合称为 <strong>連結性 DP（連結 DP）・フロンティア法（Frontier 法）</strong>，分别对应中文语境里的<strong>插头 DP（连通性 DP）<strong>与</strong>轮廓线 DP</strong>。</p>
+<p>两者并不是完全并列的关系，而是**“转移框架”与“状态设计”**的关系：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left"></th>
+<th style="text-align:left">只管局部（普通轮廓线 DP）</th>
+<th style="text-align:left">要管全局连通（连通性 DP / 插头 DP）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>看方块（\(H\) 个位置）</strong></td>
+<td style="text-align:left">骨牌铺砌、局部网格染色</td>
+<td style="text-align:left"><strong>连通块问题</strong>（最小表示法存连通块编号）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>看分割边（\(H+1\) 个位置）</strong></td>
+<td style="text-align:left">（较少见）</td>
+<td style="text-align:left"><strong>路径 / 回路问题</strong>（括号表示法存 <code class="notranslate">0/1/2</code>）</td>
+</tr>
+</tbody>
+</table>
+<p>一句话判断使用场景：网格有一边很窄（通常 \(H \le 12\)），如果只关心局部覆盖，用普通轮廓线 DP；如果要求<strong>全局连成一片</strong>（不能断成两截、不能提前画成小圈），就必须维护连通性。</p>
+<hr />
+<h2>一、轮廓线 DP（Frontier 法）</h2>
+<p>以经典的 \(1 \times 2\) 骨牌铺满 \(H \times W\) 网格为例。</p>
+<p>在一维（\(1 \times W\)）上，从左到右逐格决策时，我们只需在第 \(c-1\) 格和第 \(c\) 格之间画一条竖直分界线，记录“有没有砖跨过分界线伸出来（<code class="notranslate">0/1</code>）”。</p>
+<p>升到二维（\(H \times W\)）后，如果一口气决策一整列，单步转移复杂度高达 \(O(4^H)\)。轮廓线 DP 的核心思想是<strong>把分界线折弯，退回到一维的“逐格决策”</strong>：按列从左到右、每列从上到下（或按行，<strong>谁短就把谁放内层</strong>）逐格推进。</p>
+<p><img src="https://i.ibb.co/9mRd5Jdx/DP.jpg" alt="轮廓线 DP 示意图" /></p>
+<ul>
+<li>折弯的分界线就是<strong>轮廓线</strong>，状态 \(S\) 只记录每行最前面那 \(H\) 个格子的占用情况（\(2^H\) 种）。</li>
+<li>决策格子 <code class="notranslate">A</code> 时，若横放则盖住 <code class="notranslate">B</code>，若竖放则向下伸出盖住 <code class="notranslate">C</code>——由于铺骨牌只关心 <code class="notranslate">C</code> 满没满，竖着伸出的状态直接吸收进 <code class="notranslate">C</code> 的 <code class="notranslate">0/1</code> 里即可，单步转移降至 \(O(1)\)，总复杂度 \(O(H W \cdot 2^H)\)。</li>
+</ul>
+<hr />
+<h2>二、连通性 DP（插头 DP）</h2>
+<p>当问题涉及<strong>全局连通</strong>（如带孔洞的形状、螺旋状、单一哈密顿回路）时，只记 <code class="notranslate">0/1</code> 无法区分“两条线合并”还是“同一条线首尾相接提前闭环”，必须在轮廓线上记录<strong>连通等价类</strong>。</p>
+<h3>1. 括号表示法（看分割边，用于路径 / 回路）</h3>
+<p>在网格画圈问题中，轮廓线切过 \(H\) 条竖边 + 折弯处 \(1\) 条横边，共 \(H+1\) 条边（即 \(H+1\) 个<strong>插头</strong>）。
+由于平面上路径不能交叉，穿过轮廓线的未闭合线段端点必然构成<strong>合法括号序列</strong>：</p>
+<ul>
+<li><code class="notranslate">0</code>：无插头；</li>
+<li><code class="notranslate">1</code>：左括号 <code class="notranslate">(</code>（某条连通路径的左端点）；</li>
+<li><code class="notranslate">2</code>：右括号 <code class="notranslate">)</code>（某条连通路径的右端点）。</li>
+</ul>
+<p>当输入插头为 <code class="notranslate">(1, 2)</code> 时说明是同一条线的两头，接上会提前成环（仅在最后一格合法）；为 <code class="notranslate">(1, 1)</code> 或 <code class="notranslate">(2, 2)</code> 时合并两条路径，并向对应方向扫描修改匹配的括号。</p>
+<h3>2. 最小表示法（看方块，用于连通块）</h3>
+<p>在网格连通块问题中，一个连通块在轮廓线上可能有超过 \(2\) 个格子，括号表示法失效。此时回到维护 \(H\) 个格子的框架，用整数数组 \(a\) 记录每个格子的<strong>连通块编号</strong>（<code class="notranslate">0</code> 表示白格，正整数表示所属连通块 ID）。</p>
+<p>每次转移后做一次 <strong><code class="notranslate">normalize</code>（最小表示法规范化）</strong>：从头到尾扫描数组，<code class="notranslate">0</code> 不动，将出现过的正整数按<strong>首次出现顺序</strong>重新编号为 \(1, 2, 3, \dots\)（例如 <code class="notranslate">[0, 5, 2, 5]</code> \(\to\) <code class="notranslate">[0, 1, 2, 1]</code>）。</p>
+<p><code class="notranslate">normalize</code> 有一举两得的作用：</p>
+<ol>
+<li><strong>等价状态去重</strong>：内部编号不同但连通结构相同的状态会归一为同一个键，直接合并计数。</li>
+<li><strong>直接数连通块个数</strong>：规范化后，数组中的最大值 \(\max(a)\) 就是当前轮廓线上存活的连通块数量。</li>
+</ol>
+<hr />
+<h2>例题：网格连通块计数</h2>
+<p><strong>题意</strong>（Nachia 博客原例）：
+给定 \(N \times M\) 的网格（\(N\) 很小），选出至少 \(1\) 个格子涂黑，要求所有黑格<strong>四连通</strong>（构成唯一一个连通块），求方案数（对 \(10^9 + 7\) 取模）。</p>
+<h3>状态设计</h3>
+<p>按列从左到右、每列从上到下逐格推进。设 \(\text{dp}[a]\) 表示当前轮廓线状态为长度为 \(N\) 的数组 \(a\) 时的方案数。除普通的最小表示数组外，设两个特殊状态：</p>
+<ul>
+<li><code class="notranslate">EMPTY</code>（全 <code class="notranslate">0</code>）：此前尚未涂过任何黑格。</li>
+<li><code class="notranslate">DONE</code>（全 <code class="notranslate">-1</code>）：此前已经形成了一个完整的连通块并彻底结束，后续所有格子只能涂白。</li>
+</ul>
+<h3>转移与剪枝</h3>
+<p>处理当前格 \((r, c)\) 时，记左方格状态为 \(l = a[r]\)，上方格状态为 \(u = a[r-1]\)（若 \(r = 0\) 则 \(u = 0\)）：</p>
+<ol>
+<li>
+<p><strong>当前格涂白（<code class="notranslate">0</code>）</strong>：
+因为即将覆写 \(a[r]\)，左方格所属的连通块 \(l\) 可能会滑出轮廓线。检查轮廓线其余位置是否还存在编号 \(l\)：</p>
+<ul>
+<li>若 \(l = 0\)，或其余位置仍存在 \(l\)：连通块未断，直接令 \(a[r] = 0\) 并 <code class="notranslate">normalize</code>。</li>
+<li>若 \(l &gt; 0\) 且其余位置<strong>不存在 \(l\)</strong>，同时轮廓线上<strong>没有任何其他黑格</strong>：说明这是全图唯一的连通块且已完整结束，合法转移到 <code class="notranslate">DONE</code>。</li>
+<li>否则（\(l\) 彻底消失，但轮廓线上还有其他连通块）：全图注定不连通，<strong>非法直接丢弃</strong>。</li>
+</ul>
+</li>
+<li>
+<p><strong>当前格涂黑</strong>：
+按 \((u, l)\) 是否为黑格分 4 种情况更新，随后执行 <code class="notranslate">normalize</code>：</p>
+<ul>
+<li>\(u = 0, l = 0\)：新开一个临时编号 \(N + 1\)。</li>
+<li>\(u = 0, l &gt; 0\)：继承左边，\(a[r] = l\)。</li>
+<li>\(u &gt; 0, l = 0\)：继承上边，\(a[r] = u\)。</li>
+<li>\(u &gt; 0, l &gt; 0\)：<strong>合并连通块</strong>，令 \(a[r] = u\)，并将数组中所有等于 \(l\) 的元素全部改为 \(u\)。</li>
+</ul>
+</li>
+</ol>
+<h3>最终答案</h3>
+<p>由于中间过程已经剪掉了所有“中途断开产生孤岛”的非法状态，扫完整个网格后，只需累加 <code class="notranslate">DONE</code> 以及所有满足 \(\max(a) = 1\) 的状态即可。</p>
+<h3>参考代码</h3>
+<p>直接使用 <code class="notranslate">map&lt;vector&lt;int&gt;, long long&gt;</code> 存储状态，省去位运算压缩，逻辑清晰易调试：</p>
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-pp">#include </span><span class="mk-str">&lt;iostream&gt;</span>
+<span class="mk-pp">#include </span><span class="mk-str">&lt;vector&gt;</span>
+<span class="mk-pp">#include </span><span class="mk-str">&lt;map&gt;</span>
+<span class="mk-pp">#include </span><span class="mk-str">&lt;algorithm&gt;</span>
+<span class="mk-kw">using</span> <span class="mk-ty">namespace</span> <span class="mk-ns">std</span>;
+
+<span class="mk-kw">const</span> <span class="mk-ty">int</span> <span class="mk-num">MOD</span> = <span class="mk-num">1e9</span> + <span class="mk-num">7</span>;
+
+<span class="mk-cmt">// 最小表示法规范化：正整数按首次出现顺序重编号为 1, 2, 3...</span>
+<span class="mk-ty">vector</span>&lt;<span class="mk-ty">int</span>&gt; <span class="mk-fn">normalize</span>(<span class="mk-ty">vector</span>&lt;<span class="mk-ty">int</span>&gt; a) {
+    <span class="mk-ty">int</span> n = a.<span class="mk-fn">size</span>();
+    <span class="mk-ty">vector</span>&lt;<span class="mk-ty">int</span>&gt; mp(n + <span class="mk-num">2</span>, <span class="mk-num">0</span>);
+    <span class="mk-ty">int</span> nxt = <span class="mk-num">1</span>;
+    <span class="mk-kw">for</span> (<span class="mk-ty">int</span>&amp; x : a) {
+        <span class="mk-kw">if</span> (x &gt; <span class="mk-num">0</span>) {
+            <span class="mk-kw">if</span> (!mp[x]) mp[x] = nxt++;
+            x = mp[x];
+        }
+    }
+    <span class="mk-kw">return</span> a;
+}
+
+<span class="mk-ty">int</span> <span class="mk-fn">main</span>() {
+    <span class="mk-ty">int</span> N, M;
+    cin &gt;&gt; N &gt;&gt; M;
+
+    <span class="mk-kw">const</span> <span class="mk-ty">vector</span>&lt;<span class="mk-ty">int</span>&gt; EMPTY(N, <span class="mk-num">0</span>);  <span class="mk-cmt">// 全 0：还没涂过任何黑格</span>
+    <span class="mk-kw">const</span> <span class="mk-ty">vector</span>&lt;<span class="mk-ty">int</span>&gt; DONE(N, -<span class="mk-num">1</span>);  <span class="mk-cmt">// 全 -1：已经结束了一个完整连通块</span>
+
+    <span class="mk-ty">map</span>&lt;<span class="mk-ty">vector</span>&lt;<span class="mk-ty">int</span>&gt;, <span class="mk-ty">long</span> <span class="mk-ty">long</span>&gt; dp;
+    dp[EMPTY] = <span class="mk-num">1</span>;
+
+    <span class="mk-kw">for</span> (<span class="mk-ty">int</span> c = <span class="mk-num">0</span>; c &lt; M; ++c) {
+        <span class="mk-kw">for</span> (<span class="mk-ty">int</span> r = <span class="mk-num">0</span>; r &lt; N; ++r) {
+            <span class="mk-ty">map</span>&lt;<span class="mk-ty">vector</span>&lt;<span class="mk-ty">int</span>&gt;, <span class="mk-ty">long</span> <span class="mk-ty">long</span>&gt; ndp;
+
+            <span class="mk-kw">for</span> (<span class="mk-kw">const</span> <span class="mk-kw">auto</span>&amp; [a, val] : dp) {
+                <span class="mk-kw">if</span> (val == <span class="mk-num">0</span>) <span class="mk-kw">continue</span>;
+
+                <span class="mk-kw">if</span> (a == DONE) {
+                    ndp[DONE] = (ndp[DONE] + val) % <span class="mk-num">MOD</span>;
+                    <span class="mk-kw">continue</span>;
+                }
+
+                <span class="mk-kw">if</span> (a == EMPTY) {
+                    ndp[EMPTY] = (ndp[EMPTY] + val) % <span class="mk-num">MOD</span>;
+                    <span class="mk-kw">auto</span> na = a;
+                    na[r] = <span class="mk-num">1</span>;
+                    ndp[na] = (ndp[na] + val) % <span class="mk-num">MOD</span>;
+                    <span class="mk-kw">continue</span>;
+                }
+
+                <span class="mk-ty">int</span> l = a[r];
+                <span class="mk-ty">int</span> u = (r &gt; <span class="mk-num">0</span> ? a[r - <span class="mk-num">1</span>] : <span class="mk-num">0</span>);
+
+                <span class="mk-cmt">// 选项 A：当前格涂白</span>
+                {
+                    <span class="mk-ty">bool</span> l_elsewhere = <span class="mk-bool">false</span>;
+                    <span class="mk-ty">bool</span> other_comp = <span class="mk-bool">false</span>;
+                    <span class="mk-kw">for</span> (<span class="mk-ty">int</span> i = <span class="mk-num">0</span>; i &lt; N; ++i) {
+                        <span class="mk-kw">if</span> (i == r) <span class="mk-kw">continue</span>;
+                        <span class="mk-kw">if</span> (a[i] &gt; <span class="mk-num">0</span>) other_comp = <span class="mk-bool">true</span>;
+                        <span class="mk-kw">if</span> (l &gt; <span class="mk-num">0</span> &amp;&amp; a[i] == l) l_elsewhere = <span class="mk-bool">true</span>;
+                    }
+
+                    <span class="mk-kw">if</span> (l == <span class="mk-num">0</span> || l_elsewhere) {
+                        <span class="mk-kw">auto</span> na = a;
+                        na[r] = <span class="mk-num">0</span>;
+                        <span class="mk-kw">auto</span> key = normalize(na);
+                        ndp[key] = (ndp[key] + val) % <span class="mk-num">MOD</span>;
+                    } <span class="mk-kw">else</span> <span class="mk-kw">if</span> (!other_comp) {
+                        ndp[DONE] = (ndp[DONE] + val) % <span class="mk-num">MOD</span>;
+                    }
+                }
+
+                <span class="mk-cmt">// 选项 B：当前格涂黑</span>
+                {
+                    <span class="mk-kw">auto</span> na = a;
+                    <span class="mk-kw">if</span> (l == <span class="mk-num">0</span> &amp;&amp; u == <span class="mk-num">0</span>) {
+                        na[r] = N + <span class="mk-num">1</span>;
+                    } <span class="mk-kw">else</span> <span class="mk-kw">if</span> (l &gt; <span class="mk-num">0</span> &amp;&amp; u == <span class="mk-num">0</span>) {
+                        na[r] = l;
+                    } <span class="mk-kw">else</span> <span class="mk-kw">if</span> (l == <span class="mk-num">0</span> &amp;&amp; u &gt; <span class="mk-num">0</span>) {
+                        na[r] = u;
+                    } <span class="mk-kw">else</span> {
+                        na[r] = u;
+                        <span class="mk-kw">for</span> (<span class="mk-ty">int</span>&amp; x : na) {
+                            <span class="mk-kw">if</span> (x == l) x = u;
+                        }
+                    }
+                    <span class="mk-kw">auto</span> key = normalize(na);
+                    ndp[key] = (ndp[key] + val) % <span class="mk-num">MOD</span>;
+                }
+            }
+            dp = <span class="mk-fn">move</span>(ndp);
+        }
+    }
+
+    <span class="mk-ty">long</span> <span class="mk-ty">long</span> ans = <span class="mk-num">0</span>;
+    <span class="mk-kw">for</span> (<span class="mk-kw">const</span> <span class="mk-kw">auto</span>&amp; [a, val] : dp) {
+        <span class="mk-kw">if</span> (a == EMPTY) <span class="mk-kw">continue</span>;
+        <span class="mk-kw">if</span> (a == DONE || *max_element(a.<span class="mk-fn">begin</span>(), a.<span class="mk-fn">end</span>()) == <span class="mk-num">1</span>) {
+            ans = (ans + val) % <span class="mk-num">MOD</span>;
+        }
+    }
+
+    cout &lt;&lt; ans &lt;&lt; <span class="mk-str">&quot;\n&quot;</span>;
+    <span class="mk-kw">return</span> <span class="mk-num">0</span>;
+}</pre></div>
+<hr />
+<blockquote>
+<p><strong>优化</strong>：如果 \(M\) 很大（或卡常数），可以先用 DFS/BFS 预处理出所有合法的轮廓线状态编号 <code class="notranslate">0 ~ K-1</code> 及转移表 <code class="notranslate">nxt[id][r][0/1]</code>，将主循环变成纯 \(O(1)\) 查表；若 \(M \le 10^{18}\)，则进一步建出列转移矩阵套矩阵快速幂（或 Berlekamp-Massey + Bostan-Mori）加速。</p>
+</blockquote>
+</div>
+
+    <div class="post-after-meta">
+      <span></span>
+      <a href="../index.html">&larr; Back to *SISTINE=Blog*</a>
+    </div>
+
+    <nav class="post-prev-next" id="postPrevNextNav" aria-label="Adjacent Posts"></nav>
+
+    
+    <button class="emacs-comment-btn" type="button" onclick="openComments()" id="cmButton">
+      &#9998; M-x open-comments (评论)
+    </button>
+    <div class="comments" id="comments" style="margin-top:20px;"></div>
+    
+  </article>
+
+  <aside class="imenu-sidebar" id="imenuSidebar" aria-label="Article Outline">
+    <div class="imenu-sticky">
+      <div class="imenu-title">
+        <span>*imenu / outline*</span>
+        <span style="color:var(--gd-quartz);font-weight:400;">TOC</span>
+      </div>
+      <nav class="imenu-list" id="imenuList"></nav>
+    </div>
+  </aside>
+</div>
+
+<button type="button" class="mobile-imenu-btn" id="mobileImenuBtn" aria-label="Toggle Table of Contents">&#9776; *imenu*</button>
+
+      <footer class="emacs-buffer-footer" id="footer">
+        <div class="footer-left">
+  <span>;; Copyright &copy; <span id="copyrightYear"></span> <a href="../index.html">SISTINE=Blog</a></span>
+  <span> • Theme: monokai (GNU Emacs)</span>
+</div>
+<div class="footer-right"><span id="runday"></span><span>Powered by <a href="https://github.com/Meekdai/Gmeek" target="_blank" rel="noopener">Gmeek</a></span>
+</div>
+<script>
+(function(){
+  var y = document.getElementById("copyrightYear");
+  if (y) y.textContent = new Date().getFullYear();
+  if ("" !== "") {
+    var startSite = new Date("");
+    var diffDay = Math.floor((Date.now() - startSite.getTime()) / 86400000);
+    var r = document.getElementById("runday");
+    if (r) r.textContent = "网站运行 " + diffDay + " 天 • ";
+  }
+})();
+</script>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Bottom Fixed Emacs mode-line + minibuffer -->
+  <div class="emacs-bottom-dock">
+    <div class="emacs-mode-line">
+      <div class="ml-left">
+        <span class="evil-state-tag" id="evilStateBadge">NORMAL</span>
+        <span>U:**-</span>
+        <span class="ml-buf-id">跟 Nachia 博客学 DP-21 连通性 DP（插头</span>
+        <span class="ml-pos" id="mlLineCol">(L1, C0)</span>
+        <span class="ml-pos" id="mlScrollPct">Top</span>
+      </div>
+      <div class="ml-right">
+        <span class="ml-modes">(Org-Modern ACM-C++ MathJax Imenu)</span>
+        <button type="button" class="ml-btn" onclick="window.sistineToggleLinum()" title="Cycle relative / absolute / off line numbers">[linum]</button>
+        <button type="button" class="ml-btn" onclick="window.sistineToggleCRT()" title="Toggle retro CRT scanlines">[crt]</button>
+        <button type="button" class="ml-btn" onclick="window.sistineOpenModal('helpModal')" title="Keyboard shortcuts">[?]</button>
+        <span id="mlClock">--:--</span>
+      </div>
+    </div>
+    <div class="emacs-minibuffer">
+      <span class="minibuffer-echo" id="minibufferEcho">
+        ;; Press <span class="echo-hi">M-x</span> (<span class="echo-hi">Ctrl+K</span> or <span class="echo-hi">/</span>) for smex • <span class="echo-hi">j/k</span> move • <span class="echo-hi">RET</span> open • <span class="echo-hi">r</span> random • <span class="echo-hi">?</span> help
+      </span>
+      <span class="minibuffer-keychord" id="minibufferKey"></span>
+    </div>
+  </div>
+
+  <!-- Modal 1: ivy-posframe / smex M-x Command & Post Search Palette -->
+  <div class="posframe-backdrop" id="ivyBackdrop" role="dialog" aria-modal="true" aria-label="M-x smex command palette">
+    <div class="ivy-posframe">
+      <div class="ivy-header">
+        <span class="ivy-count" id="ivyCount">0/0</span>
+        <span class="ivy-prompt">M-x</span>
+        <input type="text" class="ivy-input" id="ivyInput" placeholder="输入文章名、算法标签（如 DP / 线段树 / ARC / OCaml）或 Emacs 命令..." autocomplete="off" />
+      </div>
+      <div class="ivy-results" id="ivyResults"></div>
+      <div class="ivy-footer">
+        <span>&uarr;/&darr; or C-n/C-p 选择 • RET 执行 • ESC / C-g 关闭</span>
+        <span>ivy-posframe-mode + smex</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: *formula.c* Interactive 3D Wireframe Playground -->
+  <div class="posframe-backdrop" id="formulaModal" role="dialog" aria-modal="true" aria-label="3D Perspective Projection Playground">
+    <div class="ivy-posframe wide-modal">
+      <div class="ivy-header" style="justify-content:space-between;">
+        <div>
+          <span class="ivy-prompt">*formula.c*</span>
+          <span style="color:var(--gd-quartz);font-size:12px;"> — 3D Perspective Projection Playground (x' = x/z, y' = y/z)</span>
+        </div>
+        <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
+      </div>
+      <div class="modal-buffer-body">
+        <div class="formula-modal-grid">
+          <div>
+            <canvas id="formulaModalCanvas" width="520" height="340"></canvas>
+            <div class="formula-controls" style="margin-top:10px;">
+              <button type="button" class="mini-btn active" data-formula-model="tesseract">Hypercube</button>
+              <button type="button" class="mini-btn" data-formula-model="segtree">Segment Tree</button>
+              <button type="button" class="mini-btn" data-formula-model="dpdag">DP Lattice</button>
+              <button type="button" class="mini-btn" data-formula-model="torus">Torus</button>
+              <button type="button" class="mini-btn active" id="btnFormulaWire">Wireframe</button>
+            </div>
+          </div>
+          <div>
+            <div class="slider-row">
+              <span>Camera Z (dz)</span>
+              <input type="range" id="formulaDzRange" min="1.6" max="4.5" step="0.05" value="2.75" />
+            </div>
+            <div class="slider-row">
+              <span>Angular ω</span>
+              <input type="range" id="formulaSpeedRange" min="0" max="2.4" step="0.05" value="0.65" />
+            </div>
+            <div class="code-buffer-frame" style="margin:10px 0 0 0;">
+              <div class="code-buffer-bar">
+                <span class="code-mode-label">acm-c++-mode • formula.c</span>
+                <span>C99 Projection</span>
+              </div>
+              <pre style="padding:10px 12px;font-size:12px;line-height:1.55;color:var(--gd-fg);margin:0;overflow-x:auto;"><span class="mk-cmt">// Pure perspective projection without matrices:</span>
+<span class="mk-ty">Vec2</span> <span class="mk-fn">project</span>(<span class="mk-ty">Vec3</span> p) {
+    <span class="mk-kw">return</span> (<span class="mk-ty">Vec2</span>){
+        .x = p.x / p.z,
+        .y = p.y / p.z,
+    };
+}
+
+<span class="mk-ty">Vec2</span> <span class="mk-fn">screen</span>(<span class="mk-ty">Vec2</span> p, <span class="mk-ty">float</span> w, <span class="mk-ty">float</span> h) {
+    <span class="mk-kw">return</span> (<span class="mk-ty">Vec2</span>){
+        .x = (p.x + <span class="mk-num">1.0f</span>) * <span class="mk-num">0.5f</span> * w,
+        .y = (<span class="mk-num">1.0f</span> - (p.y + <span class="mk-num">1.0f</span>) * <span class="mk-num">0.5f</span>) * h,
+    };
+}</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: ~/.emacs Configuration Buffer -->
+  <div class="posframe-backdrop" id="emacsConfigModal" role="dialog" aria-modal="true" aria-label="Sistine .emacs Configuration">
+    <div class="ivy-posframe wide-modal">
+      <div class="ivy-header" style="justify-content:space-between;">
+        <div>
+          <span class="ivy-prompt">*~/.emacs.d*</span>
+          <span style="color:var(--gd-quartz);font-size:12px;"> — Sistine's Emacs Configuration (emacs-lisp-mode)</span>
+        </div>
+        <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
+      </div>
+      <div class="modal-buffer-body">
+        <div class="code-buffer-frame" style="margin:0;">
+          <div class="code-buffer-bar">
+            <span class="code-mode-label">emacs-lisp-mode • ~/.emacs.d/init.el</span>
+            <a href="https://github.com/SistineFibel-2006/CODE/blob/main/.emacs" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+          </div>
+          <pre style="padding:14px 16px;font-size:12.5px;line-height:1.6;margin:0;overflow-x:auto;"><span class="mk-cmt">;; Sistine's Emacs Setup (Monokai + Relative Line Numbers + ACM C++)</span>
+(menu-bar-mode <span class="mk-num">0</span>)
+(tool-bar-mode <span class="mk-num">0</span>)
+(scroll-bar-mode <span class="mk-num">0</span>)
+(column-number-mode <span class="mk-num">1</span>)
+(global-display-line-numbers-mode)
+(add-to-list 'default-frame-alist '(font . <span class="mk-str">"Fira Code Retina"</span>))
+
+(<span class="mk-kw">load-theme</span> 'monokai <span class="mk-bool">t</span>)
+(<span class="mk-kw">with-eval-after-load</span> 'org (global-org-modern-mode))
+(ivy-posframe-mode <span class="mk-num">1</span>)
+
+<span class="mk-cmt">;; Relative line numbers &amp; major modes</span>
+'(display-line-numbers-type 'relative)
+(<span class="mk-kw">require</span> 'c++-ts-mode)
+(<span class="mk-kw">rc/require</span> 'smex)
+(global-set-key (kbd <span class="mk-str">"M-x"</span>) 'smex)
+(<span class="mk-kw">rc/require</span> 'typst-ts-mode)
+
+<span class="mk-cmt">;; Press &lt;escape&gt; anywhere on this blog to test this hook!</span>
+(define-key evil-normal-state-map (kbd <span class="mk-str">"&lt;escape&gt;"</span>)
+  (<span class="mk-kw">lambda</span> () (<span class="mk-kw">interactive</span>) (save-some-buffers <span class="mk-bool">t</span>)))</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Keyboard Shortcuts Help (?) -->
+  <div class="posframe-backdrop" id="helpModal" role="dialog" aria-modal="true" aria-label="Keyboard Shortcuts">
+    <div class="ivy-posframe">
+      <div class="ivy-header" style="justify-content:space-between;">
+        <span class="ivy-prompt">*Help: Evil &amp; Emacs Keybindings*</span>
+        <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
+      </div>
+      <div class="modal-buffer-body">
+        <div class="keybind-grid">
+          <div class="keybind-row"><span>打开 M-x (smex 搜索文章/命令)</span><kbd>Ctrl+K / Alt+X / :</kbd></div>
+          <div class="keybind-row"><span>快速检索全部博客</span><kbd>/</kbd></div>
+          <div class="keybind-row"><span>上下移动光标 / 滚动 (更新相对行号)</span><kbd>j / k</kbd></div>
+          <div class="keybind-row"><span>打开当前光标所在文章</span><kbd>Enter / o</kbd></div>
+          <div class="keybind-row"><span>跳到缓冲区顶部 / 底部</span><kbd>gg / G</kbd></div>
+          <div class="keybind-row"><span>随机抽一篇题解</span><kbd>r</kbd></div>
+          <div class="keybind-row"><span>文章页：上一篇 / 下一篇</span><kbd>[ / ]</kbd></div>
+          <div class="keybind-row"><span>单窗口专注阅读 (C-x 1)</span><kbd>z</kbd></div>
+          <div class="keybind-row"><span>保存缓冲区彩蛋 / 关闭弹窗</span><kbd>Esc</kbd></div>
+          <div class="keybind-row"><span>打开 OJ / GitHub 追踪面板</span><kbd>t</kbd></div>
+          <div class="keybind-row"><span>打开每日 9 题 (*daily-9.el*)</span><kbd>d</kbd></div>
+          <div class="keybind-row"><span>显示本快捷键帮助</span><kbd>?</kbd></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: *oj-trace* Full Multi-OJ & GitHub Tracing Dashboard -->
+  <div class="posframe-backdrop" id="ojTraceModal" role="dialog" aria-modal="true" aria-label="OJ & GitHub Live Tracing">
+    <div class="ivy-posframe xl-modal">
+      <div class="ivy-header oj-modal-header">
+        <div class="oj-modal-title-wrap">
+          <span class="ivy-prompt">*oj-trace.el*</span>
+          <span class="oj-modal-summary-sub" id="ojModalSummaryText"> — AtCoder • Codeforces • Yukicoder • GitHub</span>
+        </div>
+        <div class="oj-modal-header-btns">
+          <button type="button" class="mini-btn" onclick="window.sistineRefreshOJLive && window.sistineRefreshOJLive()">&#8635; Sync</button>
+          <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
+        </div>
+      </div>
+      <div class="modal-buffer-body">
+        <div class="oj-modal-charts">
+          <div class="oj-chart-box">
+            <div class="oj-chart-head">
+              <span style="color:#4299ff;font-weight:700;">AtCoder Rating (SistineFibel)</span>
+              <span id="ojAtChartHover">hover / touch curve</span>
+            </div>
+            <canvas class="oj-modal-canvas" id="ojModalAtCanvas" width="440" height="150"></canvas>
+          </div>
+          <div class="oj-chart-box">
+            <div class="oj-chart-head">
+              <span style="color:#66d9ef;font-weight:700;">Codeforces Rating (Sistine_Fibel)</span>
+              <span id="ojCfChartHover">hover / touch curve</span>
+            </div>
+            <canvas class="oj-modal-canvas" id="ojModalCfCanvas" width="440" height="150"></canvas>
+          </div>
+        </div>
+        <div class="oj-modal-lists" id="ojModalListsGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 6: *daily-9* Global Daily Practice Problems (1500 / 1900 / 2400) -->
+  <div class="posframe-backdrop" id="dailyModal" role="dialog" aria-modal="true" aria-label="Daily 9 Practice Problems">
+    <div class="ivy-posframe xl-modal">
+      <div class="ivy-header oj-modal-header">
+        <div class="oj-modal-title-wrap">
+          <span class="ivy-prompt" style="color:var(--gd-green);">*daily-9.el*</span>
+          <span class="oj-modal-summary-sub" id="dailyModalSummarySub"> — clist 1500 • 1900 • 2400 (00:00 reset)</span>
+        </div>
+        <div class="oj-modal-header-btns">
+          <button type="button" class="mini-btn" onclick="window.sistineShiftDailyDay(-1)" title="Previous day">&#9664;</button>
+          <button type="button" class="mini-btn" id="btnDailyModalToday" onclick="window.sistineShiftDailyDay(0)" style="display:none;">Today</button>
+          <button type="button" class="mini-btn" onclick="window.sistineCopyDailyMarkdown()">Copy .md</button>
+          <button type="button" class="mini-btn" onclick="window.sistineCloseModals()">ESC &times;</button>
+        </div>
+      </div>
+      <div class="modal-buffer-body">
+        <div class="daily-grid" id="dailyModalGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var IconList = {'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z', 'copy': 'M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z', 'check': 'M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'};
+    var utterancesLoad = 0;
+  </script>
+  <script src="../gruber-emacs.js"></script>
+  
+<script>
+
+function openComments() {
+  var cm = document.getElementById("comments");
+  var cmButton = document.getElementById("cmButton");
+  cmButton.disabled = true;
+  cmButton.textContent = "Loading Utterances buffer...";
+
+  var script = document.createElement("script");
+  script.setAttribute("src", "https://utteranc.es/client.js");
+  script.setAttribute("repo", "SistineFibel-2006/SistineFibel-2006.github.io");
+  script.setAttribute("issue-term", "title");
+  var curMode = document.documentElement.getAttribute("data-color-mode") || "dark";
+  script.setAttribute("theme", curMode === "light" ? "github-light" : "github-dark");
+  script.setAttribute("crossorigin", "anonymous");
+  script.setAttribute("async", "");
+  cm.appendChild(script);
+
+  var poll = setInterval(function () {
+    var utterances = document.getElementsByClassName("utterances");
+    if (utterances.length === 1 && utterances[0].style.height !== "") {
+      utterancesLoad = 1;
+      clearInterval(poll);
+      cmButton.style.display = "none";
+    }
+  }, 250);
+}
+
+window.MathJax = {
+  tex: {
+    inlineMath: [["$", "$"], ["\\(", "\\)"]],
+    displayMath: [["$$", "$$"], ["\\[", "\\]"]],
+    processEscapes: true,
+    tags: "ams"
+  },
+  options: {
+    skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+  }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</body>
+</html>
