@@ -439,6 +439,295 @@
 <blockquote>
 <p><strong>优化</strong>：如果 \(M\) 很大（或卡常数），可以先用 DFS/BFS 预处理出所有合法的轮廓线状态编号 <code class="notranslate">0 ~ K-1</code> 及转移表 <code class="notranslate">nxt[id][r][0/1]</code>，将主循环变成纯 \(O(1)\) 查表；若 \(M \le 10^{18}\)，则进一步建出列转移矩阵套矩阵快速幂（或 Berlekamp-Massey + Bostan-Mori）加速。</p>
 </blockquote>
+<hr />
+<h2>例1: yukicoder 1561 网格连通性计数（轮廓线 DP + 分层自动机 + BM）</h2>
+<h3>核心思路</h3>
+<p>题目给定 \(N \times M\) 的网格，其中行数 \(N \le 9\) 很小，列数 \(M \le 10^{18}\) 极大，求将若干格子染黑使得所有黑格构成<strong>恰好一个</strong>四连通块的方案数（对 \(10^9 + 7\) 取模）。</p>
+<ol>
+<li>
+<p><strong>轮廓线 DP（最小表示法）</strong>
+由于行数 \(N\) 很小，将轮廓线竖着切在短边上，<strong>一列一列从左往右</strong>推进，在每一列内部<strong>从上往下</strong>逐格决策（\(r = 0 \to N - 1\)）。
+准备决策第 \(r\) 行时，长度为 \(N\) 的轮廓线数组 \(A\) 中：</p>
+<ul>
+<li>\(A[0 \dots r-1]\) 记录<strong>当前列</strong>已填好的前 \(r\) 行（正上方格子为 \(u = A[r-1]\)）；</li>
+<li>\(A[r \dots N-1]\) 记录<strong>上一列</strong>尚未覆盖的后 \(N - r\) 行（正左边格子为 \(l = A[r]\)）。</li>
+</ul>
+<p>用 \(0\) 表示白格，正整数 \(1, 2, \dots\) 按首次出现顺序标号表示黑格所属的连通块（最小表示）。额外引入两个特殊状态：</p>
+<ul>
+<li><code class="notranslate">EMPTY</code>（全 \(0\)）：尚未放过任何黑格；</li>
+<li><code class="notranslate">DONE</code>（全 \(-1\)）：场上唯一的黑格连通块已经完全封闭，后续只能涂白，不能再涂黑。</li>
+</ul>
+</li>
+<li>
+<p><strong>Cayley-Hamilton 定理 + BM 线性递推</strong>
+因为每一列的转移规则完全固定且与列号无关，设列末（\(r = 0\)）的合法状态总数为 \(K_0\)，则每推进一列等价于乘以一个固定的 \(K_0 \times K_0\) 转移矩阵 \(T\)。设初始向量为 \(v\)、合法答案提取向量为 \(u\)，则 \(N \times M\) 网格的答案序列满足：</p>
+</li>
+</ol>
+<div class="math-display-block">\[
+a_M = u^T T^M v
+\]</div>
+<p>由 Cayley-Hamilton 定理，\(\{a_m\}\) 必然满足一个阶数 \(d \le K_0\) 的常系数齐次线性递推：</p>
+<div class="math-display-block">\[
+a_m = \sum_{i=1}^{d} c_i a_{m-i} \quad (m \ge d)
+\]</div>
+<p>因此只需：</p>
+<ol>
+<li>预处理出合法状态转移表（自动机）；</li>
+<li>用纯数组 \(O(1)\) 查表跑出前 \(L = \min(M, 2K_0 + 5)\) 项作为前缀；</li>
+<li>用 Berlekamp-Massey 求出递推系数 \(c_1, \dots, c_d\)，再用 Kitamasa 多项式快速幂在 \(O(d^2 \log M)\) 内外推第 \(M\) 项。</li>
+</ol>
+<hr />
+<h3>关键优化与</h3>
+<ul>
+<li><strong>按行分层建自动机</strong>
+BFS 预处理与 \(M\) 无关，目标是搜出所有真正可达的合法状态并建出转移表 <code class="notranslate">nxt[r][id][0/1]</code>（<code class="notranslate">0</code> 表示涂白，<code class="notranslate">1</code> 表示涂黑，非法记为 <code class="notranslate">-1</code>）。
+队列必须存二元组 <code class="notranslate">(r, id)</code>，严格按 \(r \to (r + 1) \bmod N\) 推进。如果所有行共用一个状态池、对每个状态枚举所有 \(r\) 扩展，会打破二维平面的不交叉限制，搜出大量类似 <code class="notranslate">[1, 2, 1, 2]</code> 的不可达交叉状态，导致状态数 \(K\) 从两千暴涨到上万，使 \(O(N K^2)\) 的前缀 DPTLE。</li>
+<li><strong>一些不必要的常数优化</strong>
+网格上下翻转等价。每次走完一列回到 \(r = 0\) 时，将状态 \(A\) 与其翻转后的最小表示取字典序较小者合并（<code class="notranslate">canonical</code>）。\(N = 9\) 时，列末状态数 \(K_0\) 会从约 \(2190\) 直接砍半至约 \(1120\)，前缀长度 \(L\) 减半，DP 与 BM 的耗时缩减为原来的约 \(\frac{1}{4}\)。</li>
+</ul>
+<hr />
+<h3>复杂度分析</h3>
+<p>设列末状态数为 \(K_0\)，实际最短递推阶数为 \(d\)（\(d \le K_0\)）：</p>
+<ul>
+<li><strong>前缀 DP</strong>：\(O(N K_0^2)\)</li>
+<li><strong>BM 拟合</strong>：\(O(K_0 d)\)</li>
+<li><strong>线性递推外推</strong>：\(O(d^2 \log M)\)</li>
+</ul>
+<hr />
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-ty">V</span>&lt;<span class="mk-ty">ll</span>&gt; <span class="mk-fn">normalize</span>(<span class="mk-ty">V</span>&lt;<span class="mk-ty">ll</span>&gt; A) {
+  <span class="mk-ty">ll</span> N = sz(A);
+  <span class="mk-ty">V</span>&lt;<span class="mk-ty">ll</span>&gt; mp(N + <span class="mk-num">2</span>, <span class="mk-num">0</span>);
+  <span class="mk-ty">ll</span> po = <span class="mk-num">0</span>;
+  <span class="mk-kw">each</span>(x, A) {
+    <span class="mk-kw">if</span> (x &gt; <span class="mk-num">0</span>) {
+      <span class="mk-kw">if</span> (!mp[x]) mp[x] = ++po;
+      x = mp[x];
+    }
+  }
+  <span class="mk-kw">return</span> A;
+}
+
+<span class="mk-ty">V</span>&lt;<span class="mk-ty">ll</span>&gt; <span class="mk-fn">canonical</span>(<span class="mk-ty">V</span>&lt;<span class="mk-ty">ll</span>&gt; A) {
+  A = normalize(A);
+  <span class="mk-kw">auto</span> B = A;
+  <span class="mk-fn">reverse</span>(<span class="mk-pp">all</span>(B));
+  B = normalize(B);
+  <span class="mk-kw">return</span> <span class="mk-fn">min</span>(A, B);
+}
+
+<span class="mk-ty">void</span> <span class="mk-fn">solve</span>() {
+  <span class="mk-pp">LL</span>(N, M);
+  <span class="mk-kw">const</span> <span class="mk-ty">V</span>&lt;<span class="mk-ty">ll</span>&gt; EMPTY(N, <span class="mk-num">0</span>), DONE(N, -<span class="mk-num">1</span>);
+
+  <span class="mk-ty">V</span>&lt;<span class="mk-ty">map</span>&lt;<span class="mk-ty">V</span>&lt;<span class="mk-ty">ll</span>&gt;, <span class="mk-ty">ll</span>&gt;&gt; id_(N);
+  <span class="mk-ty">V</span>&lt;<span class="mk-ty">V</span>&lt;<span class="mk-ty">V</span>&lt;<span class="mk-ty">ll</span>&gt;&gt;&gt; S(N);
+  <span class="mk-ty">V</span>&lt;<span class="mk-ty">V</span>&lt;AR&lt;<span class="mk-ty">ll</span>, <span class="mk-num">2</span>&gt;&gt;&gt; nxt(N);
+  <span class="mk-ty">queue</span>&lt;<span class="mk-ty">pll</span>&gt; q;
+
+  <span class="mk-kw">auto</span> get = [&amp;](<span class="mk-ty">ll</span> r, <span class="mk-kw">const</span> <span class="mk-ty">V</span>&lt;<span class="mk-ty">ll</span>&gt;&amp; A) -&gt; <span class="mk-ty">ll</span> {
+    <span class="mk-kw">auto</span> it = id_[r].find(A);
+    <span class="mk-kw">if</span> (it != id_[r].<span class="mk-fn">end</span>()) <span class="mk-kw">return</span> it-&gt;second;
+    <span class="mk-ty">ll</span> id = sz(S[r]);
+    id_[r][A] = id;
+    S[r].push(A);
+    nxt[r].push(AR&lt;<span class="mk-ty">ll</span>, <span class="mk-num">2</span>&gt;{-<span class="mk-num">1</span>, -<span class="mk-num">1</span>});
+    q.<span class="mk-fn">push</span>({r, id});
+    <span class="mk-kw">return</span> id;
+  };
+
+  <span class="mk-ty">ll</span> id_empty = get(<span class="mk-num">0</span>, EMPTY);
+
+  <span class="mk-cmt">// 1. 按行分层 BFS 预处理自动机</span>
+  <span class="mk-kw">while</span> (sz(q) != <span class="mk-num">0</span>) {
+    <span class="mk-kw">auto</span> [r, id] = q.<span class="mk-fn">front</span>();
+    q.<span class="mk-fn">pop</span>();
+    <span class="mk-ty">ll</span> nr = (r + <span class="mk-num">1</span> == N ? <span class="mk-num">0</span> : r + <span class="mk-num">1</span>);
+    <span class="mk-ty">V</span>&lt;<span class="mk-ty">ll</span>&gt; A = S[r][id];
+
+    <span class="mk-kw">auto</span> tonext = [&amp;](<span class="mk-ty">V</span>&lt;<span class="mk-ty">ll</span>&gt; NA) -&gt; <span class="mk-ty">ll</span> {
+      <span class="mk-kw">if</span> (NA == EMPTY || NA == DONE) <span class="mk-kw">return</span> get(nr, NA);
+      <span class="mk-kw">return</span> get(nr, nr == <span class="mk-num">0</span> ? canonical(NA) : normalize(NA));
+    };
+
+    <span class="mk-kw">if</span> (A == DONE) {
+      nxt[r][id][<span class="mk-num">0</span>] = tonext(DONE);
+      <span class="mk-kw">continue</span>;
+    }
+    <span class="mk-kw">if</span> (A == EMPTY) {
+      nxt[r][id][<span class="mk-num">0</span>] = tonext(EMPTY);
+      <span class="mk-kw">auto</span> NA = A;
+      NA[r] = <span class="mk-num">1</span>;
+      nxt[r][id][<span class="mk-num">1</span>] = tonext(NA);
+      <span class="mk-kw">continue</span>;
+    }
+
+    <span class="mk-ty">ll</span> l = A[r], u = (r &gt; <span class="mk-num">0</span> ? A[r - <span class="mk-num">1</span>] : <span class="mk-num">0</span>);
+
+    <span class="mk-cmt">// (0) 涂白</span>
+    {
+      <span class="mk-ty">bool</span> le = <span class="mk-bool">false</span>, o = <span class="mk-bool">false</span>;
+      <span class="mk-kw">rep</span>(i, N) {
+        <span class="mk-kw">if</span> (i == r) <span class="mk-kw">continue</span>;
+        <span class="mk-kw">if</span> (A[i] &gt; <span class="mk-num">0</span>) o = <span class="mk-bool">true</span>;
+        <span class="mk-kw">if</span> (l &gt; <span class="mk-num">0</span> &amp;&amp; A[i] == l) le = <span class="mk-bool">true</span>;
+      }
+      <span class="mk-kw">if</span> (l == <span class="mk-num">0</span> || le) {
+        <span class="mk-kw">auto</span> NA = A;
+        NA[r] = <span class="mk-num">0</span>;
+        nxt[r][id][<span class="mk-num">0</span>] = tonext(NA);
+      } <span class="mk-kw">else</span> <span class="mk-kw">if</span> (!o) {
+        nxt[r][id][<span class="mk-num">0</span>] = tonext(DONE);
+      }
+    }
+
+    <span class="mk-cmt">// (1) 涂黑</span>
+    {
+      <span class="mk-kw">auto</span> NA = A;
+      <span class="mk-kw">if</span> (l == <span class="mk-num">0</span> &amp;&amp; u == <span class="mk-num">0</span>)
+        NA[r] = N + <span class="mk-num">1</span>;
+      <span class="mk-kw">else</span> <span class="mk-kw">if</span> (l &gt; <span class="mk-num">0</span> &amp;&amp; u == <span class="mk-num">0</span>)
+        NA[r] = l;
+      <span class="mk-kw">else</span> <span class="mk-kw">if</span> (l == <span class="mk-num">0</span> &amp;&amp; u &gt; <span class="mk-num">0</span>)
+        NA[r] = u;
+      <span class="mk-kw">else</span> {
+        NA[r] = u;
+        <span class="mk-kw">each</span>(x, NA)
+          <span class="mk-kw">if</span> (x == l) x = u;
+      }
+      nxt[r][id][<span class="mk-num">1</span>] = tonext(NA);
+    }
+  }
+
+  <span class="mk-cmt">// 2. 标记列末合法状态，跑出前 L 项</span>
+  <span class="mk-ty">ll</span> K0 = sz(S[<span class="mk-num">0</span>]);
+  <span class="mk-ty">V</span>&lt;<span class="mk-ty">bool</span>&gt; is(K0, <span class="mk-bool">false</span>);
+  <span class="mk-kw">rep</span>(id, K0) {
+    <span class="mk-kw">if</span> (S[<span class="mk-num">0</span>][id] == EMPTY) <span class="mk-kw">continue</span>;
+    <span class="mk-kw">if</span> (S[<span class="mk-num">0</span>][id] == DONE || *max_element(<span class="mk-pp">all</span>(S[<span class="mk-num">0</span>][id])) == <span class="mk-num">1</span>) {
+      is[id] = <span class="mk-bool">true</span>;
+    }
+  }
+
+  <span class="mk-ty">ll</span> L = <span class="mk-fn">min</span>(M, <span class="mk-num">2LL</span> * K0 + <span class="mk-num">5</span>);
+  <span class="mk-ty">V</span>&lt;<span class="mk-ty">mm</span>&gt; f(K0, <span class="mk-num">0</span>);
+  f[id_empty] = <span class="mk-num">1</span>;
+
+  <span class="mk-ty">V</span>&lt;<span class="mk-ty">mm</span>&gt; pre;
+  pre.<span class="mk-fn">reserve</span>(L);
+
+  <span class="mk-kw">rep</span>(c, L) {
+    <span class="mk-kw">rep</span>(r, N) {
+      <span class="mk-ty">ll</span> nr = (r + <span class="mk-num">1</span> == N ? <span class="mk-num">0</span> : r + <span class="mk-num">1</span>);
+      <span class="mk-ty">V</span>&lt;<span class="mk-ty">mm</span>&gt; nf(sz(S[nr]), <span class="mk-num">0</span>);
+      <span class="mk-kw">rep</span>(id, sz(S[r])) {
+        <span class="mk-kw">if</span> (f[id] == <span class="mk-num">0</span>) <span class="mk-kw">continue</span>;
+        <span class="mk-ty">ll</span> t0 = nxt[r][id][<span class="mk-num">0</span>], t1 = nxt[r][id][<span class="mk-num">1</span>];
+        <span class="mk-kw">if</span> (t0 != -<span class="mk-num">1</span>) nf[t0] += f[id];
+        <span class="mk-kw">if</span> (t1 != -<span class="mk-num">1</span>) nf[t1] += f[id];
+      }
+      <span class="mk-fn">swap</span>(f, nf);
+    }
+    <span class="mk-ty">mm</span> ans = <span class="mk-num">0</span>;
+    <span class="mk-kw">rep</span>(id, K0) {
+      <span class="mk-kw">if</span> (is[id]) ans += f[id];
+    }
+    pre.<span class="mk-fn">push</span>(ans);
+  }
+
+  <span class="mk-cmt">// 3. BM + 线性递推外推第 M-1 项（0-indexed）</span>
+  <span class="mk-pp">wt</span>(<span class="mk-ns">xk</span>::<span class="mk-fn">extrapolate_kth</span>(pre, M - <span class="mk-num">1</span>).val());
+}</pre></div>
+<p>附一个 BM 代码：（注意该模板需要取模类）</p>
+<div class="highlight highlight-source-cpp" data-emacs-mode="acm-c++-mode • C++"><pre class="notranslate" data-pre-highlighted="1"><span class="mk-pp">#pragma</span> once
+<span class="mk-pp">#include </span><span class="mk-str">&quot;../base.hpp&quot;</span>
+
+<span class="mk-kw">namespace</span> <span class="mk-ns">xk</span> {
+<span class="mk-cmt">/** @brief Finds the shortest linear recurrence fitting a sequence over a field, O(n^2).
+ * 中文：在域上求拟合给定数列的最短线性递推，复杂度 O(n^2)。
+ * @details Use a prime-modulus modint. Returns c with a[i]=sum(c[j]*a[i-1-j]).
+ * 中文：建议使用质数模数的 modint；返回 c，满足 a[i]=sum(c[j]*a[i-1-j])。
+ * The result fits the supplied prefix; extrapolation requires a valid recurrence assumption.
+ * 中文：结果保证拟合给定前缀；外推后续项需要数列确实满足该递推的依据。
+ * Empty/all-zero input returns an empty recurrence. Division by nonzero values must be exact.
+ * 中文：空序列或全零序列返回空递推；类型必须支持非零元素的精确除法。 */</span>
+<span class="mk-kw">template</span>&lt;<span class="mk-kw">class</span> <span class="mk-ty">Range</span>&gt;
+<span class="mk-kw">auto</span> <span class="mk-fn">berlekamp_massey</span>(<span class="mk-kw">const</span> <span class="mk-ty">Range</span>&amp; values) {
+    <span class="mk-kw">using</span> <span class="mk-ty">T</span> = <span class="mk-ty">decay_t</span>&lt;<span class="mk-kw">decltype</span>(*<span class="mk-fn">begin</span>(values))&gt;;
+    <span class="mk-ty">vector</span>&lt;T&gt; a(<span class="mk-fn">begin</span>(values), <span class="mk-fn">end</span>(values)), c{T(<span class="mk-num">1</span>)}, b{T(<span class="mk-num">1</span>)};
+    <span class="mk-cmt">// c stores the connection polynomial 1+c[1]x+...; returned recurrence coefficients have opposite signs.</span>
+    <span class="mk-cmt">// 中文：c 存连接多项式 1+c[1]x+...，最终递推系数要取相反数。</span>
+    <span class="mk-ty">int</span> length = <span class="mk-num">0</span>, shift = <span class="mk-num">1</span>;
+    T last = T(<span class="mk-num">1</span>);
+    <span class="mk-kw">for</span> (<span class="mk-ty">int</span> i = <span class="mk-num">0</span>; i &lt; (<span class="mk-ty">int</span>)a.<span class="mk-fn">size</span>(); ++i) {
+        <span class="mk-cmt">// Discrepancy: actual value minus the current prediction; zero means no repair is needed.</span>
+        <span class="mk-cmt">// 中文：差异量等于实际值减当前预测值；为零则无需修正。</span>
+        T delta = a[i];
+        <span class="mk-kw">for</span> (<span class="mk-ty">int</span> j = <span class="mk-num">1</span>; j &lt;= length; ++j) delta += c[j] * a[i-j];
+        <span class="mk-kw">if</span> (delta == T(<span class="mk-num">0</span>)) { ++shift; <span class="mk-kw">continue</span>; }
+        <span class="mk-kw">auto</span> previous = c;
+        <span class="mk-cmt">// Shift the saved failed model so its known discrepancy aligns here, then cancel delta.</span>
+        <span class="mk-cmt">// 中文：平移保存的旧模型，让其已知差异与当前项对齐，再按比例消去 delta。</span>
+        T scale = delta / last;
+        <span class="mk-kw">if</span> (c.<span class="mk-fn">size</span>() &lt; b.<span class="mk-fn">size</span>() + shift) c.<span class="mk-fn">resize</span>(b.<span class="mk-fn">size</span>() + shift, T(<span class="mk-num">0</span>));
+        <span class="mk-kw">for</span> (<span class="mk-ty">int</span> j = <span class="mk-num">0</span>; j &lt; (<span class="mk-ty">int</span>)b.<span class="mk-fn">size</span>(); ++j) c[j+shift] -= scale * b[j];
+        <span class="mk-cmt">// A failure with 2L&lt;=i forces new length i+1-L; save the previous model for later repairs.</span>
+        <span class="mk-cmt">// 中文：2L&lt;=i 时的失配迫使阶数增至 i+1-L，并保存修正前模型供后续使用。</span>
+        <span class="mk-kw">if</span> (<span class="mk-num">2</span> * length &lt;= i) {
+            length = i + <span class="mk-num">1</span> - length;
+            b = <span class="mk-ns">std</span>::<span class="mk-fn">move</span>(previous); last = delta; shift = <span class="mk-num">1</span>;
+        } <span class="mk-kw">else</span> ++shift;
+    }
+    c.<span class="mk-fn">resize</span>(length + <span class="mk-num">1</span>, T(<span class="mk-num">0</span>));
+    c.<span class="mk-fn">erase</span>(c.<span class="mk-fn">begin</span>());
+    <span class="mk-kw">for</span> (<span class="mk-kw">auto</span>&amp; value : c) value = -value;
+    <span class="mk-kw">return</span> c;
+}
+} <span class="mk-cmt">// namespace xk</span>
+
+<span class="mk-pp">#pragma</span> once
+<span class="mk-pp">#include </span><span class="mk-str">&quot;BerlekampMassey.hpp&quot;</span>
+
+<span class="mk-kw">namespace</span> <span class="mk-ns">xk</span> {
+<span class="mk-cmt">/** @brief Computes the zero-based k-th term by polynomial reduction, O(d^2 log(k+1)).
+ * 中文：通过多项式约简计算从 0 编号的第 k 项，复杂度 O(d^2 log(k+1))。
+ * @details c defines a[n]=c[0]*a[n-1]+...+c[d-1]*a[n-d]; initial must contain at least d terms.
+ * 中文：c 定义 a[n]=c[0]*a[n-1]+...+c[d-1]*a[n-d]；initial 至少提供 d 项。
+ * Empty c denotes the identically zero sequence. Uses only addition and multiplication.
+ * 中文：空 c 表示恒零序列；计算仅需加法和乘法。 */</span>
+<span class="mk-kw">template</span>&lt;<span class="mk-kw">class</span> <span class="mk-ty">Initial</span>, <span class="mk-kw">class</span> <span class="mk-ty">Coefficients</span>&gt;
+<span class="mk-kw">auto</span> <span class="mk-fn">linear_recurrence_kth</span>(<span class="mk-kw">const</span> <span class="mk-ty">Initial</span>&amp; initial, <span class="mk-kw">const</span> <span class="mk-ty">Coefficients</span>&amp; coefficients, <span class="mk-ty">uint64_t</span> k) {
+    <span class="mk-kw">using</span> <span class="mk-ty">T</span> = <span class="mk-ty">decay_t</span>&lt;<span class="mk-kw">decltype</span>(*<span class="mk-fn">begin</span>(initial))&gt;;
+    <span class="mk-ty">vector</span>&lt;T&gt; a(<span class="mk-fn">begin</span>(initial), <span class="mk-fn">end</span>(initial)), c(<span class="mk-fn">begin</span>(coefficients), <span class="mk-fn">end</span>(coefficients));
+    <span class="mk-ty">int</span> d = (<span class="mk-ty">int</span>)c.<span class="mk-fn">size</span>();
+    assert(a.<span class="mk-fn">size</span>() &gt;= c.<span class="mk-fn">size</span>());
+    <span class="mk-kw">if</span> (!d) <span class="mk-kw">return</span> T(<span class="mk-num">0</span>);
+    <span class="mk-kw">if</span> (k &lt; a.<span class="mk-fn">size</span>()) <span class="mk-kw">return</span> a[(<span class="mk-ty">size_t</span>)k];
+    <span class="mk-kw">auto</span> multiply = [&amp;](<span class="mk-kw">const</span> <span class="mk-ty">vector</span>&lt;T&gt;&amp; lhs, <span class="mk-kw">const</span> <span class="mk-ty">vector</span>&lt;T&gt;&amp; rhs) {
+        <span class="mk-ty">vector</span>&lt;T&gt; product(<span class="mk-num">2</span>*d-<span class="mk-num">1</span>, T(<span class="mk-num">0</span>));
+        <span class="mk-kw">for</span> (<span class="mk-ty">int</span> i=<span class="mk-num">0</span>; i&lt;d; ++i) <span class="mk-kw">for</span> (<span class="mk-ty">int</span> j=<span class="mk-num">0</span>; j&lt;d; ++j) product[i+j] += lhs[i]*rhs[j];
+        <span class="mk-kw">for</span> (<span class="mk-ty">int</span> i=<span class="mk-num">2</span>*d-<span class="mk-num">2</span>; i&gt;=d; --i)
+            <span class="mk-kw">for</span> (<span class="mk-ty">int</span> j=<span class="mk-num">1</span>; j&lt;=d; ++j) product[i-j] += product[i]*c[j-<span class="mk-num">1</span>];
+        product.<span class="mk-fn">resize</span>(d); <span class="mk-kw">return</span> product;
+    };
+    <span class="mk-ty">vector</span>&lt;T&gt; result(d, T(<span class="mk-num">0</span>)), power(d, T(<span class="mk-num">0</span>)); result[<span class="mk-num">0</span>] = T(<span class="mk-num">1</span>);
+    <span class="mk-kw">if</span> (d==<span class="mk-num">1</span>) power[<span class="mk-num">0</span>]=c[<span class="mk-num">0</span>]; <span class="mk-kw">else</span> power[<span class="mk-num">1</span>]=T(<span class="mk-num">1</span>);
+    <span class="mk-kw">while</span> (k) {
+        <span class="mk-kw">if</span> (k&amp;<span class="mk-num">1</span>) result=multiply(result,power);
+        k&gt;&gt;=<span class="mk-num">1</span>;
+        <span class="mk-kw">if</span> (k) power=multiply(power,power);
+    }
+    T answer = T(<span class="mk-num">0</span>);
+    <span class="mk-kw">for</span> (<span class="mk-ty">int</span> i=<span class="mk-num">0</span>; i&lt;d; ++i) answer += result[i]*a[i];
+    <span class="mk-kw">return</span> answer;
+}
+<span class="mk-cmt">/** @brief Fits a recurrence with BM and extrapolates its k-th term.
+ * 中文：用 BM 拟合递推并外推第 k 项；适用条件同 berlekamp_massey。 */</span>
+<span class="mk-kw">template</span>&lt;<span class="mk-kw">class</span> <span class="mk-ty">Range</span>&gt;
+<span class="mk-kw">auto</span> <span class="mk-fn">extrapolate_kth</span>(<span class="mk-kw">const</span> <span class="mk-ty">Range</span>&amp; prefix, <span class="mk-ty">uint64_t</span> k) {
+    <span class="mk-kw">return</span> linear_recurrence_kth(prefix, berlekamp_massey(prefix), k);
+}
+} <span class="mk-cmt">// namespace xk</span>
+</pre></div>
 </div>
 
     <div class="post-after-meta">
